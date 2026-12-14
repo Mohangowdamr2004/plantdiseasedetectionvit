@@ -1,0 +1,86 @@
+{
+  "_comment": "Paths are relative to the project root. A model is 'available' only if its checkpoint exists and its class order matches ml/data/class_mapping.json. Nothing here is a result; accuracy figures come exclusively from ml/reports/model_comparison.json.",
+  "default": "vit",
+  "models": {
+    "vit": {
+      "label": "ViT-B/16",
+      "kind": "vit",
+      "role": "primary",
+      "path": "ml/vit/runs/vit_b16_v1/best",
+      "eval_name": "vit_b16_v1",
+      "description": "Vision Transformer ViT-B/16 (google/vit-base-patch16-224) fine-tuned on the Plantify train split. Supports attention-rollout explanations."
+    },
+    "mobilenetv2": {
+      "label": "MobileNetV2",
+      "kind": "mobilenetv2",
+      "role": "comparison",
+      "path": "ml/mobilenet/runs/mnv2_v1/best.pt",
+      "eval_name": "mnv2_v1",
+      "description": "MobileNetV2 (ImageNet-pretrained torchvision weights) fine-tuned on the Plantify train split."
+    },
+    "cnn": {
+      "label": "Custom CNN",
+      "kind": "cnn",
+      "role": "comparison",
+      "path": "ml/cnn/runs/cnn_v1/best.pt",
+      "eval_name": "cnn_v1",
+      "description": "Small custom convolutional network trained from scratch (no pretrained weights)."
+    },
+    "vit_rw_v2": {
+      "label": "ViT-B/16 (real-world v2)",
+      "kind": "vit",
+      "role": "real_world",
+      "path": "ml/vit/runs/vit_b16_rw_v2/best",
+      "eval_name": "vit_b16_rw_v2",
+      "description": "The ViT-B/16 above, further fine-tuned on real-world photographs (PlantDoc, PlantWild, PlantSeg, ...) with a laboratory replay buffer. Separate checkpoint; the original is unchanged."
+    },
+    "mobilenetv2_rw_v2": {
+      "label": "MobileNetV2 (real-world v2)",
+      "kind": "mobilenetv2",
+      "role": "real_world",
+      "path": "ml/mobilenet/runs/mnv2_rw_v2/best.pt",
+      "eval_name": "mnv2_rw_v2",
+      "description": "The MobileNetV2 above, further fine-tuned on real-world photographs. Separate checkpoint; the original is unchanged."
+    },
+    "cnn_rw_v2": {
+      "label": "Custom CNN (real-world v2)",
+      "kind": "cnn",
+      "role": "real_world",
+      "path": "ml/cnn/runs/cnn_rw_v2/best.pt",
+      "eval_name": "cnn_rw_v2",
+      "description": "The custom CNN above, further trained on real-world photographs. Separate checkpoint; the original is unchanged."
+    },
+    "vit_legacy": {
+      "label": "ViT (legacy checkpoint)",
+      "kind": "vit",
+      "role": "reference",
+      "path": "legacy_flask_app/models/trained_model",
+      "eval_name": "legacy_vit_eval",
+      "description": "Checkpoint served by the legacy Flask app: a fine-tune of the third-party model Abhiram4/PlantDiseaseDetectorVit2. Shown for reference only; NOT trained in this project."
+    },
+    "vit_rw_v3": {
+      "label": "ViT-B/16 (real-world v3)",
+      "kind": "vit",
+      "role": "real_world",
+      "path": "ml/vit/runs/vit_b16_rw_v3/best",
+      "eval_name": "vit_b16_rw_v3",
+      "description": "The ViT-B/16 real-world v2 model further fine-tuned on the leakage-checked v3 partition (adds PlantCity / GVLiD field photographs and capped controlled images). Separate checkpoint; earlier ones unchanged."
+    },
+    "mobilenetv2_rw_v3": {
+      "label": "MobileNetV2 (real-world v3)",
+      "kind": "mobilenetv2",
+      "role": "real_world",
+      "path": "ml/mobilenet/runs/mnv2_rw_v3/best.pt",
+      "eval_name": "mnv2_rw_v3",
+      "description": "MobileNetV2 real-world v2 further fine-tuned on the v3 partition. Separate checkpoint."
+    },
+    "cnn_rw_v3": {
+      "label": "Custom CNN (real-world v3)",
+      "kind": "cnn",
+      "role": "real_world",
+      "path": "ml/cnn/runs/cnn_rw_v3/best.pt",
+      "eval_name": "cnn_rw_v3",
+      "description": "Custom CNN real-world v2 further trained on the v3 partition. Separate checkpoint."
+    }
+  }
+}

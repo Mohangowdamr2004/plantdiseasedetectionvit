@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About &mdash; AgriVision</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+</head>
+<body>
+
+  <div class="site-nav-bar">
+    <nav class="site-nav">
+      <a class="brand" href="{{ url_for('home') }}">AgriVision</a>
+      <div class="links">
+        <a href="{{ url_for('about') }}">About</a>
+        <a href="{{ url_for('signin') }}">Sign in</a>
+        <a class="btn btn-primary" style="padding:9px 18px;" href="{{ url_for('signup') }}">Get started</a>
+      </div>
+    </nav>
+  </div>
+
+  <header class="container" style="padding-top:32px;">
+    <p class="eyebrow-note" style="margin-bottom:4px;">B.E. Capstone Project &middot; 2026&ndash;27</p>
+    <h1 style="max-width:20ch;">Plant Disease Detection and Treatment Recommendation Using Deep Learning</h1>
+    <p style="font-size:1.1rem;">
+      A Vision Transformer looks at a photo of a leaf, names the disease it
+      finds, shows the exact region that convinced it, and hands back
+      practical treatment and prevention steps &mdash; pulled from an
+      external, editable knowledge file rather than hardcoded in the app.
+    </p>
+  </header>
+
+  <section class="container">
+    <h2>How a photo becomes a diagnosis</h2>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:20px; margin-top:24px;">
+      <div class="card">
+        <p class="eyebrow-note" style="margin-bottom:6px;">1</p>
+        <h3 style="font-size:1.05rem;">Capture</h3>
+        <p>You upload a leaf photo or snap one with your camera.</p>
+      </div>
+      <div class="card">
+        <p class="eyebrow-note" style="margin-bottom:6px;">2</p>
+        <h3 style="font-size:1.05rem;">Validate &amp; preprocess</h3>
+        <p>The image is checked for format and size, then normalized to
+          RGB and resized for the model.</p>
+      </div>
+      <div class="card">
+        <p class="eyebrow-note" style="margin-bottom:6px;">3</p>
+        <h3 style="font-size:1.05rem;">ViT inference</h3>
+        <p>A Vision Transformer splits the leaf into patches and predicts
+          the most likely disease, with a confidence score.</p>
+      </div>
+      <div class="card">
+        <p class="eyebrow-note" style="margin-bottom:6px;">4</p>
+        <h3 style="font-size:1.05rem;">Attention heatmap</h3>
+        <p>Attention rollout traces which patches most influenced the
+          prediction, drawn back onto your original photo.</p>
+      </div>
+      <div class="card">
+        <p class="eyebrow-note" style="margin-bottom:6px;">5</p>
+        <h3 style="font-size:1.05rem;">Recommendation</h3>
+        <p>The disease label is matched against a JSON knowledge file for
+          its cause, treatment, and prevention guidance.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="container">
+    <h2>Tech stack</h2>
+    <p>Flask (Python) backend and templates, a Vision Transformer served
+      through Hugging Face Transformers + PyTorch, SQLite via
+      Flask-SQLAlchemy for accounts and scan history, and Pillow/NumPy for
+      image preprocessing and heatmap rendering &mdash; no heavier
+      dependencies than that, so it runs comfortably on a mid-range laptop.</p>
+  </section>
+
+  <section class="container">
+    <h2>Project team</h2>
+    <p class="eyebrow-note">Department of Computer Science &amp; Engineering &middot;
+      Siddaganga Institute of Technology, Tumakuru &middot; Visvesvaraya Technological University, Belagavi</p>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:16px; margin-top:20px;">
+      <div class="card"><strong>Jhenkar S</strong><br><span class="eyebrow-note">1SI23CS212</span></div>
+      <div class="card"><strong>Mohan Gowda MR</strong><br><span class="eyebrow-note">1SI23CS113</span></div>
+      <div class="card"><strong>Nanda Kumar</strong><br><span class="eyebrow-note">1SI23CS119</span></div>
+      <div class="card"><strong>Likhith D S</strong><br><span class="eyebrow-note">1SI23CS099</span></div>
+    </div>
+    <p style="margin-top:20px;">Guided by <strong>Ms. Yamuna H</strong>, Assistant Professor, Department of CSE.</p>
+  </section>
+
+  <footer class="container">
+    <p style="margin:0;">Batch B66 &middot; Academic Year 2026&ndash;27</p>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,371 @@
+{
+  "generated": "2026-11-14T20:36:39",
+  "what_this_is": "Verified healthy EXAMPLES from the PlantVillage-style dataset (dataset label = healthy and four independent classifiers agree). They are reference photographs for visual comparison, not the user's photo, not certified disease-free plants, and not field photographs.",
+  "crops_without_healthy_class": [
+    "Orange",
+    "Squash"
+  ],
+  "crops_without_eligible_image": [],
+  "references": {
+    "apple": {
+      "crop_key": "apple",
+      "raw_crop": "Apple",
+      "healthy_class": "Apple___healthy",
+      "file": "apple.jpg",
+      "sha256": "f25b1d56589696edf2c7f32ef5bb519df204e46e63382b8d6e89499c4f6de37b",
+      "source_dataset_path": "MP_dataset/Apple___healthy/98f456da-9871-48b8-b74a-a251dcfd1f9e___RS_HL 6123.JPG",
+      "dataset_split": "test",
+      "dataset_label": "Apple___healthy",
+      "model_predictions": {
+        "vit": {
+          "predicted_class": "Apple___healthy",
+          "confidence": 0.911744
+        },
+        "mobilenetv2": {
+          "predicted_class": "Apple___healthy",
+          "confidence": 0.941244
+        },
+        "cnn": {
+          "predicted_class": "Apple___healthy",
+          "confidence": 0.906859
+        },
+        "legacy_vit_reference": {
+          "predicted_class": "Apple___healthy",
+          "confidence": 0.999213
+        }
+      },
+      "selection_rule": "highest minimum confidence over ViT-B/16, MobileNetV2 and the custom CNN among test images whose dataset label is healthy and that all four evaluated models predicted as that healthy class",
+      "min_confidence_over_trained_models": 0.906859
+    },
+    "blueberry": {
+      "crop_key": "blueberry",
+      "raw_crop": "Blueberry",
+      "healthy_class": "Blueberry___healthy",
+      "file": "blueberry.jpg",
+      "sha256": "442002195af38f2018d64fb85f3cba78e9c9fa71edfa68729db0f42bcac22194",
+      "source_dataset_path": "MP_dataset/Blueberry___healthy/1e5dd6a5-2673-4258-8ca9-829a357119b9___RS_HL 0566_newPixel25.JPG",
+      "dataset_split": "test",
+      "dataset_label": "Blueberry___healthy",
+      "model_predictions": {
+        "vit": {
+          "predicted_class": "Blueberry___healthy",
+          "confidence": 0.914694
+        },
+        "mobilenetv2": {
+          "predicted_class": "Blueberry___healthy",
+          "confidence": 0.95151
+        },
+        "cnn": {
+          "predicted_class": "Blueberry___healthy",
+          "confidence": 0.930138
+        },
+        "legacy_vit_reference": {
+          "predicted_class": "Blueberry___healthy",
+          "confidence": 0.998439
+        }
+      },
+      "selection_rule": "highest minimum confidence over ViT-B/16, MobileNetV2 and the custom CNN among test images whose dataset label is healthy and that all four evaluated models predicted as that healthy class",
+      "min_confidence_over_trained_models": 0.914694
+    },
+    "cherry_including_sour": {
+      "crop_key": "cherry_including_sour",
+      "raw_crop": "Cherry_(including_sour)",
+      "healthy_class": "Cherry_(including_sour)___healthy",
+      "file": "cherry_including_sour.jpg",
+      "sha256": "af915997e4300c3ee89b4a7ae46b7104c0706b424d755c40cc8d14dd7b5a8544",
+      "source_dataset_path": "MP_dataset/Cherry_(including_sour)___healthy/a9a9f8a7-02d8-409e-800a-03d8fc721251___JR_HL 9697_flipTB.JPG",
+      "dataset_split": "test",
+      "dataset_label": "Cherry_(including_sour)___healthy",
+      "model_predictions": {
+        "vit": {
+          "predicted_class": "Cherry_(including_sour)___healthy",
+          "confidence": 0.913652
+        },
+        "mobilenetv2": {
+          "predicted_class": "Cherry_(including_sour)___healthy",
+          "confidence": 0.922509
+        },
+        "cnn": {
+          "predicted_class": "Cherry_(including_sour)___healthy",
+          "confidence": 0.928981
+        },
+        "legacy_vit_reference": {
+          "predicted_class": "Cherry_(including_sour)___healthy",
+          "confidence": 0.998974
+        }
+      },
+      "selection_rule": "highest minimum confidence over ViT-B/16, MobileNetV2 and the custom CNN among test images whose dataset label is healthy and that all four evaluated models predicted as that healthy class",
+      "min_confidence_over_trained_models": 0.913652
+    },
+    "corn_maize": {
+      "crop_key": "corn_maize",
+      "raw_crop": "Corn_(maize)",
+      "healthy_class": "Corn_(maize)___healthy",
+      "file": "corn_maize.jpg",
+      "sha256": "86b83197f5e001dc93f0c33c7856f061417b239ec914f4fbd6e594b735b811cc",
+      "source_dataset_path": "MP_dataset/Corn_(maize)___healthy/660085ff-5593-4fdf-9830-ebc93bf21a27___R.S_HL 8203 copy 2.jpg",
+      "dataset_split": "test",
+      "dataset_label": "Corn_(maize)___healthy",
+      "model_predictions": {
+        "vit": {
+          "predicted_class": "Corn_(maize)___healthy",
+          "confidence": 0.911707
+        },
+        "mobilenetv2": {
+          "predicted_class": "Corn_(maize)___healthy",
+          "confidence": 0.914442
+        },
+        "cnn": {
+          "predicted_class": "Corn_(maize)___healthy",
+          "confidence": 0.93086
+        },
+        "legacy_vit_reference": {
+          "predicted_class": "Corn_(maize)___healthy",
+          "confidence": 0.999311
+        }
+      },
+      "selection_rule": "highest minimum confidence over ViT-B/16, MobileNetV2 and the custom CNN among test images whose dataset label is healthy and that all four evaluated models predicted as that healthy class",
+      "min_confidence_over_trained_models": 0.911707
+    },
+    "grape": {
+      "crop_key": "grape",
+      "raw_crop": "Grape",
+      "healthy_class": "Grape___healthy",
+      "file": "grape.jpg",
+      "sha256": "7f57fea5510adc7b159db2475c4234f996aa109b1169cebc8b5ed304812f0031",
+      "source_dataset_path": "MP_dataset/Grape___healthy/509b9b28-8ecf-4713-a3b0-8b741212ab63___Mt.N.V_HL 8960_new30degFlipLR.JPG",
+      "dataset_split": "test",
+      "dataset_label": "Grape___healthy",
+      "model_predictions": {
+        "vit": {
+          "predicted_class": "Grape___healthy",
+          "confidence": 0.916693
+        },
+        "mobilenetv2": {
+          "predicted_class": "Grape___healthy",
+          "confidence": 0.92227
+        },
+        "cnn": {
+          "predicted_class": "Grape___healthy",
+          "confidence": 0.934174
+        },
+        "legacy_vit_reference": {
+          "predicted_class": "Grape___healthy",
+          "confidence": 0.998301
+        }
+      },
+      "selection_rule": "highest minimum confidence over ViT-B/16, MobileNetV2 and the custom CNN among test images whose dataset label is healthy and that all four evaluated models predicted as that healthy class",
+      "min_confidence_over_trained_models": 0.916693
+    },
+    "peach": {
+      "crop_key": "peach",
+      "raw_crop": "Peach",
+      "healthy_class": "Peach___healthy",
+      "file": "peach.jpg",
+      "sha256": "15567f5f963bdf83ce90466fc79230bab8639969711540a1f7f9a96d479d0a62",
+      "source_dataset_path": "MP_dataset/Peach___healthy/532604de-0396-4511-85e8-f9eb41ae2a45___Rutg._HL 2482_180deg.JPG",
+      "dataset_split": "test",
+      "dataset_label": "Peach___healthy",
+      "model_predictions": {
+        "vit": {
+          "predicted_class": "Peach___healthy",
+          "confidence": 0.918367
+        },
+        "mobilenetv2": {
+          "predicted_class": "Peach___healthy",
+          "confidence": 0.936306
+        },
+        "cnn": {
+          "predicted_class": "Peach___healthy",
+          "confidence": 0.931257
+        },
+        "legacy_vit_reference": {
+          "predicted_class": "Peach___healthy",
+          "confidence": 0.999387
+        }
+      },
+      "selection_rule": "highest minimum confidence over ViT-B/16, MobileNetV2 and the custom CNN among test images whose dataset label is healthy and that all four evaluated models predicted as that healthy class",
+      "min_confidence_over_trained_models": 0.918367
+    },
+    "pepper_bell": {
+      "crop_key": "pepper_bell",
+      "raw_crop": "Pepper,_bell",
+      "healthy_class": "Pepper,_bell___healthy",
+      "file": "pepper_bell.jpg",
+      "sha256": "f8bf4b26f651f1c6a1804c1590d939c1a1d8465bb41c5a800417bb1758f74717",
+      "source_dataset_path": "MP_dataset/Pepper,_bell___healthy/2fefe600-7bb1-4edd-86e7-0847c9e0e33c___JR_HL 8750_newPixel25.JPG",
+      "dataset_split": "test",
+      "dataset_label": "Pepper,_bell___healthy",
+      "model_predictions": {
+        "vit": {
+          "predicted_class": "Pepper,_bell___healthy",
+          "confidence": 0.906039
+        },
+        "mobilenetv2": {
+          "predicted_class": "Pepper,_bell___healthy",
+          "confidence": 0.927094
+        },
+        "cnn": {
+          "predicted_class": "Pepper,_bell___healthy",
+          "confidence": 0.921745
+        },
+        "legacy_vit_reference": {
+          "predicted_class": "Pepper,_bell___healthy",
+          "confidence": 0.999188
+        }
+      },
+      "selection_rule": "highest minimum confidence over ViT-B/16, MobileNetV2 and the custom CNN among test images whose dataset label is healthy and that all four evaluated models predicted as that healthy class",
+      "min_confidence_over_trained_models": 0.906039
+    },
+    "potato": {
+      "crop_key": "potato",
+      "raw_crop": "Potato",
+      "healthy_class": "Potato___healthy",
+      "file": "potato.jpg",
+      "sha256": "b0473c55957e6dc664fc42170abe5b066d8a8e13620cbc22250aac68187b6113",
+      "source_dataset_path": "MP_dataset/Potato___healthy/7948ada9-eabc-4cb7-a579-b73e938eb716___RS_HL 4185_newPixel25.JPG",
+      "dataset_split": "test",
+      "dataset_label": "Potato___healthy",
+      "model_predictions": {
+        "vit": {
+          "predicted_class": "Potato___healthy",
+          "confidence": 0.913574
+        },
+        "mobilenetv2": {
+          "predicted_class": "Potato___healthy",
+          "confidence": 0.920951
+        },
+        "cnn": {
+          "predicted_class": "Potato___healthy",
+          "confidence": 0.925275
+        },
+        "legacy_vit_reference": {
+          "predicted_class": "Potato___healthy",
+          "confidence": 0.998418
+        }
+      },
+      "selection_rule": "highest minimum confidence over ViT-B/16, MobileNetV2 and the custom CNN among test images whose dataset label is healthy and that all four evaluated models predicted as that healthy class",
+      "min_confidence_over_trained_models": 0.913574
+    },
+    "raspberry": {
+      "crop_key": "raspberry",
+      "raw_crop": "Raspberry",
+      "healthy_class": "Raspberry___healthy",
+      "file": "raspberry.jpg",
+      "sha256": "143f8600f405730217a0506a1b9cfcd93cf09c61e288e47cc9ffea587e118573",
+      "source_dataset_path": "MP_dataset/Raspberry___healthy/4a6ee5ab-d7a2-4ae6-b26b-5edb13e2567f___Mary_HL 9234_270deg.JPG",
+      "dataset_split": "test",
+      "dataset_label": "Raspberry___healthy",
+      "model_predictions": {
+        "vit": {
+          "predicted_class": "Raspberry___healthy",
+          "confidence": 0.917629
+        },
+        "mobilenetv2": {
+          "predicted_class": "Raspberry___healthy",
+          "confidence": 0.935511
+        },
+        "cnn": {
+          "predicted_class": "Raspberry___healthy",
+          "confidence": 0.942419
+        },
+        "legacy_vit_reference": {
+          "predicted_class": "Raspberry___healthy",
+          "confidence": 0.999439
+        }
+      },
+      "selection_rule": "highest minimum confidence over ViT-B/16, MobileNetV2 and the custom CNN among test images whose dataset label is healthy and that all four evaluated models predicted as that healthy class",
+      "min_confidence_over_trained_models": 0.917629
+    },
+    "soybean": {
+      "crop_key": "soybean",
+      "raw_crop": "Soybean",
+      "healthy_class": "Soybean___healthy",
+      "file": "soybean.jpg",
+      "sha256": "ab5520a81f8a6fb016416a8ec9661a5359fd3af8f3e1d2f758e00ad42bc9c65f",
+      "source_dataset_path": "MP_dataset/Soybean___healthy/f221da17-6c57-4745-a2c0-087c62239691___RS_HL 5357.JPG",
+      "dataset_split": "test",
+      "dataset_label": "Soybean___healthy",
+      "model_predictions": {
+        "vit": {
+          "predicted_class": "Soybean___healthy",
+          "confidence": 0.906268
+        },
+        "mobilenetv2": {
+          "predicted_class": "Soybean___healthy",
+          "confidence": 0.913807
+        },
+        "cnn": {
+          "predicted_class": "Soybean___healthy",
+          "confidence": 0.915404
+        },
+        "legacy_vit_reference": {
+          "predicted_class": "Soybean___healthy",
+          "confidence": 0.99953
+        }
+      },
+      "selection_rule": "highest minimum confidence over ViT-B/16, MobileNetV2 and the custom CNN among test images whose dataset label is healthy and that all four evaluated models predicted as that healthy class",
+      "min_confidence_over_trained_models": 0.906268
+    },
+    "strawberry": {
+      "crop_key": "strawberry",
+      "raw_crop": "Strawberry",
+      "healthy_class": "Strawberry___healthy",
+      "file": "strawberry.jpg",
+      "sha256": "8555e642ecae9f2a177b0ab290e7ecc1667cce4d00bd8bfbd8431035403355bd",
+      "source_dataset_path": "MP_dataset/Strawberry___healthy/4beddcd4-6c36-4e8e-9ec6-34bcd7d9d11e___RS_HL 4623.JPG",
+      "dataset_split": "test",
+      "dataset_label": "Strawberry___healthy",
+      "model_predictions": {
+        "vit": {
+          "predicted_class": "Strawberry___healthy",
+          "confidence": 0.911228
+        },
+        "mobilenetv2": {
+          "predicted_class": "Strawberry___healthy",
+          "confidence": 0.940015
+        },
+        "cnn": {
+          "predicted_class": "Strawberry___healthy",
+          "confidence": 0.936512
+        },
+        "legacy_vit_reference": {
+          "predicted_class": "Strawberry___healthy",
+          "confidence": 0.999437
+        }
+      },
+      "selection_rule": "highest minimum confidence over ViT-B/16, MobileNetV2 and the custom CNN among test images whose dataset label is healthy and that all four evaluated models predicted as that healthy class",
+      "min_confidence_over_trained_models": 0.911228
+    },
+    "tomato": {
+      "crop_key": "tomato",
+      "raw_crop": "Tomato",
+      "healthy_class": "Tomato___healthy",
+      "file": "tomato.jpg",
+      "sha256": "971a9c818ad31456ec2ec412383f00119d9936375044c205a165524b025501c7",
+      "source_dataset_path": "MP_dataset/Tomato___healthy/1b855a60-d30c-4ed9-8f25-cffe523b436b___GH_HL Leaf 249.1_newPixel25.JPG",
+      "dataset_split": "test",
+      "dataset_label": "Tomato___healthy",
+      "model_predictions": {
+        "vit": {
+          "predicted_class": "Tomato___healthy",
+          "confidence": 0.914963
+        },
+        "mobilenetv2": {
+          "predicted_class": "Tomato___healthy",
+          "confidence": 0.913828
+        },
+        "cnn": {
+          "predicted_class": "Tomato___healthy",
+          "confidence": 0.933802
+        },
+        "legacy_vit_reference": {
+          "predicted_class": "Tomato___healthy",
+          "confidence": 0.999122
+        }
+      },
+      "selection_rule": "highest minimum confidence over ViT-B/16, MobileNetV2 and the custom CNN among test images whose dataset label is healthy and that all four evaluated models predicted as that healthy class",
+      "min_confidence_over_trained_models": 0.913828
+    }
+  }
+}

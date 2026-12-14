@@ -1,0 +1,226 @@
+{
+ "https://extension.colostate.edu/resource/insect-control-insecticidal-soap/": {
+  "status": 200,
+  "title": "Insect Control: Insecticidal Soap | Colorado State University Extension",
+  "date": "2026-11-19",
+  "used_by": [
+   "organic-and-low-toxicity-pest-management"
+  ]
+ },
+ "https://extension.colostate.edu/resource/plant-nutrition/": {
+  "status": 200,
+  "title": "Plant Nutrition | CSU Extension",
+  "date": "2026-11-19",
+  "used_by": [
+   "nutrient-deficiency-symptoms"
+  ]
+ },
+ "https://extension.missouri.edu/g6203": {
+  "status": 403,
+  "title": null,
+  "date": "2026-11-19",
+  "used_by": [
+   "common-garden-problems-where-to-start"
+  ]
+ },
+ "https://extension.missouri.edu/news/cover-crops-improve-garden-soil": {
+  "status": 403,
+  "title": null,
+  "date": "2026-11-19",
+  "used_by": [
+   "soil-health-compost-and-soil-ph",
+   "seasonal-plant-care"
+  ]
+ },
+ "https://extension.missouri.edu/news/tips-on-watering-your-garden": {
+  "status": 403,
+  "title": null,
+  "date": "2026-11-19",
+  "used_by": [
+   "watering-and-irrigation"
+  ]
+ },
+ "https://extension.missouri.edu/publications/g6202": {
+  "status": 403,
+  "title": null,
+  "date": "2026-11-19",
+  "used_by": [
+   "preventing-plant-diseases-rotation-sanitation-and-airflow",
+   "seasonal-plant-care"
+  ]
+ },
+ "https://extension.missouri.edu/publications/g6960": {
+  "status": 403,
+  "title": null,
+  "date": "2026-11-19",
+  "used_by": [
+   "mulching"
+  ]
+ },
+ "https://extension.oregonstate.edu/news/fight-bugs-garden-ipm": {
+  "status": 403,
+  "title": null,
+  "date": "2026-11-19",
+  "used_by": [
+   "organic-and-low-toxicity-pest-management"
+  ]
+ },
+ "https://extension.oregonstate.edu/news/prune-apple-trees-late-winter-stronger-growth-better-fruit": {
+  "status": 200,
+  "title": "Prune apple trees in late winter for stronger growth and better fruit | OSU Extension Service",
+  "date": "2026-11-19",
+  "used_by": [
+   "pruning-spacing-and-airflow",
+   "seasonal-plant-care"
+  ]
+ },
+ "https://extension.psu.edu/practical-tips-for-healthy-soil-in-a-home-garden": {
+  "status": 200,
+  "title": "Practical Tips for Healthy Soil in a Home Garden",
+  "date": "2026-11-19",
+  "used_by": [
+   "fertilizers-and-plant-nutrients",
+   "plant-growth-basics-light-water-nutrients-and-temperature"
+  ]
+ },
+ "https://extension.psu.edu/watering-to-beat-the-summer-heat": {
+  "status": 200,
+  "title": "Watering to Beat the Summer Heat",
+  "date": "2026-11-19",
+  "used_by": [
+   "watering-and-irrigation"
+  ]
+ },
+ "https://extension.psu.edu/what-you-need-to-know-about-reading-a-pesticide-label": {
+  "status": 200,
+  "title": "What You Need to Know about Reading a Pesticide Label",
+  "date": "2026-11-19",
+  "used_by": [
+   "pesticide-and-fungicide-safety-labels-and-local-rules"
+  ]
+ },
+ "https://extension.umd.edu/resource/aphids-home-gardens": {
+  "status": 200,
+  "title": "Aphids in Home Gardens | University of Maryland Extension",
+  "date": "2026-11-19",
+  "used_by": [
+   "organic-and-low-toxicity-pest-management"
+  ]
+ },
+ "https://extension.umd.edu/resource/diagnose-indoor-plant-problems": {
+  "status": 200,
+  "title": "Diagnose Indoor Plant Problems | University of Maryland Extension",
+  "date": "2026-11-19",
+  "used_by": [
+   "overwatering-and-underwatering"
+  ]
+ },
+ "https://extension.umd.edu/resource/garden-fertilizer-basics": {
+  "status": 200,
+  "title": "Garden Fertilizer Basics | University of Maryland Extension",
+  "date": "2026-11-19",
+  "used_by": [
+   "fertilizers-and-plant-nutrients"
+  ]
+ },
+ "https://extension.umd.edu/resource/how-start-vegetable-garden": {
+  "status": 200,
+  "title": "How to Start a Vegetable Garden | University of Maryland Extension",
+  "date": "2026-11-19",
+  "used_by": [
+   "watering-and-irrigation",
+   "plant-growth-basics-light-water-nutrients-and-temperature"
+  ]
+ },
+ "https://extension.umd.edu/resource/improve-soil-health-climate-resilient-garden": {
+  "status": 200,
+  "title": "Improve Soil Health for a Climate-Resilient Garden | University of Maryland Extension",
+  "date": "2026-11-19",
+  "used_by": [
+   "soil-health-compost-and-soil-ph"
+  ]
+ },
+ "https://extension.umd.edu/resource/overwatered-indoor-plants": {
+  "status": 200,
+  "title": "Overwatered Indoor Plants | University of Maryland Extension",
+  "date": "2026-11-19",
+  "used_by": [
+   "overwatering-and-underwatering"
+  ]
+ },
+ "https://extension.umn.edu/how/preventing-plant-diseases-garden": {
+  "status": 403,
+  "title": null,
+  "date": "2026-11-19",
+  "used_by": [
+   "preventing-plant-diseases-rotation-sanitation-and-airflow",
+   "keeping-plants-healthy-a-regular-care-routine"
+  ]
+ },
+ "https://extension.umn.edu/managing-soil-and-nutrients/living-soil-healthy-garden": {
+  "status": 403,
+  "title": null,
+  "date": "2026-11-19",
+  "used_by": [
+   "soil-health-compost-and-soil-ph"
+  ]
+ },
+ "https://extension.umn.edu/managing-soil-and-nutrients/mulching-soil-and-garden-health": {
+  "status": 403,
+  "title": null,
+  "date": "2026-11-19",
+  "used_by": [
+   "mulching"
+  ]
+ },
+ "https://extension.umn.edu/managing-soil-and-nutrients/soil-testing-lawns-and-gardens": {
+  "status": 403,
+  "title": null,
+  "date": "2026-11-19",
+  "used_by": [
+   "fertilizers-and-plant-nutrients"
+  ]
+ },
+ "https://extension.umn.edu/yard-and-garden-news/winter-pruning-basics-what-you-can-and-shouldnt-cut-now": {
+  "status": 403,
+  "title": null,
+  "date": "2026-11-19",
+  "used_by": [
+   "pruning-spacing-and-airflow"
+  ]
+ },
+ "https://ipm.ucanr.edu/home-and-landscape/common-nutrient-deficiency-symptoms/": {
+  "status": 200,
+  "title": "Common Nutrient Deficiency Symptoms / Home and Landscape / UC Statewide IPM Program (UC IPM)",
+  "date": "2026-11-19",
+  "used_by": [
+   "nutrient-deficiency-symptoms",
+   "common-garden-problems-where-to-start"
+  ]
+ },
+ "https://ipm.ucanr.edu/home-and-landscape/understanding-pesticides/": {
+  "status": 200,
+  "title": "Understanding Pesticides / Home and Landscape / UC Statewide IPM Program (UC IPM)",
+  "date": "2026-11-19",
+  "used_by": [
+   "pesticide-and-fungicide-safety-labels-and-local-rules"
+  ]
+ },
+ "https://ipm.ucanr.edu/what-is-ipm/": {
+  "status": 200,
+  "title": "What Is Integrated Pest Management (IPM)? / UC Statewide IPM Program (UC IPM)",
+  "date": "2026-11-19",
+  "used_by": [
+   "integrated-pest-management-ipm",
+   "keeping-plants-healthy-a-regular-care-routine"
+  ]
+ },
+ "https://npic.orst.edu/health/readlabel.html": {
+  "status": 200,
+  "title": "Reading Pesticide Labels",
+  "date": "2026-11-19",
+  "used_by": [
+   "pesticide-and-fungicide-safety-labels-and-local-rules"
+  ]
+ }
+}

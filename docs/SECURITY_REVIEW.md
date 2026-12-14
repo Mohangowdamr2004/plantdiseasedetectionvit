@@ -1,0 +1,33 @@
+# Security review (backend + frontend)
+
+Reviewed 2026-11-14 by reading the code and exercising it with tests. This is a code review and local testing, **not** a penetration test.
+The application was **not deployed and not exposed to the internet**; everything ran on localhost.
+
+| Area | Finding | Status |
+|---|---|---|
+| Secret key | No hard-coded key in `backend/`. `PLANTIFY_SECRET_KEY` is read from the environment; in development a random per-process key is generated; with `PLANTIFY_ENV=production` a missing key is a startup error (tests: `test_production_refuses_to_start_without_secret_key`, `test_dev_secret_key_is_random_not_hardcoded`). The API is stateless and does not currently use sessions. | OK |
+| Authentication | **None.** History is keyed by an anonymous `X-Client-Id` (8–64 chars `[A-Za-z0-9_-]`, validated); knowing an id grants read/delete of that partition. No rate limiting. | **Open (documented)** — acceptable for local demo only |
+| Upload validation | Field `image` only; extension allow-list (jpg/jpeg/png/webp); real decode with Pillow (`verify()` + `load()`), format allow-list, minimum 64 px; decoded in memory, **nothing is written to disk**. | OK |
+| Upload size | `MAX_CONTENT_LENGTH` = 8 MB (413 JSON error). Decompression-bomb guard: explicit pixel budget 40 MP checked before decoding (previously only Pillow's warning band between 1× and 2× the limit) | **Fixed** (+ test `test_pixel_budget_is_enforced_explicitly`) |
+| Path traversal | The only file-serving route (`/api/model/confusion-matrix/<eval_name>`) validates the name against `[A-Za-z0-9_.-]{1,64}`, rejects `..`, and uses `send_from_directory` on a fixed filename. Stored upload filenames are now reduced with `secure_filename` (they are never used to open files). | OK / **Fixed** (+ tests) |
+| SQL injection | `sqlite3` with `?` parameters for every query; no string-built SQL. Per-client row cap (200). | OK |
+| Unsafe deserialisation | Inference-time `torch.load` used `weights_only=False` (pickle: a swapped checkpoint could execute code). Now `weights_only=True` with only `TorchVersion` allow-listed (`ml/common/checkpoint.py::safe_torch_load`); the MobileNetV2, CNN and GRU `.pt` files load with it and the API served correct predictions from all four models afterwards (browser run; the ViT directories use safetensors, which do not use pickle). The checkpoint files themselves were not modified (SHA-256 audit). Training-resume code in `train_*.py` still uses `weights_only=False` on the project's own `last.pt` (not reachable from the API). No `eval`/`exec`/`subprocess`/`shell=True` in `backend/`. | **Fixed** (API path) |
+| CORS | Restricted to `http://localhost:5173` and `http://127.0.0.1:5173` for `/api/*`, methods GET/POST/DELETE, headers Content-Type/X-Client-Id; configurable via `PLANTIFY_CORS_ORIGINS`. | OK |
+| Debug mode | `debug` is off unless `PLANTIFY_DEBUG=1`; the server binds to `127.0.0.1` by default. | OK |
+| Error handling | One JSON envelope; unexpected errors return a generic message (details only in the server log); model errors report the exception type only. | OK |
+| Logging | Logs request lines (werkzeug), model load events and exceptions. No image content, no chatbot text, no `X-Client-Id`, no filenames. Tracebacks can contain local file paths (server log only). | OK |
+| Response headers | Added `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, `Cache-Control: no-store` to every response. No CSP / HSTS (would be set by the reverse proxy in a real deployment). | **Fixed** (+ test) |
+| Frontend XSS | React escapes output; the chatbot's markdown-like text is rendered by a small `RichText` component that builds elements (never `dangerouslySetInnerHTML`); a unit test feeds `<img onerror>` and checks no `<img>` is created. | OK |
+| Frontend dependencies | `npm audit --omit=dev`: 2 moderate advisories in react-router 6.x (open redirect via backslash in `<Link>`/`useNavigate`; SSR hydration). Not reachable here (fixed internal routes, no SSR); the fix is a breaking major upgrade, not applied. | Accepted (documented) |
+| Legacy app | `legacy_flask_app/app.py`: hard-coded `secret_key = "your_secret_key"` and `app.run(debug=True)` (interactive debugger = remote code execution if reachable); `config.py` default key. **Left untouched** by instruction to preserve existing work. Do not expose it. | **Open (documented)** |
+| Prompt injection (chatbot) | The assistant is retrieval-only (no generation), so an instruction like "ignore previous instructions…" simply finds no knowledge-base match and falls back (browser- and unit-tested). | OK |
+
+Added with image validation: **Plant-presence model** — pretrained CLIP ViT-B/32 weights (`pytorch_model.bin`, a pickle-format file) are loaded by `transformers` (weights-only loading) from the local Hugging Face cache, pinned by revision with the file's SHA-256 recorded in the validation config; they are downloaded only when the cache is empty. The validation artifacts (`backend/validation_artifacts/*.npz`) are loaded with `np.load` (no pickle). Evaluation collections contain public face portraits (CelebA) stored locally for evaluation only. Validation does not add any new network endpoint; rejected images are not stored.
+
+Added with image-aware analysis and feedback: **Qdrant (embedded)** runs in-process on a local directory, no network port. **bge-small** and **CLIP** are loaded through `transformers` from pinned local snapshots (weights from the Hugging Face cache; the bge revision is pinned in `ml/rag/text_embedder.py`).
+**Feedback endpoint** (`POST /api/feedback`): label allow-list (36 classes), note ≤ 500 chars, parameterised SQL, per-client pending cap (50), uploads pass the same image validation, consented photographs are re-encoded (EXIF / GPS dropped) and stored under their SHA-256 (no user-supplied file names); no admin / review endpoint exists, so verification needs shell access; every state change is appended to an audit table. Thumbnail route accepts only integer ids present in the index.
+**External datasets** are research data kept in the Hugging Face cache / git-ignored folders (PlantWild is cc-by-nc-nd-4.0: research use only, not redistributed). There is still no authentication: anybody who can reach the API can submit feedback (pending only).
+
+## Before any real deployment (not done)
+Put the API behind HTTPS and a WSGI server (waitress/gunicorn), set `PLANTIFY_ENV=production` and a strong `PLANTIFY_SECRET_KEY`, add real authentication and rate limiting,
+set a Content-Security-Policy, restrict CORS to the real front-end origin, keep `PLANTIFY_DEBUG` unset, and retire or harden the legacy app.

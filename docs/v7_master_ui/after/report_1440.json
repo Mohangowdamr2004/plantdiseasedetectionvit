@@ -1,0 +1,193 @@
+{
+ "base": "http://localhost:5173",
+ "widths": [
+  1440
+ ],
+ "rows": [
+  {
+   "width": 1440,
+   "page": "dashboard",
+   "innerWidth": 1440,
+   "scrollWidth": 1425,
+   "overflowX": false,
+   "h1": 1,
+   "broken": [],
+   "smallTargets": [],
+   "nSmall": 0,
+   "wide": [],
+   "hasMain": true,
+   "hasNav": true,
+   "imgsWithoutAlt": 0,
+   "title": "Plantify — Plant Disease Detection"
+  },
+  {
+   "width": 1440,
+   "page": "detect",
+   "innerWidth": 1440,
+   "scrollWidth": 1425,
+   "overflowX": false,
+   "h1": 1,
+   "broken": [],
+   "smallTargets": [
+    "INPUT 18x18",
+    "INPUT 18x18",
+    "INPUT 18x18"
+   ],
+   "nSmall": 3,
+   "wide": [],
+   "hasMain": true,
+   "hasNav": true,
+   "imgsWithoutAlt": 0,
+   "title": "Plantify — Plant Disease Detection"
+  },
+  {
+   "width": 1440,
+   "page": "capture",
+   "innerWidth": 1440,
+   "scrollWidth": 1425,
+   "overflowX": false,
+   "h1": 1,
+   "broken": [],
+   "smallTargets": [
+    "INPUT 18x18",
+    "INPUT 18x18",
+    "INPUT 18x18"
+   ],
+   "nSmall": 3,
+   "wide": [],
+   "hasMain": true,
+   "hasNav": true,
+   "imgsWithoutAlt": 0,
+   "title": "Plantify — Plant Disease Detection"
+  },
+  {
+   "width": 1440,
+   "page": "detect_with_image",
+   "innerWidth": 1440,
+   "scrollWidth": 1425,
+   "overflowX": false,
+   "h1": 1,
+   "broken": [],
+   "smallTargets": [
+    "INPUT 18x18",
+    "INPUT 18x18",
+    "INPUT 18x18"
+   ],
+   "nSmall": 3,
+   "wide": [],
+   "hasMain": true,
+   "hasNav": true,
+   "imgsWithoutAlt": 0,
+   "title": "Plantify — Plant Disease Detection"
+  },
+  {
+   "width": 1440,
+   "page": "result_confirmed",
+   "innerWidth": 1440,
+   "scrollWidth": 1425,
+   "overflowX": false,
+   "h1": 1,
+   "broken": [],
+   "smallTargets": [
+    "Heatmap opacity 624x32",
+    "Heatmap opacity 624x32",
+    "INPUT 18x18"
+   ],
+   "nSmall": 3,
+   "wide": [],
+   "hasMain": true,
+   "hasNav": true,
+   "imgsWithoutAlt": 0,
+   "title": "Plantify — Plant Disease Detection"
+  },
+  {
+   "width": 1440,
+   "page": "models",
+   "innerWidth": 1440,
+   "scrollWidth": 1425,
+   "overflowX": false,
+   "h1": 1,
+   "broken": [],
+   "smallTargets": [
+    "INPUT 18x18"
+   ],
+   "nSmall": 1,
+   "wide": [],
+   "hasMain": true,
+   "hasNav": true,
+   "imgsWithoutAlt": 0,
+   "title": "Plantify — Plant Disease Detection"
+  },
+  {
+   "width": 1440,
+   "page": "assistant",
+   "innerWidth": 1440,
+   "scrollWidth": 1425,
+   "overflowX": false,
+   "h1": 1,
+   "broken": [],
+   "smallTargets": [],
+   "nSmall": 0,
+   "wide": [],
+   "hasMain": true,
+   "hasNav": true,
+   "imgsWithoutAlt": 0,
+   "title": "Plantify — Plant Disease Detection"
+  },
+  {
+   "width": 1440,
+   "page": "history",
+   "innerWidth": 1440,
+   "scrollWidth": 1440,
+   "overflowX": false,
+   "h1": 1,
+   "broken": [],
+   "smallTargets": [],
+   "nSmall": 0,
+   "wide": [],
+   "hasMain": true,
+   "hasNav": true,
+   "imgsWithoutAlt": 0,
+   "title": "Plantify — Plant Disease Detection"
+  },
+  {
+   "width": 1440,
+   "page": "about",
+   "innerWidth": 1440,
+   "scrollWidth": 1425,
+   "overflowX": false,
+   "h1": 1,
+   "broken": [],
+   "smallTargets": [],
+   "nSmall": 0,
+   "wide": [],
+   "hasMain": true,
+   "hasNav": true,
+   "imgsWithoutAlt": 0,
+   "title": "Plantify — Plant Disease Detection"
+  },
+  {
+   "width": 1440,
+   "page": "not_found",
+   "innerWidth": 1440,
+   "scrollWidth": 1440,
+   "overflowX": false,
+   "h1": 1,
+   "broken": [],
+   "smallTargets": [],
+   "nSmall": 0,
+   "wide": [],
+   "hasMain": true,
+   "hasNav": true,
+   "imgsWithoutAlt": 0,
+   "title": "Plantify — Plant Disease Detection"
+  }
+ ],
+ "consoleErrors": [],
+ "keyboard": {
+  "focusable": 15,
+  "dropzoneTabbable": true,
+  "hasVisibleFocusStyle": true
+ },
+ "historyCleanup": "{\"data\":{\"deleted\":1},\"success\":true}"
+}

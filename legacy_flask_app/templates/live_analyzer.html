@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en" class="remember-theme">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Live Analyzer — Agricultural Assistant</title>
+
+  <link rel="shortcut icon" href="{{ url_for('static', filename='media/favicons/favicon.png') }}">
+  <link rel="stylesheet" id="css-main" href="{{ url_for('static', filename='css/dashmix.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/theme.css') }}">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+  <script src="{{ url_for('static', filename='js/setTheme.js') }}"></script>
+</head>
+
+<body>
+  <div id="page-container">
+    {% include "_main_nav.html" %}
+
+    <main id="main-container">
+      <div class="container py-4" style="max-width: 1000px;">
+
+        <div class="text-center mb-4">
+          <h1 class="fw-bold display-6" style="color:#1b3327;">Live Plant Health Analyzer</h1>
+          <p class="text-muted">Point your camera at a leaf, capture a frame, and get a real prediction from the
+            same trained model used for uploads — plus attention heatmap, affected region, and grounded
+            agricultural guidance.</p>
+          <span id="stateBadge" class="live-state-badge live-state-badge--ready">
+            <span class="dot"></span><span id="stateBadgeText">Camera ready</span>
+          </span>
+        </div>
+
+        <!-- Camera -->
+        <div class="diagnosis-card mb-4 text-center">
+          <div class="camera-frame mb-3">
+            <video id="liveVideo" autoplay playsinline muted style="display:none;"></video>
+            <img id="capturedFrame" style="display:none;" alt="Last captured frame">
+            <div id="cameraPlaceholder" class="camera-frame__placeholder">
+              <div>
+                <i class="bi bi-camera-video fs-1 d-block mb-2"></i>
+                Camera is off. Click "Start Camera" to begin.
+              </div>
+            </div>
+          </div>
+          <canvas id="captureCanvas" style="display:none;"></canvas>
+
+          <div class="d-flex flex-wrap justify-content-center gap-2 mb-3">
+            <button type="button" id="btnStartCamera" class="btn btn-outline-primary">
+              <i class="bi bi-camera-video me-1"></i> Start Camera
+            </button>
+            <button type="button" id="btnCaptureAnalyze" class="btn btn-primary" disabled>
+              <i class="bi bi-search me-1"></i> Capture &amp; Analyze
+            </button>
+            <button type="button" id="btnAnalyzeAnother" class="btn btn-alt-secondary" style="display:none;">
+              <i class="bi bi-arrow-repeat me-1"></i> Analyze Another Frame
+            </button>
+          </div>
+
+          <div class="d-flex justify-content-center align-items-center gap-2">
+            <label for="intervalInput" class="mb-0 small text-muted">Analysis cooldown (seconds):</label>
+            <input type="number" id="intervalInput" class="form-control form-control-sm" style="width:80px;"
+                   min="0.5" max="5" step="0.5" value="1">
+          </div>
+          <p id="cameraError" class="text-danger small mt-2" style="display:none;"></p>
+        </div>
+
+        <!-- Results (populated by JS, same result shape as the upload flow) -->
+        <div id="liveResults" style="display:none;">
+
+          <div class="diagnosis-card diagnosis-card--summary">
+            <div class="diagnosis-card__icon"><i class="bi bi-clipboard2-pulse"></i></div>
+            <div>
+              <p class="diagnosis-card__eyebrow">Live Result</p>
+              <h3 class="diagnosis-card__title" id="liveDiseaseName"></h3>
+              <p class="diagnosis-card__confidence" id="liveConfidence"></p>
+            </div>
+          </div>
+
+          <div class="diagnosis-card mt-3">
+            <h5 class="diagnosis-card__heading"><i class="bi bi-images text-primary me-1"></i> Visual Comparison</h5>
+            <div class="visual-compare">
+              <div class="visual-compare__item">
+                <p class="visual-compare__label">Original Image</p>
+                <div class="visual-compare__frame"><img id="liveOriginalImage" alt="Captured frame"></div>
+              </div>
+              <div class="visual-compare__item">
+                <p class="visual-compare__label">ViT Attention Heatmap</p>
+                <div class="visual-compare__frame"><img id="liveHeatmapImage" alt="Attention heatmap"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="diagnosis-card mt-3">
+            <h5 class="diagnosis-card__heading"><i class="bi bi-crop text-success me-1"></i> Affected Region</h5>
+            <p id="liveRegionUnavailable" class="region-unavailable-note" hidden>
+              <i class="bi bi-exclamation-triangle me-1"></i> No reliable affected region detected.
+            </p>
+            <div id="liveRegionCards" class="row g-3 justify-content-center"></div>
+          </div>
+
+          <!-- Agricultural Analysis: from rag_engine.py via /api/ai-analysis,
+               NEVER from the classifier -- populated only after a successful
+               /detect response, using that response's raw_label + confidence. -->
+          <div class="diagnosis-card mt-3">
+            <h5 class="diagnosis-card__heading"><i class="bi bi-journal-text text-primary me-1"></i> Agricultural Analysis</h5>
+            <div id="aiAnalysisLoading" class="text-muted small">Retrieving grounded agricultural knowledge…</div>
+            <div id="aiAnalysisError" class="text-danger small" style="display:none;">
+              Agricultural analysis is currently unavailable. Treatment/prevention information above is still accurate and unaffected.
+            </div>
+            <div id="aiAnalysisContent" style="display:none;">
+              <dl class="mb-0">
+                <dt>What was detected?</dt><dd id="aaWhat" class="text-muted mb-3"></dd>
+                <dt>Why this diagnosis?</dt><dd id="aaWhy" class="text-muted mb-3"></dd>
+                <dt>Symptoms to watch</dt><dd id="aaSymptoms" class="text-muted mb-3" style="white-space:pre-line;"></dd>
+                <dt>Recommended treatment</dt><dd id="aaTreatment" class="text-muted mb-3" style="white-space:pre-line;"></dd>
+                <dt>Prevention steps</dt><dd id="aaPrevention" class="text-muted mb-3" style="white-space:pre-line;"></dd>
+                <dt>Crop management</dt><dd id="aaCropMgmt" class="text-muted mb-3"></dd>
+                <dt>Immediate next action</dt><dd id="aaImmediate" class="text-muted mb-3"></dd>
+                <dt>When to consult an expert</dt><dd id="aaExpert" class="text-muted mb-0"></dd>
+              </dl>
+            </div>
+          </div>
+
+          <!-- Ask about this plant -->
+          <div class="diagnosis-card mt-3 mb-4">
+            <h5 class="diagnosis-card__heading"><i class="bi bi-chat-dots text-primary me-1"></i> Ask About This Plant</h5>
+            <div id="askAiThread" class="ask-ai-thread"></div>
+            <div class="d-flex gap-2">
+              <input type="text" id="askAiInput" class="form-control" placeholder="e.g. Can this spread? What should I do now?">
+              <button type="button" id="btnAskAi" class="btn btn-primary"><i class="bi bi-send me-1"></i> Ask</button>
+            </div>
+            <div class="small text-muted mt-2">
+              Try: "What should I do now?" · "Can this spread?" · "What conditions make it worse?" ·
+              "How can I prevent this next season?" · "How do I distinguish this from a similar disease?"
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/dashmix.app.min.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/lib/jquery.min.js') }}"></script>
+
+  <script>
+    // ------------------------------------------------------------------
+    // Real-time camera analyzer. Frame capture -> /detect (the SAME
+    // endpoint the upload flow uses -- no duplicated prediction logic)
+    // -> Agricultural Analysis (/api/ai-analysis) -> Ask
+    // (/api/ask-ai). This file never calls the model directly and
+    // never computes a label/confidence itself.
+    // ------------------------------------------------------------------
+    const video = document.getElementById('liveVideo');
+    const capturedFrame = document.getElementById('capturedFrame');
+    const cameraPlaceholder = document.getElementById('cameraPlaceholder');
+    const canvas = document.getElementById('captureCanvas');
+    const btnStartCamera = document.getElementById('btnStartCamera');
+    const btnCaptureAnalyze = document.getElementById('btnCaptureAnalyze');
+    const btnAnalyzeAnother = document.getElementById('btnAnalyzeAnother');
+    const cameraError = document.getElementById('cameraError');
+    const intervalInput = document.getElementById('intervalInput');
+    const stateBadge = document.getElementById('stateBadge');
+    const stateBadgeText = document.getElementById('stateBadgeText');
+    const liveResults = document.getElementById('liveResults');
+
+    let cameraStream = null;
+    let currentRawLabel = null;   // set after a successful /detect, used by the analysis + Q&A panels
+    let currentConfidence = null;
+
+    function setState(kind, text) {
+      // kind: ready | analyzing | complete | warning | error
+      stateBadge.className = 'live-state-badge live-state-badge--' + kind;
+      stateBadgeText.textContent = text;
+    }
+
+    async function startCamera() {
+      cameraError.style.display = 'none';
+      try {
+        cameraStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+        video.srcObject = cameraStream;
+        video.style.display = 'block';
+        capturedFrame.style.display = 'none';
+        cameraPlaceholder.style.display = 'none';
+        btnCaptureAnalyze.disabled = false;
+        setState('ready', 'Camera ready');
+      } catch (err) {
+        setState('error', 'Camera permission denied');
+        cameraError.textContent = 'Could not access the camera. Check your browser permissions and try again.';
+        cameraError.style.display = 'block';
+      }
+    }
+    btnStartCamera.addEventListener('click', startCamera);
+
+    function captureFrameBlob() {
+      canvas.width = video.videoWidth;
+      canvas.height = video.videoHeight;
+      canvas.getContext('2d').drawImage(video, 0, 0);
+      return new Promise((resolve) => canvas.toBlob((blob) => resolve(blob), 'image/jpeg', 0.92));
+    }
+
+    function renderAffectedRegions(regions, label) {
+      const container = document.getElementById('liveRegionCards');
+      const unavailableNote = document.getElementById('liveRegionUnavailable');
+      container.innerHTML = '';
+      if (!regions || regions.length === 0) {
+        unavailableNote.hidden = false;
+        return;
+      }
+      unavailableNote.hidden = true;
+      regions.forEach((region, index) => {
+        const col = document.createElement('div');
+        col.className = 'col-12 col-md-6';
+        const card = document.createElement('div');
+        card.className = 'border rounded p-3 h-100';
+        card.style.borderColor = '#198754';
+        card.style.borderWidth = '2px';
+        card.style.background = '#f0fff4';
+        const title = document.createElement('h6');
+        title.className = 'fw-bold text-success text-uppercase mb-2';
+        title.style.fontSize = '0.8rem';
+        title.textContent = regions.length > 1 ? `Affected Region ${index + 1}` : 'Affected Region';
+        card.appendChild(title);
+        const img = document.createElement('img');
+        img.src = 'data:image/png;base64,' + region.region_base64;
+        img.className = 'img-fluid rounded mb-2';
+        img.alt = 'Cropped photo of the affected leaf area';
+        card.appendChild(img);
+        const confP = document.createElement('p');
+        confP.className = 'mb-1';
+        confP.innerHTML = '<strong>Region Confidence:</strong> ' + region.confidence.toFixed(2) + '%';
+        card.appendChild(confP);
+        const diseaseP = document.createElement('p');
+        diseaseP.className = 'mb-0 text-muted small';
+        diseaseP.innerHTML = '<strong>Detected Disease:</strong> ' + label;
+        card.appendChild(diseaseP);
+        col.appendChild(card);
+        container.appendChild(col);
+      });
+    }
+
+    async function loadAiAnalysis(rawLabel, confidence) {
+      const loading = document.getElementById('aiAnalysisLoading');
+      const errorEl = document.getElementById('aiAnalysisError');
+      const content = document.getElementById('aiAnalysisContent');
+      loading.style.display = 'block';
+      errorEl.style.display = 'none';
+      content.style.display = 'none';
+      try {
+        const resp = await fetch("{{ url_for('ai_analysis') }}", {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ raw_label: rawLabel, confidence: confidence }),
+        });
+        if (!resp.ok) throw new Error('bad status ' + resp.status);
+        const data = await resp.json();
+        const a = data.analysis;
+        document.getElementById('aaWhat').textContent = a.what_was_detected;
+        document.getElementById('aaWhy').textContent = a.why_associated;
+        document.getElementById('aaSymptoms').textContent = a.symptoms_to_watch;
+        document.getElementById('aaTreatment').textContent = a.treatment;
+        document.getElementById('aaPrevention').textContent = a.prevention;
+        document.getElementById('aaCropMgmt').textContent = a.crop_management;
+        document.getElementById('aaImmediate').textContent = a.immediate_action;
+        document.getElementById('aaExpert').textContent = a.when_to_consult_expert;
+        loading.style.display = 'none';
+        content.style.display = 'block';
+      } catch (err) {
+        loading.style.display = 'none';
+        errorEl.style.display = 'block';
+      }
+    }
+
+    function addAskAiBubble(text, kind, groundedIn) {
+      const thread = document.getElementById('askAiThread');
+      const bubble = document.createElement('div');
+      bubble.className = 'ask-ai-bubble ask-ai-bubble--' + kind;
+      bubble.textContent = text;
+      if (groundedIn && groundedIn.length) {
+        const g = document.createElement('div');
+        g.className = 'ask-ai-bubble--grounded';
+        g.textContent = 'Based on: ' + groundedIn.join(', ');
+        bubble.appendChild(g);
+      }
+      thread.appendChild(bubble);
+      thread.scrollTop = thread.scrollHeight;
+    }
+
+    document.getElementById('btnAskAi').addEventListener('click', async () => {
+      const input = document.getElementById('askAiInput');
+      const question = input.value.trim();
+      if (!question) return;
+      if (!currentRawLabel) {
+        addAskAiBubble('Capture and analyze a frame first so I know which plant/disease to answer about.', 'answer', null);
+        return;
+      }
+      addAskAiBubble(question, 'question', null);
+      input.value = '';
+      try {
+        const resp = await fetch("{{ url_for('ask_ai') }}", {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ raw_label: currentRawLabel, question: question }),
+        });
+        if (!resp.ok) throw new Error('bad status ' + resp.status);
+        const data = await resp.json();
+        addAskAiBubble(data.answer, 'answer', data.grounded_in);
+      } catch (err) {
+        addAskAiBubble('Sorry, I could not reach the assistant right now. Please try again.', 'answer', null);
+      }
+    });
+    document.getElementById('askAiInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') document.getElementById('btnAskAi').click();
+    });
+
+    async function captureAndAnalyze() {
+      btnCaptureAnalyze.disabled = true;
+      btnAnalyzeAnother.style.display = 'none';
+      setState('analyzing', 'Analyzing…');
+
+      const intervalMs = Math.max(500, parseFloat(intervalInput.value || '1') * 1000);
+      const minDelay = new Promise((resolve) => setTimeout(resolve, intervalMs));
+
+      try {
+        const blob = await captureFrameBlob();
+
+        // Freeze the captured frame on screen so the user sees exactly
+        // what was analyzed, rather than the still-moving live video.
+        capturedFrame.src = URL.createObjectURL(blob);
+        capturedFrame.style.display = 'block';
+        video.style.display = 'none';
+
+        const formData = new FormData();
+        formData.append('image', blob, 'live_frame.jpg');
+        formData.append('lang', 'en');
+
+        const detectPromise = fetch("{{ url_for('detect_disease') }}", { method: 'POST', body: formData });
+        const [response] = await Promise.all([detectPromise, minDelay]);
+        const data = await response.json();
+
+        if (!response.ok || !data.results || data.results.error) {
+          const message = (data.results && data.results.error) || data.error || 'Unable to analyze this image.';
+          setState('warning', message.toLowerCase().includes('supported crops') ? 'Unsupported / non-plant image' : 'Unable to analyze image');
+          cameraError.textContent = message;
+          cameraError.style.display = 'block';
+          liveResults.style.display = 'none';
+          currentRawLabel = null;
+          return;
+        }
+        cameraError.style.display = 'none';
+
+        const result = data.results[0];
+        currentRawLabel = result.raw_label;
+        currentConfidence = result.confidence;
+
+        document.getElementById('liveDiseaseName').textContent = result.label;
+        document.getElementById('liveConfidence').textContent = 'Confidence: ' + result.confidence;
+        document.getElementById('liveOriginalImage').src = capturedFrame.src;
+        document.getElementById('liveHeatmapImage').src = 'data:image/png;base64,' + result.heatmap_base64;
+        renderAffectedRegions(result.affected_regions, result.label);
+
+        liveResults.style.display = 'block';
+        setState('complete', 'Analysis complete');
+
+        loadAiAnalysis(result.raw_label, result.confidence);
+
+        liveResults.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } catch (err) {
+        setState('error', 'Unable to analyze image');
+        cameraError.textContent = 'Could not reach the server. Check your connection and try again.';
+        cameraError.style.display = 'block';
+      } finally {
+        btnCaptureAnalyze.disabled = false;
+        btnAnalyzeAnother.style.display = 'inline-block';
+      }
+    }
+
+    btnCaptureAnalyze.addEventListener('click', captureAndAnalyze);
+    btnAnalyzeAnother.addEventListener('click', () => {
+      video.style.display = 'block';
+      capturedFrame.style.display = 'none';
+      captureAndAnalyze();
+    });
+  </script>
+</body>
+
+</html>

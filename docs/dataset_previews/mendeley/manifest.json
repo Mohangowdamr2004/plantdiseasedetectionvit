@@ -1,0 +1,232 @@
+{
+ "1. Every published class (A sample, then B-only sample)": [
+  {
+   "title": "Apple___Apple_scab",
+   "file": "by_class/01_Apple___Apple_scab.jpg"
+  },
+  {
+   "title": "Apple___Black_rot",
+   "file": "by_class/02_Apple___Black_rot.jpg"
+  },
+  {
+   "title": "Apple___Cedar_apple_rust",
+   "file": "by_class/03_Apple___Cedar_apple_rust.jpg"
+  },
+  {
+   "title": "Apple___healthy",
+   "file": "by_class/04_Apple___healthy.jpg"
+  },
+  {
+   "title": "Background_without_leaves",
+   "file": "by_class/05_Background_without_leaves.jpg"
+  },
+  {
+   "title": "Blueberry___healthy",
+   "file": "by_class/06_Blueberry___healthy.jpg"
+  },
+  {
+   "title": "Cherry___Powdery_mildew",
+   "file": "by_class/07_Cherry___Powdery_mildew.jpg"
+  },
+  {
+   "title": "Cherry___healthy",
+   "file": "by_class/08_Cherry___healthy.jpg"
+  },
+  {
+   "title": "Corn___Cercospora_leaf_spot Gray_leaf_spot",
+   "file": "by_class/09_Corn___Cercospora_leaf_spot_Gray_leaf_sp.jpg"
+  },
+  {
+   "title": "Corn___Common_rust",
+   "file": "by_class/10_Corn___Common_rust.jpg"
+  },
+  {
+   "title": "Corn___Northern_Leaf_Blight",
+   "file": "by_class/11_Corn___Northern_Leaf_Blight.jpg"
+  },
+  {
+   "title": "Corn___healthy",
+   "file": "by_class/12_Corn___healthy.jpg"
+  },
+  {
+   "title": "Grape___Black_rot",
+   "file": "by_class/13_Grape___Black_rot.jpg"
+  },
+  {
+   "title": "Grape___Esca_(Black_Measles)",
+   "file": "by_class/14_Grape___Esca_Black_Measles.jpg"
+  },
+  {
+   "title": "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)",
+   "file": "by_class/15_Grape___Leaf_blight_Isariopsis_Leaf_Spo.jpg"
+  },
+  {
+   "title": "Grape___healthy",
+   "file": "by_class/16_Grape___healthy.jpg"
+  },
+  {
+   "title": "Orange___Haunglongbing_(Citrus_greening)",
+   "file": "by_class/17_Orange___Haunglongbing_Citrus_greening.jpg"
+  },
+  {
+   "title": "Peach___Bacterial_spot",
+   "file": "by_class/18_Peach___Bacterial_spot.jpg"
+  },
+  {
+   "title": "Peach___healthy",
+   "file": "by_class/19_Peach___healthy.jpg"
+  },
+  {
+   "title": "Pepper,_bell___Bacterial_spot",
+   "file": "by_class/20_Pepper,_bell___Bacterial_spot.jpg"
+  },
+  {
+   "title": "Pepper,_bell___healthy",
+   "file": "by_class/21_Pepper,_bell___healthy.jpg"
+  },
+  {
+   "title": "Potato___Early_blight",
+   "file": "by_class/22_Potato___Early_blight.jpg"
+  },
+  {
+   "title": "Potato___Late_blight",
+   "file": "by_class/23_Potato___Late_blight.jpg"
+  },
+  {
+   "title": "Potato___healthy",
+   "file": "by_class/24_Potato___healthy.jpg"
+  },
+  {
+   "title": "Raspberry___healthy",
+   "file": "by_class/25_Raspberry___healthy.jpg"
+  },
+  {
+   "title": "Soybean___healthy",
+   "file": "by_class/26_Soybean___healthy.jpg"
+  },
+  {
+   "title": "Squash___Powdery_mildew",
+   "file": "by_class/27_Squash___Powdery_mildew.jpg"
+  },
+  {
+   "title": "Strawberry___Leaf_scorch",
+   "file": "by_class/28_Strawberry___Leaf_scorch.jpg"
+  },
+  {
+   "title": "Strawberry___healthy",
+   "file": "by_class/29_Strawberry___healthy.jpg"
+  },
+  {
+   "title": "Tomato___Bacterial_spot",
+   "file": "by_class/30_Tomato___Bacterial_spot.jpg"
+  },
+  {
+   "title": "Tomato___Early_blight",
+   "file": "by_class/31_Tomato___Early_blight.jpg"
+  },
+  {
+   "title": "Tomato___Late_blight",
+   "file": "by_class/32_Tomato___Late_blight.jpg"
+  },
+  {
+   "title": "Tomato___Leaf_Mold",
+   "file": "by_class/33_Tomato___Leaf_Mold.jpg"
+  },
+  {
+   "title": "Tomato___Septoria_leaf_spot",
+   "file": "by_class/34_Tomato___Septoria_leaf_spot.jpg"
+  },
+  {
+   "title": "Tomato___Spider_mites Two-spotted_spider_mite",
+   "file": "by_class/35_Tomato___Spider_mites_Two-spotted_spider.jpg"
+  },
+  {
+   "title": "Tomato___Target_Spot",
+   "file": "by_class/36_Tomato___Target_Spot.jpg"
+  },
+  {
+   "title": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+   "file": "by_class/37_Tomato___Tomato_Yellow_Leaf_Curl_Virus.jpg"
+  },
+  {
+   "title": "Tomato___Tomato_mosaic_virus",
+   "file": "by_class/38_Tomato___Tomato_mosaic_virus.jpg"
+  },
+  {
+   "title": "Tomato___healthy",
+   "file": "by_class/39_Tomato___healthy.jpg"
+  }
+ ],
+ "2. Dataset overviews (8 random images per class)": [
+  {
+   "title": "Dataset A",
+   "file": "overview_A.jpg"
+  },
+  {
+   "title": "Dataset B",
+   "file": "overview_B.jpg"
+  }
+ ],
+ "3. Which Mendeley images look least like PlantVillage-style photographs? (appearance probe on CLIP embeddings)": [
+  {
+   "title": "Archive A: 14 highest and 7 lowest probe scores",
+   "file": "appearance_A_extremes.jpg"
+  },
+  {
+   "title": "B-only files with the highest probe scores",
+   "file": "appearance_Bonly_top.jpg"
+  }
+ ],
+ "4. Possible label problems": [
+  {
+   "title": "The 35 images farthest from their own class centroid (2 per class considered)",
+   "file": "suspicious_class_outliers.jpg"
+  }
+ ],
+ "5. Similar diseases that can be confused (7 random A images per class, one class per row)": [
+  {
+   "title": "tomato_necrotic_spots",
+   "file": "confusable/tomato_necrotic_spots.jpg"
+  },
+  {
+   "title": "tomato_viral_and_mites",
+   "file": "confusable/tomato_viral_and_mites.jpg"
+  },
+  {
+   "title": "corn",
+   "file": "confusable/corn.jpg"
+  },
+  {
+   "title": "grape",
+   "file": "confusable/grape.jpg"
+  },
+  {
+   "title": "apple_and_potato",
+   "file": "confusable/apple_and_potato.jpg"
+  },
+  {
+   "title": "bacterial_spot_peach_pepper_tomato",
+   "file": "confusable/bacterial_spot_peach_pepper_tomato.jpg"
+  }
+ ],
+ "6. The weakest Plantify classes": [
+  {
+   "title": "8 classes with the lowest ViT-B/16 v2 recall on the independent test set",
+   "file": "weakest_classes.jpg"
+  }
+ ],
+ "7. Duplicate and augmentation families": [
+  {
+   "title": "B-only files and the photograph they match (verified, ORB inliers n)",
+   "file": "families_Bonly_vs_source.jpg"
+  },
+  {
+   "title": "Archive A images that are augmented / near copies of MP_dataset images (with the MP partition of the match)",
+   "file": "families_A_vs_MP.jpg"
+  },
+  {
+   "title": "Archive A images that are near copies of other archive-A images",
+   "file": "families_A_within.jpg"
+  }
+ ]
+}

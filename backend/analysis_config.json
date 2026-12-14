@@ -1,0 +1,37 @@
+{
+  "created": "2026-11-15T00:43:52",
+  "derived_by": "ml/field/tune_policy.py (development data only)",
+  "view": "full",
+  "primary_model": "vit",
+  "knn_k": 5,
+  "embedding_space": "clip+vit",
+  "domain": {
+    "top_n": 5,
+    "threshold": 0.7121793627738953,
+    "retention": 0.9
+  },
+  "lab_like": {
+    "top_n": 5,
+    "threshold": 0.904336154460907
+  },
+  "verify_lab": {
+    "min_agree": 3,
+    "min_visual_share": 0.9,
+    "min_confidence": 0.99
+  },
+  "verify_field": {
+    "min_agree": 3,
+    "min_visual_share": 0.8,
+    "min_confidence": 0.0,
+    "target_reached": false,
+    "enabled": false,
+    "dev_precision_of_best_rule": 0.6610169491525424,
+    "dev_confirmed_n": 59,
+    "dev_wilson_lb": 0.5337223255448901
+  },
+  "temperatures": {
+    "vit": 0.5677281453745727,
+    "mobilenetv2": 0.5424809250508142,
+    "cnn": 0.5421584558922241
+  }
+}

@@ -1,0 +1,827 @@
+{
+ "_note": "Built by scripts/build_disease_links.py from backend/kb_sources.json. verification='page_read': the page text was read in full and compared with the knowledge base (2026-11-16); 'listed': the page was located by search but its text could not be read by the project. live_check is the HTTP status of an automated request on the date shown (403 means the site refuses automated clients, not that the page is missing).",
+ "search": {
+  "cornell": {
+   "publisher": "Cornell CALS",
+   "url": "https://cals.cornell.edu/search?search_api_fulltext={q}",
+   "checked": true,
+   "live_check": {
+    "status": 200,
+    "final_url": "https://cals.cornell.edu/search?search_api_fulltext=tomato+early+blight",
+    "date": "2026-11-19"
+   }
+  },
+  "ucipm": {
+   "publisher": "UC IPM (University of California)",
+   "url": "https://ipm.ucanr.edu/search/?q={q}",
+   "checked": true,
+   "live_check": {
+    "status": 200,
+    "final_url": "https://ipm.ucanr.edu/search/?q=tomato+early+blight",
+    "date": "2026-11-19"
+   }
+  },
+  "cabi": {
+   "publisher": "CABI PlantwisePlus Knowledge Bank",
+   "url": "https://www.cabidigitallibrary.org/action/doSearch?AllField={q}",
+   "checked": false,
+   "note": "the site refuses automated checks (HTTP 403), so this search link could not be tested by the build script"
+  }
+ },
+ "classes": {
+  "Apple___Cedar_apple_rust": {
+   "crop": "Apple",
+   "disease": "Cedar apple rust",
+   "is_healthy": false,
+   "sources": [
+    {
+     "publisher": "Penn State Extension",
+     "title": "Pome Fruit Disease - Rust",
+     "url": "https://extension.psu.edu/pome-fruit-disease-rust",
+     "verification": "listed",
+     "verification_note": "2026-11-16: fetch returned only a model summary (site navigation filled the page): NOT verified",
+     "live_check": {
+      "status": 200,
+      "final_url": "https://extension.psu.edu/pome-fruit-disease-rust",
+      "date": "2026-11-19"
+     }
+    },
+    {
+     "publisher": "University of Minnesota Extension",
+     "title": "Cedar-apple rust and related rust diseases",
+     "url": "https://extension.umn.edu/plant-diseases/cedar-apple-rust",
+     "verification": "listed",
+     "verification_note": "2026-11-16: could not be read (HTTP 403); earlier search-result summary only",
+     "live_check": {
+      "status": 403,
+      "date": "2026-11-19"
+     }
+    },
+    {
+     "publisher": "Purdue Extension",
+     "title": "Cedar Apple and Related Rusts",
+     "url": "https://www.extension.purdue.edu/extmedia/BP/BP-35.html",
+     "verification": "page_read",
+     "verification_note": "full page text read 2026-11-16 (verbatim quotes compared with the knowledge base)",
+     "live_check": {
+      "status": 200,
+      "final_url": "https://www.extension.purdue.edu/extmedia/BP/BP-35.html",
+      "date": "2026-11-19"
+     }
+    }
+   ]
+  },
+  "Apple___healthy": {
+   "crop": "Apple",
+   "disease": "Healthy",
+   "is_healthy": true,
+   "sources": []
+  },
+  "Blueberry___healthy": {
+   "crop": "Blueberry",
+   "disease": "Healthy",
+   "is_healthy": true,
+   "sources": []
+  },
+  "Cherry_(including_sour)___Powdery_mildew": {
+   "crop": "Cherry (including sour)",
+   "disease": "Powdery mildew",
+   "is_healthy": false,
+   "sources": [
+    {
+     "publisher": "Utah State University Extension",
+     "title": "Cherry Powdery Mildew in Utah",
+     "url": "https://extension.usu.edu/planthealth/research/cherry-powdery-mildew-in-utah",
+     "verification": "page_read",
+     "verification_note": "full page text read 2026-11-16 (verbatim quotes compared with the knowledge base)",
+     "live_check": {
+      "status": 200,
+      "final_url": "https://extension.usu.edu/planthealth/research/cherry-powdery-mildew-in-utah",
+      "date": "2026-11-19"
+     }
+    }
+   ]
+  },
+  "Cherry_(including_sour)___healthy": {
+   "crop": "Cherry (including sour)",
+   "disease": "Healthy",
+   "is_healthy": true,
+   "sources": []
+  },
+  "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot": {
+   "crop": "Corn (maize)",
+   "disease": "Cercospora leaf spot Gray leaf spot",
+   "is_healthy": false,
+   "sources": [
+    {
+     "publisher": "Purdue Extension",
+     "title": "Gray Leaf Spot (BP-56)",
+     "url": "https://www.extension.purdue.edu/extmedia/BP/BP-56.html",
+     "verification": "page_read",
+     "verification_note": "full page text read 2026-11-16 (verbatim quotes compared with the knowledge base)",
+     "live_check": {
+      "status": 200,
+      "final_url": "https://www.extension.purdue.edu/extmedia/BP/BP-56.html",
+      "date": "2026-11-19"
+     }
+    },
+    {
+     "publisher": "Crop Protection Network",
+     "title": "Gray Leaf Spot of Corn",
+     "url": "https://cropprotectionnetwork.org/encyclopedia/gray-leaf-spot-of-corn",
+     "verification": "page_read",
+     "verification_note": "full page text read 2026-11-16 (verbatim quotes compared with the knowledge base)",
+     "live_check": {
+      "status": 200,
+      "final_url": "https://cropprotectionnetwork.org/encyclopedia/gray-leaf-spot-of-corn",
+      "date": "2026-11-19"
+     }
+    }
+   ]
+  },
+  "Corn_(maize)___Common_rust_": {
+   "crop": "Corn (maize)",
+   "disease": "Common rust",
+   "is_healthy": false,
+   "sources": [
+    {
+     "publisher": "Cornell CALS",
+     "title": "Common Rust",
+     "url": "https://cals.cornell.edu/field-crops/corn/diseases-of-corn/common-rust",
+     "verification": "page_read",
+     "verification_note": "full page text read 2026-11-16 (verbatim quotes compared with the knowledge base)",
+     "live_check": {
+      "status": 200,
+      "final_url": "https://cals.cornell.edu/field-crops/corn/diseases-of-corn/common-rust",
+      "date": "2026-11-19"
+     }
+    }
+   ]
+  },
+  "Corn_(maize)___Northern_Leaf_Blight": {
+   "crop": "Corn (maize)",
+   "disease": "Northern Leaf Blight",
+   "is_healthy": false,
+   "sources": [
+    {
+     "publisher": "University of Minnesota Extension",
+     "title": "Northern corn leaf blight",
+     "url": "https://extension.umn.edu/corn-pest-management/northern-corn-leaf-blight",
+     "verification": "listed",
+     "verification_note": "2026-11-16: could not be read (HTTP 403); earlier search-result summary only",
+     "live_check": {
+      "status": 403,
+      "date": "2026-11-19"
+     }
+    },
+    {
+     "publisher": "Cornell CALS",
+     "title": "Northern Corn Leaf Blight",
+     "url": "https://cals.cornell.edu/field-crops/corn/diseases-of-corn/northern-corn-leaf-blight",
+     "verification": "page_read",
+     "verification_note": "full page text read 2026-11-16 (verbatim quotes compared with the knowledge base)",
+     "live_check": {
+      "status": 200,
+      "final_url": "https://cals.cornell.edu/field-crops/corn/diseases-of-corn/northern-corn-leaf-blight",
+      "date": "2026-11-19"
+     }
+    }
+   ]
+  },
+  "Corn_(maize)___healthy": {
+   "crop": "Corn (maize)",
+   "disease": "Healthy",
+   "is_healthy": true,
+   "sources": []
+  },
+  "Grape___Black_rot": {
+   "crop": "Grape",
+   "disease": "Black rot",
+   "is_healthy": false,
+   "sources": [
+    {
+     "publisher": "Penn State Extension",
+     "title": "Grape Disease - Black Rot",
+     "url": "https://extension.psu.edu/grape-disease-black-rot",
+     "verification": "listed",
+     "verification_note": "2026-11-16: fetch returned only a model summary (site navigation filled the page): NOT verified",
+     "live_check": {
+      "status": 200,
+      "final_url": "https://extension.psu.edu/grape-disease-black-rot",
+      "date": "2026-11-19"
+     }
+    },
+    {
+     "publisher": "eXtension Grapes",
+     "title": "Black Rot of Grapes",
+     "url": "https://grapes.extension.org/black-rot-of-grapes/",
+     "verification": "listed",
+     "verification_note": "2026-11-16: could not be read (DNS failure); earlier search-result summary only",
+     "live_check": {
+      "status": null,
+      "error": "URLError",
+      "date": "2026-11-19"
+     }
+    },
+    {
+     "publisher": "Cornell CALS",
+     "title": "Grapes 101: Managing Black Rot",
+     "url": "https://cals.cornell.edu/news/2014/03/grapes-101-managing-black-rot",
+     "verification": "page_read",
+     "verification_note": "full page text read 2026-11-16 (verbatim quotes compared with the knowledge base)",
+     "live_check": {
+      "status": 200,
+      "final_url": "https://cals.cornell.edu/news/2014/03/grapes-101-managing-black-rot",
+      "date": "2026-11-19"
+     }
+    }
+   ]
+  },
+  "Grape___Esca_(Black_Measles)": {
+   "crop": "Grape",
+   "disease": "Esca (Black Measles)",
+   "is_healthy": false,
+   "sources": [
+    {
+     "publisher": "UC IPM",
+     "title": "Esca (Black Measles) / Grape",
+     "url": "https://ipm.ucanr.edu/agriculture/grape/esca-black-measles/",
+     "verification": "page_read",
+     "verification_note": "full page text read 2026-11-16 (verbatim quotes compared with the knowledge base)",
+     "live_check": {
+      "status": 200,
+      "final_url": "https://ipm.ucanr.edu/agriculture/grape/esca-black-measles/",
+      "date": "2026-11-19"
+     }
+    },
+    {
+     "publisher": "eXtension Grapes",
+     "title": "Grapevine Measles",
+     "url": "https://grapes.extension.org/grapevine-measles/",
+     "verification": "listed",
+     "verification_note": "2026-11-16: could not be read (DNS failure); earlier search-result summary only",
+     "live_check": {
+      "status": null,
+      "error": "URLError",
+      "date": "2026-11-19"
+     }
+    }
+   ]
+  },
+  "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)": {
+   "crop": "Grape",
+   "disease": "Leaf blight (Isariopsis Leaf Spot)",
+   "is_healthy": false,
+   "sources": [
+    {
+     "publisher": "North Carolina State Extension",
+     "title": "North Carolina Winegrape Grower's Guide, Chapter 8: Pest Management (leaf blight section)",
+     "url": "https://content.ces.ncsu.edu/north-carolina-winegrape-growers-guide/chapter-8-pest-management",
+     "verification": "page_read",
+     "verification_note": "full text of the leaf-blight section read 2026-11-16",
+     "live_check": {
+      "status": 200,
+      "final_url": "https://content.ces.ncsu.edu/north-carolina-winegrape-growers-guide/chapter-8-pest-management",
+      "date": "2026-11-19"
+     }
+    }
+   ]
+  },
+  "Grape___healthy": {
+   "crop": "Grape",
+   "disease": "Healthy",
+   "is_healthy": true,
+   "sources": []
+  },
+  "Orange___Haunglongbing_(Citrus_greening)": {
+   "crop": "Orange",
+   "disease": "Haunglongbing (Citrus greening)",
+   "is_healthy": false,
+   "sources": [
+    {
+     "publisher": "UC IPM",
+     "title": "Huanglongbing / Citrus",
+     "url": "https://ipm.ucanr.edu/agriculture/citrus/huanglongbing/",
+     "verification": "page_read",
+     "verification_note": "full page text read 2026-11-16 (verbatim quotes compared with the knowledge base)",
+     "live_check": {
+      "status": 200,
+      "final_url": "https://ipm.ucanr.edu/agriculture/citrus/huanglongbing/",
+      "date": "2026-11-19"
+     }
+    }
+   ]
+  },
+  "Peach___Bacterial_spot": {
+   "crop": "Peach",
+   "disease": "Bacterial spot",
+   "is_healthy": false,
+   "sources": [
+    {
+     "publisher": "University of Georgia Extension",
+     "title": "An update of bacterial spot in peaches (2025)",
+     "url": "https://site.extension.uga.edu/peaches/2025/09/an-update-of-bacterial-spot-in-peaches/",
+     "verification": "page_read",
+     "verification_note": "full page text read 2026-11-16 (verbatim quotes compared with the knowledge base)",
+     "live_check": {
+      "status": 200,
+      "final_url": "https://site.extension.uga.edu/peaches/2025/09/an-update-of-bacterial-spot-in-peaches/",
+      "date": "2026-11-19"
+     }
+    }
+   ]
+  },
+  "Peach___healthy": {
+   "crop": "Peach",
+   "disease": "Healthy",
+   "is_healthy": true,
+   "sources": []
+  },
+  "Pepper,_bell___Bacterial_spot": {
+   "crop": "Pepper bell",
+   "disease": "Bacterial spot",
+   "is_healthy": false,
+   "sources": [
+    {
+     "publisher": "UC IPM",
+     "title": "Bacterial Spot / Peppers",
+     "url": "https://ipm.ucanr.edu/agriculture/peppers/bacterial-spot/",
+     "verification": "page_read",
+     "verification_note": "full page text read 2026-11-16 (verbatim quotes compared with the knowledge base)",
+     "live_check": {
+      "status": 200,
+      "final_url": "https://ipm.ucanr.edu/agriculture/peppers/bacterial-spot/",
+      "date": "2026-11-19"
+     }
+    },
+    {
+     "publisher": "University of Minnesota Extension",
+     "title": "Bacterial spot of tomato and pepper",
+     "url": "https://extension.umn.edu/disease-management/bacterial-spot-tomato-and-pepper",
+     "verification": "listed",
+     "verification_note": "2026-11-16: could not be read (HTTP 403); earlier search-result summary only",
+     "live_check": {
+      "status": 403,
+      "date": "2026-11-19"
+     }
+    }
+   ]
+  },
+  "Pepper,_bell___healthy": {
+   "crop": "Pepper bell",
+   "disease": "Healthy",
+   "is_healthy": true,
+   "sources": []
+  },
+  "Potato___Early_blight": {
+   "crop": "Potato",
+   "disease": "Early blight",
+   "is_healthy": false,
+   "sources": [
+    {
+     "publisher": "University of Wisconsin-Madison Plant Pathology",
+     "title": "Potato Early Blight",
+     "url": "https://vegpath.plantpath.wisc.edu/diseases/potato-early-blight/",
+     "verification": "page_read",
+     "verification_note": "full page text read 2026-11-16 (verbatim quotes compared with the knowledge base)",
+     "live_check": {
+      "status": 200,
+      "final_url": "https://vegpath.plantpath.wisc.edu/diseases/potato-early-blight/",
+      "date": "2026-11-19"
+     }
+    }
+   ]
+  },
+  "Potato___Late_blight": {
+   "crop": "Potato",
+   "disease": "Late blight",
+   "is_healthy": false,
+   "sources": [
+    {
+     "publisher": "University of Maryland Extension",
+     "title": "Late Blight of Tomato and Potato",
+     "url": "https://extension.umd.edu/resource/late-blight-tomato-and-potato",
+     "verification": "listed",
+     "verification_note": "2026-11-16: could not be read (certificate rejected); earlier search-result summary only",
+     "live_check": {
+      "status": 200,
+      "final_url": "https://extension.umd.edu/resource/late-blight-tomato-and-potato",
+      "date": "2026-11-19"
+     }
+    },
+    {
+     "publisher": "Penn State Extension",
+     "title": "Tomato-Potato Late Blight in the Home Garden",
+     "url": "https://extension.psu.edu/tomato-potato-late-blight-in-the-home-garden",
+     "verification": "page_read",
+     "verification_note": "full page text read 2026-11-16 (verbatim quotes compared with the knowledge base)",
+     "live_check": {
+      "status": 200,
+      "final_url": "https://extension.psu.edu/tomato-potato-late-blight-in-the-home-garden",
+      "date": "2026-11-19"
+     }
+    }
+   ]
+  },
+  "Potato___healthy": {
+   "crop": "Potato",
+   "disease": "Healthy",
+   "is_healthy": true,
+   "sources": []
+  },
+  "Raspberry___healthy": {
+   "crop": "Raspberry",
+   "disease": "Healthy",
+   "is_healthy": true,
+   "sources": []
+  },
+  "Soybean___healthy": {
+   "crop": "Soybean",
+   "disease": "Healthy",
+   "is_healthy": true,
+   "sources": []
+  },
+  "Squash___Powdery_mildew": {
+   "crop": "Squash",
+   "disease": "Powdery mildew",
+   "is_healthy": false,
+   "sources": [
+    {
+     "publisher": "Cornell Vegetable Program",
+     "title": "Cucurbit Powdery Mildew",
+     "url": "https://www.vegetables.cornell.edu/pest-management/disease-factsheets/cucurbit-powdery-mildew/",
+     "verification": "listed",
+     "verification_note": "page text read 2026-11-16, PARTIAL: tool truncated the page at 39,897 of 51,363 characters; quotes taken from the verbatim part only",
+     "live_check": {
+      "status": 200,
+      "final_url": "https://www.vegetables.cornell.edu/pest-management/disease-factsheets/cucurbit-powdery-mildew/",
+      "date": "2026-11-19"
+     }
+    }
+   ]
+  },
+  "Strawberry___Leaf_scorch": {
+   "crop": "Strawberry",
+   "disease": "Leaf scorch",
+   "is_healthy": false,
+   "sources": [
+    {
+     "publisher": "UC IPM",
+     "title": "Leaf Scorch of Strawberries",
+     "url": "https://ipm.ucanr.edu/PMG/GARDEN/FRUIT/DISEASE/leafscorch.html",
+     "verification": "page_read",
+     "verification_note": "full page text read 2026-11-16 (verbatim quotes compared with the knowledge base)",
+     "live_check": {
+      "status": 200,
+      "final_url": "https://ipm.ucanr.edu/home-and-landscape/leaf-scorch-of-strawberries/",
+      "date": "2026-11-19"
+     }
+    },
+    {
+     "publisher": "NC State Extension",
+     "title": "Leaf Scorch of Strawberry",
+     "url": "https://content.ces.ncsu.edu/leaf-scorch-of-strawberry",
+     "verification": "page_read",
+     "verification_note": "full text of the leaf-blight section read 2026-11-16",
+     "live_check": {
+      "status": 200,
+      "final_url": "https://content.ces.ncsu.edu/leaf-scorch-of-strawberry",
+      "date": "2026-11-19"
+     }
+    }
+   ]
+  },
+  "Strawberry___healthy": {
+   "crop": "Strawberry",
+   "disease": "Healthy",
+   "is_healthy": true,
+   "sources": []
+  },
+  "Tomato___Bacterial_spot": {
+   "crop": "Tomato",
+   "disease": "Bacterial spot",
+   "is_healthy": false,
+   "sources": [
+    {
+     "publisher": "UC IPM",
+     "title": "Bacterial Spot / Tomato",
+     "url": "https://ipm.ucanr.edu/agriculture/tomato/bacterial-spot/",
+     "verification": "page_read",
+     "verification_note": "full page text read 2026-11-16 (verbatim quotes compared with the knowledge base)",
+     "live_check": {
+      "status": 200,
+      "final_url": "https://ipm.ucanr.edu/agriculture/tomato/bacterial-spot/",
+      "date": "2026-11-19"
+     }
+    },
+    {
+     "publisher": "University of Minnesota Extension",
+     "title": "Bacterial spot of tomato and pepper",
+     "url": "https://extension.umn.edu/disease-management/bacterial-spot-tomato-and-pepper",
+     "verification": "listed",
+     "verification_note": "2026-11-16: could not be read (HTTP 403); earlier search-result summary only",
+     "live_check": {
+      "status": 403,
+      "date": "2026-11-19"
+     }
+    },
+    {
+     "publisher": "UF/IFAS EDIS",
+     "title": "PP353 Integrated Management of Bacterial Spot on Tomato in Florida",
+     "url": "https://edis.ifas.ufl.edu/publication/pp353",
+     "verification": "listed",
+     "verification_note": "2026-11-16: could not be read (redirect loop); earlier search-result summary only",
+     "live_check": {
+      "status": 307,
+      "date": "2026-11-19"
+     }
+    }
+   ]
+  },
+  "Tomato___Early_blight": {
+   "crop": "Tomato",
+   "disease": "Early blight",
+   "is_healthy": false,
+   "sources": [
+    {
+     "publisher": "University of Minnesota Extension",
+     "title": "Early blight in tomato and potato",
+     "url": "https://extension.umn.edu/disease-management/early-blight-tomato-and-potato",
+     "verification": "listed",
+     "verification_note": "2026-11-16: could not be read (HTTP 403); earlier search-result summary only",
+     "live_check": {
+      "status": 403,
+      "date": "2026-11-19"
+     }
+    },
+    {
+     "publisher": "University of Maryland Extension",
+     "title": "Early Blight of Tomatoes",
+     "url": "https://extension.umd.edu/resource/early-blight-tomatoes",
+     "verification": "listed",
+     "verification_note": "2026-11-16: could not be read (certificate rejected); earlier search-result summary only",
+     "live_check": {
+      "status": 200,
+      "final_url": "https://extension.umd.edu/resource/early-blight-tomatoes",
+      "date": "2026-11-19"
+     }
+    }
+   ]
+  },
+  "Tomato___Late_blight": {
+   "crop": "Tomato",
+   "disease": "Late blight",
+   "is_healthy": false,
+   "sources": [
+    {
+     "publisher": "Cornell Vegetable Program",
+     "title": "Late Blight (tomato)",
+     "url": "https://www.vegetables.cornell.edu/crops/tomatoes/late-blight/",
+     "verification": "page_read",
+     "verification_note": "full page text read 2026-11-16 (verbatim quotes compared with the knowledge base)",
+     "live_check": {
+      "status": 200,
+      "final_url": "https://www.vegetables.cornell.edu/crops/tomatoes/late-blight/",
+      "date": "2026-11-19"
+     }
+    },
+    {
+     "publisher": "Penn State Extension",
+     "title": "Tomato-Potato Late Blight in the Home Garden",
+     "url": "https://extension.psu.edu/tomato-potato-late-blight-in-the-home-garden",
+     "verification": "page_read",
+     "verification_note": "full page text read 2026-11-16 (verbatim quotes compared with the knowledge base)",
+     "live_check": {
+      "status": 200,
+      "final_url": "https://extension.psu.edu/tomato-potato-late-blight-in-the-home-garden",
+      "date": "2026-11-19"
+     }
+    },
+    {
+     "publisher": "University of Maryland Extension",
+     "title": "Late Blight of Tomato and Potato",
+     "url": "https://extension.umd.edu/resource/late-blight-tomato-and-potato",
+     "verification": "listed",
+     "verification_note": "2026-11-16: could not be read (certificate rejected); earlier search-result summary only",
+     "live_check": {
+      "status": 200,
+      "final_url": "https://extension.umd.edu/resource/late-blight-tomato-and-potato",
+      "date": "2026-11-19"
+     }
+    }
+   ]
+  },
+  "Tomato___Leaf_Mold": {
+   "crop": "Tomato",
+   "disease": "Leaf Mold",
+   "is_healthy": false,
+   "sources": [
+    {
+     "publisher": "University of Minnesota Extension",
+     "title": "Tomato leaf mold",
+     "url": "https://extension.umn.edu/disease-management/tomato-leaf-mold",
+     "verification": "listed",
+     "verification_note": "2026-11-16: could not be read (HTTP 403); earlier search-result summary only",
+     "live_check": {
+      "status": 403,
+      "date": "2026-11-19"
+     }
+    },
+    {
+     "publisher": "Cornell Vegetable Program",
+     "title": "Tomato Leaf Mold",
+     "url": "https://www.vegetables.cornell.edu/pest-management/disease-factsheets/tomato-leaf-mold/",
+     "verification": "page_read",
+     "verification_note": "full page text read 2026-11-16 (verbatim quotes compared with the knowledge base)",
+     "live_check": {
+      "status": 200,
+      "final_url": "https://www.vegetables.cornell.edu/pest-management/disease-factsheets/tomato-leaf-mold/",
+      "date": "2026-11-19"
+     }
+    },
+    {
+     "publisher": "Penn State Extension",
+     "title": "Managing Leaf Mold in High Tunnels",
+     "url": "https://extension.psu.edu/managing-leaf-mold-in-high-tunnels",
+     "verification": "page_read",
+     "verification_note": "full page text read 2026-11-16 (verbatim quotes compared with the knowledge base)",
+     "live_check": {
+      "status": 200,
+      "final_url": "https://extension.psu.edu/managing-leaf-mold-in-high-tunnels",
+      "date": "2026-11-19"
+     }
+    }
+   ]
+  },
+  "Tomato___Septoria_leaf_spot": {
+   "crop": "Tomato",
+   "disease": "Septoria leaf spot",
+   "is_healthy": false,
+   "sources": [
+    {
+     "publisher": "University of Wisconsin-Madison Plant Pathology",
+     "title": "Tomato Septoria Leaf Spot",
+     "url": "https://vegpath.plantpath.wisc.edu/diseases/tomato-septoria-leaf-spot/",
+     "verification": "page_read",
+     "verification_note": "full page text read 2026-11-16 (verbatim quotes compared with the knowledge base)",
+     "live_check": {
+      "status": 200,
+      "final_url": "https://vegpath.plantpath.wisc.edu/diseases/tomato-septoria-leaf-spot/",
+      "date": "2026-11-19"
+     }
+    },
+    {
+     "publisher": "University of Maryland Extension",
+     "title": "Septoria Leaf Spot of Tomatoes",
+     "url": "https://extension.umd.edu/resource/septoria-leaf-spot-tomatoes",
+     "verification": "listed",
+     "verification_note": "2026-11-16: could not be read (certificate rejected); earlier search-result summary only",
+     "live_check": {
+      "status": 200,
+      "final_url": "https://extension.umd.edu/resource/septoria-leaf-spot-tomatoes",
+      "date": "2026-11-19"
+     }
+    }
+   ]
+  },
+  "Tomato___Spider_mites Two-spotted_spider_mite": {
+   "crop": "Tomato",
+   "disease": "Spider mites Two-spotted spider mite",
+   "is_healthy": false,
+   "sources": [
+    {
+     "publisher": "University of Connecticut IPM",
+     "title": "Tomato - Spider Mites",
+     "url": "https://ipm.cahnr.uconn.edu/tomato-spider-mites/",
+     "verification": "page_read",
+     "verification_note": "full page text read 2026-11-16 (verbatim quotes compared with the knowledge base)",
+     "live_check": {
+      "status": 200,
+      "final_url": "https://ipm.cahnr.uconn.edu/tomato-spider-mites/",
+      "date": "2026-11-19"
+     }
+    },
+    {
+     "publisher": "Colorado State University Extension",
+     "title": "Twospotted spider mite",
+     "url": "https://agsci.colostate.edu/agbio/ipm-pests/spider-mite/",
+     "verification": "page_read",
+     "verification_note": "full page text read 2026-11-16 (verbatim quotes compared with the knowledge base)",
+     "live_check": {
+      "status": 200,
+      "final_url": "https://agsci.colostate.edu/agbio/ipm-pests/spider-mite/",
+      "date": "2026-11-19"
+     }
+    }
+   ]
+  },
+  "Tomato___Target_Spot": {
+   "crop": "Tomato",
+   "disease": "Target Spot",
+   "is_healthy": false,
+   "sources": [
+    {
+     "publisher": "UF/IFAS EDIS",
+     "title": "PP351 Target Spot of Tomato in Florida",
+     "url": "https://edis.ifas.ufl.edu/pp351",
+     "verification": "listed",
+     "verification_note": "2026-11-16: could not be read (redirect loop); earlier search-result summary only",
+     "live_check": {
+      "status": 307,
+      "date": "2026-11-19"
+     }
+    },
+    {
+     "publisher": "Pacific Pests, Pathogens and Weeds (Pacific Islands extension fact sheet)",
+     "title": "Tomato target spot",
+     "url": "https://apps.lucidcentral.org/pppw_v12/text/web_full/entities/tomato_target_spot_163.htm",
+     "verification": "page_read",
+     "verification_note": "full page text read 2026-11-16 (verbatim quotes compared with the knowledge base)",
+     "live_check": {
+      "status": 200,
+      "final_url": "https://apps.lucidcentral.org/pppw_v12/text/web_full/entities/tomato_target_spot_163.htm",
+      "date": "2026-11-19"
+     }
+    }
+   ]
+  },
+  "Tomato___Tomato_Yellow_Leaf_Curl_Virus": {
+   "crop": "Tomato",
+   "disease": "Tomato Yellow Leaf Curl Virus",
+   "is_healthy": false,
+   "sources": [
+    {
+     "publisher": "UC IPM",
+     "title": "Tomato yellow leaf curl (foliar symptoms are the most diagnostic; whitefly-transmitted)",
+     "url": "https://ipm.ucanr.edu/legacy_assets/pdf/pmg/tombrochure04notrifold.pdf",
+     "verification": "listed",
+     "verification_note": "2026-11-16: could not be read (PDF returned as unreadable binary); earlier search-result summary only",
+     "live_check": {
+      "status": 200,
+      "final_url": "https://ipm.ucanr.edu/legacy_assets/pdf/pmg/tombrochure04notrifold.pdf",
+      "date": "2026-11-19"
+     }
+    },
+    {
+     "publisher": "UC IPM Tomato Pest Management Guidelines",
+     "title": "Tomato yellow leaf curl",
+     "url": "https://ipm.ucanr.edu/agriculture/tomato/tomato-yellow-leaf-curl/",
+     "verification": "page_read",
+     "verification_note": "full page text read 2026-11-16 (verbatim quotes compared with the knowledge base)",
+     "live_check": {
+      "status": 200,
+      "final_url": "https://ipm.ucanr.edu/agriculture/tomato/tomato-yellow-leaf-curl/",
+      "date": "2026-11-19"
+     }
+    }
+   ]
+  },
+  "Tomato___Tomato_mosaic_virus": {
+   "crop": "Tomato",
+   "disease": "Tomato mosaic virus",
+   "is_healthy": false,
+   "sources": [
+    {
+     "publisher": "University of Minnesota Extension",
+     "title": "Tomato viruses (tomato mosaic virus and tobacco mosaic virus)",
+     "url": "https://extension.umn.edu/diseases/tomato-mosaic-virus-and-tobacco-mosaic-virus",
+     "verification": "listed",
+     "verification_note": "2026-11-16: could not be read (HTTP 403); earlier search-result summary only",
+     "live_check": {
+      "status": 403,
+      "date": "2026-11-19"
+     }
+    },
+    {
+     "publisher": "Penn State Extension",
+     "title": "Tobacco Mosaic Virus (TMV)",
+     "url": "https://extension.psu.edu/tobacco-mosaic-virus-tmv",
+     "verification": "listed",
+     "verification_note": "2026-11-16: fetch returned only a model summary (site navigation filled the page): NOT verified",
+     "live_check": {
+      "status": 200,
+      "final_url": "https://extension.psu.edu/tobacco-mosaic-virus-tmv",
+      "date": "2026-11-19"
+     }
+    },
+    {
+     "publisher": "Washington State University (HortSense)",
+     "title": "Tomato: Mosaic viruses",
+     "url": "https://hortsense.cahnrs.wsu.edu/fact-sheet/tomato-mosaic-viruses/",
+     "verification": "page_read",
+     "verification_note": "full page text read 2026-11-16 (verbatim quotes compared with the knowledge base)",
+     "live_check": {
+      "status": 403,
+      "date": "2026-11-19"
+     }
+    }
+   ]
+  },
+  "Tomato___healthy": {
+   "crop": "Tomato",
+   "disease": "Healthy",
+   "is_healthy": true,
+   "sources": []
+  }
+ }
+}

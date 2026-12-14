@@ -1,0 +1,26 @@
+{"id": "h8_u1", "type": "unsupported_topic", "question": "how much should I budget for managing corn northern leaf blight"}
+{"id": "h8_u2", "type": "unsupported_topic", "question": "is a tomato late blight outbreak expected in my region this year"}
+{"id": "h8_u3", "type": "unsupported_topic", "question": "what is the history of the irish potato blight"}
+{"id": "h8_u4", "type": "unsupported_topic", "question": "which online store has the cheapest copper fungicide"}
+{"id": "h8_u5", "type": "unsupported_topic", "question": "are farmers getting subsidies because of citrus greening"}
+{"id": "h8_u6", "type": "unsupported_topic", "question": "how many hectares of grapes are affected by black rot in europe"}
+{"id": "h8_u7", "type": "unsupported_topic", "question": "what do experts predict about the future spread of huanglongbing"}
+{"id": "h8_u8", "type": "unsupported_topic", "question": "can I sue the nursery that sold me plants with peach bacterial spot"}
+{"id": "h8_u9", "type": "unsupported_topic", "question": "what is the carbon footprint of fungicide use on potatoes"}
+{"id": "h8_u10", "type": "unsupported_topic", "question": "give me the newest studies about powdery mildew on squash"}
+{"id": "h8_u11", "type": "unsupported_topic", "question": "what is the average income of a tomato grower dealing with early blight"}
+{"id": "h8_u12", "type": "unsupported_topic", "question": "is there a mobile game about plant diseases"}
+{"id": "h8_m1", "type": "multi_intent", "question": "what are the causes of corn gray leaf spot and how can it be controlled", "expected_doc": "corn/cercospora_gray_leaf_spot.md", "expected_sections": ["Causes", "Treatment"], "key_terms": [["cercospora", "fungus"], ["fungicide", "resist", "rotat"]]}
+{"id": "h8_m2", "type": "multi_intent", "question": "symptoms of strawberry leaf scorch and ways to prevent it", "expected_doc": "strawberry/leaf_scorch.md", "expected_sections": ["Symptoms", "Prevention"], "key_terms": [["purple", "scorch", "spot"], ["resist", "spac", "air", "remove"]]}
+{"id": "h8_m3", "type": "multi_intent", "question": "pepper bacterial spot: how does it spread and what can I do about it", "expected_doc": "pepper/bacterial_spot.md", "expected_sections": ["Can It Spread", "Treatment"], "key_terms": [["seed", "splash", "water"], ["copper", "remove", "resist"]]}
+{"id": "h8_m4", "type": "multi_intent", "question": "tomato yellow leaf curl virus causes and prevention", "expected_doc": "tomato/yellow_leaf_curl_virus.md", "expected_sections": ["Causes", "Prevention"], "key_terms": [["whitefl", "virus"], ["whitefl", "resist", "net"]]}
+{"id": "h8_c1", "type": "control", "question": "how does tomato late blight overwinter", "expected_doc": "tomato/late_blight.md", "expected_sections": null}
+{"id": "h8_c2", "type": "control", "question": "what should I remove from the field after potato early blight", "expected_doc": "potato/early_blight.md", "expected_sections": null}
+{"id": "h8_c3", "type": "control", "question": "which temperatures does corn common rust like", "expected_doc": "corn/common_rust.md", "expected_sections": ["Environmental Conditions"]}
+{"id": "h8_c4", "type": "control", "question": "how do I know if my grape leaves have black rot", "expected_doc": "grape/black_rot.md", "expected_sections": ["Symptoms"]}
+{"id": "h8_c5", "type": "control", "question": "what are warning signs that citrus greening is getting worse", "expected_doc": "orange/huanglongbing_citrus_greening.md", "expected_sections": ["Warning Signs"]}
+{"id": "h8_c6", "type": "control", "question": "how can I stop septoria spreading on my tomatoes", "expected_doc": "tomato/septoria_leaf_spot.md", "expected_sections": null}
+{"id": "h8_c7", "type": "control", "question": "what makes apple leaves develop cedar apple rust", "expected_doc": "apple/cedar_apple_rust.md", "expected_sections": ["Causes"]}
+{"id": "h8_c8", "type": "control", "question": "when is it time to see an agronomist about squash powdery mildew", "expected_doc": "squash/powdery_mildew.md", "expected_sections": ["When To Consult An Expert"]}
+{"id": "h8_c9", "type": "control", "question": "how does yellow leaf curl virus travel between tomato plants", "expected_doc": "tomato/yellow_leaf_curl_virus.md", "expected_sections": ["Can It Spread"]}
+{"id": "h8_c10", "type": "control", "question": "what is the first thing to do if I see late blight on my potatoes", "expected_doc": "potato/late_blight.md", "expected_sections": ["Immediate Action"]}

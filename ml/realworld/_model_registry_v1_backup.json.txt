@@ -1,0 +1,38 @@
+{
+  "_comment": "Paths are relative to the project root. A model is 'available' only if its checkpoint exists and its class order matches ml/data/class_mapping.json. Nothing here is a result; accuracy figures come exclusively from ml/reports/model_comparison.json.",
+  "default": "vit",
+  "models": {
+    "vit": {
+      "label": "ViT-B/16",
+      "kind": "vit",
+      "role": "primary",
+      "path": "ml/vit/runs/vit_b16_v1/best",
+      "eval_name": "vit_b16_v1",
+      "description": "Vision Transformer ViT-B/16 (google/vit-base-patch16-224) fine-tuned on the Plantify train split. Supports attention-rollout explanations."
+    },
+    "mobilenetv2": {
+      "label": "MobileNetV2",
+      "kind": "mobilenetv2",
+      "role": "comparison",
+      "path": "ml/mobilenet/runs/mnv2_v1/best.pt",
+      "eval_name": "mnv2_v1",
+      "description": "MobileNetV2 (ImageNet-pretrained torchvision weights) fine-tuned on the Plantify train split."
+    },
+    "cnn": {
+      "label": "Custom CNN",
+      "kind": "cnn",
+      "role": "comparison",
+      "path": "ml/cnn/runs/cnn_v1/best.pt",
+      "eval_name": "cnn_v1",
+      "description": "Small custom convolutional network trained from scratch (no pretrained weights)."
+    },
+    "vit_legacy": {
+      "label": "ViT (legacy checkpoint)",
+      "kind": "vit",
+      "role": "reference",
+      "path": "legacy_flask_app/models/trained_model",
+      "eval_name": "legacy_vit_eval",
+      "description": "Checkpoint served by the legacy Flask app: a fine-tune of the third-party model Abhiram4/PlantDiseaseDetectorVit2. Shown for reference only; NOT trained in this project."
+    }
+  }
+}

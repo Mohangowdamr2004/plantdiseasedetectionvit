@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Plantify: AI-powered plant disease detection and agricultural assistance" />
+    <link rel="icon" type="image/svg+xml" href="/leaf.svg" />
+    <title>Plantify — Plant Disease Detection</title>
+    <!-- Apply the remembered theme before the first paint (the app re-applies the account setting once it has loaded): without this a dark-theme user sees a light flash on every load. -->
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("plantify:theme");
+          if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+        } catch (e) { /* storage blocked: the account setting applies after sign-in */ }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

@@ -1,0 +1,2 @@
+image_id,file_name,crop,class_label,verification_status,verified_by,verification_method,plant_id,site_or_farm,date_taken,camera_or_phone,light_conditions,background,distance_cm,symptom_stage,notes,licence_or_permission,photographer
+EXAMPLE-0001,IMG_0001.jpg,Tomato,Tomato___Target_Spot,expert_verified|source_label|visual_only|review,name or role,laboratory test|pathologist visual|extension officer|grower|none,plant-A12,Farm 3 plot 2,2026-11-20,Phone model,full sun|shade|overcast,field soil and other plants,30,early|advanced,free text,permission obtained / CC BY 4.0,name

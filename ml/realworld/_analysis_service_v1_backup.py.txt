@@ -1,0 +1,351 @@
+"""
+analysis_service.py
+-------------------
+The image-aware, evidence-grounded analysis pipeline behind POST /api/disease/analyze.
+
+  image -> quality (resolution / sharpness / brightness) -> CLIP (plant presence + image embedding)
+        -> ViT-B/16, MobileNetV2 and the custom CNN (existing checkpoints, per-class scores, model version and checkpoint SHA-256 recorded)
+        -> visual retrieval: nearest dataset-labelled reference photographs in the LOCAL vector database (Qdrant embedded; combined CLIP+ViT embedding)
+        -> ml.field.analysis_core.decide_state  (the same function the offline evaluation used; thresholds from backend/analysis_config.json, tuned on development data)
+        -> knowledge-base retrieval (local bge-small text embeddings, same vector database) of VERBATIM, cited evidence for the candidate.
+
+What this is NOT: RAG does not classify the image and does not change any model weight. The candidate is the primary model's own prediction; retrieved
+references and documents only VERIFY it (CONFIRMED / UNCERTAIN) or are shown next to it. A retrieved label never replaces a model's prediction, and a disease or
+treatment that is not in the knowledge base is never produced. A field-photograph diagnosis is never "confirmed" because no verification rule reached its
+precision target on development data (docs/VALIDATION_RESULTS.md, docs/FIELD_EVALUATION.md).
+"""
+
+import atexit
+import hashlib
+import json
+import logging
+import threading
+import time
+import uuid
+from collections import OrderedDict
+from pathlib import Path
+
+import numpy as np
+import torch
+from scipy.special import softmax
+
+from backend.services.explainability_service import explain as explain_image
+from ml.common.labels import crop_of, parse_label
+from ml.field import analysis_core as AC
+from ml.ood.embedding import FeatureTap
+from ml.ood.quality import brightness, min_side, sharpness
+
+logger = logging.getLogger(__name__)
+OWN_MODELS = ("vit", "mobilenetv2", "cnn")
+KB_PREFIX = "legacy_flask_app/knowledge_base/"
+ASPECTS = (("symptoms", "Symptoms"), ("causes", "Causes"), ("treatment", "Treatment"), ("prevention", "Prevention"),
+           ("management", "Crop Management"), ("monitoring", "Warning Signs"), ("immediate_action", "Immediate Action"),
+           ("consult_expert", "When To Consult An Expert"))
+UNCONFIRMED_ASPECTS = ("symptoms", "causes", "monitoring", "consult_expert")     # no treatment / prevention / management text for an unconfirmed candidate
+REASON_TEXT = {
+    "model_disagreement": "The three trained models do not agree on the same disease.",
+    "visual_references_do_not_support": "The most similar reference photographs do not carry the same label as the model's prediction.",
+    "low_calibrated_confidence": "The model's calibrated score for its prediction is low.",
+    "field_photographs_not_verifiable": ("This looks like a real-world (non-laboratory) photograph. For such photographs no verification rule reached its precision target on "
+                                         "development data, so Plantify does not confirm a diagnosis from them."),
+}
+SAFE_CARE = [
+    "Do not choose or apply any chemical product on the basis of this unconfirmed result. Product choice, rate and timing must follow the product label and local extension advice.",
+    "Take several clear, close-up photographs in daylight: the upper and lower surface of one or two affected leaves, each filling most of the frame, plus one photograph of the whole plant.",
+    "If the plant is clearly getting worse, or the problem is spreading, ask a local agricultural extension service or agronomist to examine it in person.",
+]
+
+
+def _sha256(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as fh:
+        for block in iter(lambda: fh.read(1 << 20), b""):
+            h.update(block)
+    return h.hexdigest()
+
+
+class AnalysisUnavailable(RuntimeError):
+    pass
+
+
+class AnalysisService:
+    def __init__(self, registry, predictor, validator, kb, guidance, recommender, project_root, store_dir, config_file, text_device="cpu"):
+        self.registry, self.predictor, self.validator, self.kb = registry, predictor, validator, kb
+        self.guidance, self.recommender = guidance, recommender
+        self.root, self.store_dir, self.text_device = Path(project_root), Path(store_dir), text_device
+        self.cfg = json.load(open(config_file, encoding="utf-8")) if Path(config_file).is_file() else None
+        self.classes = list(registry.reference_classes)
+        self.crops = sorted({crop_of(c) for c in self.classes})
+        self.cls_crop = np.array([self.crops.index(crop_of(c)) for c in self.classes])
+        self._store = self._text = None
+        self._lock = threading.Lock()
+        self._model_info, self._snap = {}, OrderedDict()
+        self._eval_cache = None
+
+    # ------------------------------------------------------------------ availability / lazy resources
+    def available(self):
+        return bool(self.cfg and (self.store_dir / "meta.json").is_file() and all(self.registry.is_available(k) for k in OWN_MODELS)
+                    and self.validator.config.get("clip") and self.validator.enabled)
+
+    def _resources(self):
+        with self._lock:
+            if self._store is None:
+                from ml.rag.kb_index import TextRetriever
+                from ml.rag.text_embedder import TextEmbedder
+                from ml.rag.vector_store import VectorStore
+                self._store = VectorStore(self.store_dir)
+                atexit.register(self.close)
+                self._text = TextRetriever(self._store, TextEmbedder(self.text_device))
+        return self._store, self._text
+
+    def model_info(self, key):
+        if key not in self._model_info:
+            spec = self.registry.specs[key]
+            path = self.registry.checkpoint_path(key)
+            f = path / "model.safetensors" if path.is_dir() else path
+            acc = None
+            try:
+                rep = json.load(open(self.root / "ml/reports/model_comparison.json", encoding="utf-8"))
+                acc = next((m for m in rep["models"] if m.get("eval_name") == spec.get("eval_name")), None)
+            except (OSError, json.JSONDecodeError):
+                pass
+            self._model_info[key] = {
+                "key": key, "label": spec["label"], "role": spec["role"], "kind": spec["kind"], "version": spec.get("eval_name"),
+                "checkpoint": spec["path"], "checkpoint_sha256": _sha256(f),
+                "held_out_test_accuracy": ({"value": acc["accuracy"], "n_images": acc["n_test_images"], "split": "PlantVillage held-out test split",
+                                            "meaning": "accuracy of this model on the laboratory-photograph test set, NOT the accuracy for this image"} if acc else None)}
+        return self._model_info[key]
+
+    def external_summary(self):
+        if self._eval_cache is None:
+            try:
+                r = json.load(open(self.root / "ml/reports/field/external_eval.json", encoding="utf-8"))
+                P = r["pooled_field_test"]
+                self._eval_cache = {
+                    "available": True, "n_supported_field_images": P["n_supported_labelled"], "primary_model_accuracy": P["accuracy_overall_primary_model"],
+                    "macro_f1": P["macro_precision_recall_f1"]["f1"], "target_95_percent_reached": P["target_95_percent_reached"],
+                    "confirmed_coverage": P["confirmed_coverage"], "provisional_agreement": P.get("provisional_agreement"),
+                    "datasets": {k: {"accuracy": v.get("accuracy_overall_primary_model"), "crop_accuracy": v.get("crop_level_accuracy_primary_model")} for k, v in r["datasets"].items()},
+                    "meaning": "accuracy on independent real-world photographs (PlantDoc test, PlantWild, Plant Pathology 2021, DigiGreen); see docs/FIELD_EVALUATION.md"}
+            except (OSError, KeyError, json.JSONDecodeError):
+                self._eval_cache = {"available": False}
+        return self._eval_cache
+
+    # ------------------------------------------------------------------ the analysis
+    def analyze(self, image, explain=False, filename=None):
+        if not self.available():
+            raise AnalysisUnavailable("the image-aware analysis is not available (missing models, reference index or configuration)")
+        t0 = time.perf_counter()
+        cfg, vcfg = self.cfg, self.validator.config
+        store, text = self._resources()
+        det = self.validator._plant_detector()
+        if not det:
+            raise AnalysisUnavailable("the plant-presence / image-embedding model could not be loaded")
+
+        # ---- image quality ----
+        q_th, dark = vcfg["quality"], (vcfg.get("quality_dark") or {}).get("min_brightness")
+        side, sharp, bright = min_side(image), sharpness(image), brightness(image)
+        qf = [n for n, bad in (("low_resolution", side < q_th["min_side"]), ("blurry", sharp < q_th["min_sharpness"]),
+                               ("too_dark", dark is not None and bright < dark)) if bad]
+        # ---- CLIP: plant presence + image embedding ----
+        with self.validator._lock:
+            clip_emb, clip_probs = det.embed_and_probs([image])
+        clip_emb, clip_probs = clip_emb[0], clip_probs[0]
+        plant, leaf = float(clip_probs[:12].sum()), float(clip_probs[:5].sum())
+        # ---- the three trained models (one forward pass each) ----
+        per = {}
+        vit_feat = None
+        for key in OWN_MODELS:
+            lm = self.registry.get(key)
+            x = self.predictor._transform(lm)(image).unsqueeze(0).to(lm.device)
+            with torch.no_grad(), FeatureTap(lm.model) as tap:
+                logits = lm.logits(x).float()
+            lg = logits[0].cpu().numpy()
+            if key == "vit":
+                vit_feat = tap.feat[0].cpu().numpy()
+            per[key] = {"lm": lm, "x": x, "logits": lg, "raw": softmax(lg), "cal": softmax(lg / cfg["temperatures"][key])}
+        primary = cfg["primary_model"]
+        cand = int(per[primary]["cal"].argmax())
+        top1 = np.array([int(per[k]["cal"].argmax()) for k in OWN_MODELS])
+        n_agree = int((top1 == cand).sum())
+        # ---- visual retrieval in the local vector database ----
+        v = np.concatenate([clip_emb, vit_feat / max(float(np.linalg.norm(vit_feat)), 1e-9)])
+        v = (v / max(float(np.linalg.norm(v)), 1e-9)).astype(np.float32)
+        hits = store.search("ref_images", v, limit=cfg["knn_k"])
+        lab_hits = store.search("ref_images", v, limit=cfg["lab_like"]["top_n"], where={"source": "lab"})
+        weights = {}
+        for h in hits:
+            weights[h["payload"]["raw_label"]] = weights.get(h["payload"]["raw_label"], 0.0) + max(h["score"], 0.0)
+        tot = sum(weights.values()) or 1.0
+        share = {k: w / tot for k, w in weights.items()}
+        vis_top = max(share, key=share.get) if share else None
+        dom = float(np.mean([h["score"] for h in hits[:cfg["domain"]["top_n"]]]))
+        lab_sim = float(np.mean([h["score"] for h in lab_hits]))
+        cand_label = self.classes[cand]
+        status, state, reasons = AC.decide_state(
+            quality_failures=qf, plant_prob=plant, leaf_prob=leaf, domain_score=dom, lab_sim=lab_sim, n_agree=n_agree, visual_share=share.get(cand_label, 0.0),
+            calibrated_conf=float(per[primary]["cal"][cand]), predicted_healthy=cand_label.endswith("___healthy"), cfg=cfg,
+            plant_threshold=vcfg["clip"]["thresholds"]["plant_prob"], leaf_threshold=vcfg["clip"]["thresholds"]["leaf_prob"])
+
+        if status == AC.UNCERTAIN:
+            # the tier rule may stop at "field photographs are not verifiable"; still tell the user which evidence channels fall short (informational: it never changes the state)
+            _, shortfalls = AC.verify(n_agree=n_agree, visual_share=share.get(cand_label, 0.0), calibrated_conf=float(per[primary]["cal"][cand]), thresholds=cfg["verify_lab"])
+            reasons = reasons + [r for r in shortfalls if r not in reasons]
+
+        analysis_id = uuid.uuid4().hex
+        out = {"analysis_id": analysis_id, "status": status, "state": state, "primary_model": primary,
+               "image_analysis": {"min_side_px": side, "sharpness": sharp, "brightness": bright, "quality_failures": qf, "plant_score": plant, "leaf_score": leaf,
+                                  "domain_similarity": dom, "lab_photograph_similarity": lab_sim, "looks_like_laboratory_photograph": lab_sim >= cfg["lab_like"]["threshold"],
+                                  "thresholds": {"min_side": q_th["min_side"], "min_sharpness": q_th["min_sharpness"], "min_brightness": dark,
+                                                 "plant": vcfg["clip"]["thresholds"]["plant_prob"], "domain": cfg["domain"]["threshold"], "lab_like": cfg["lab_like"]["threshold"]},
+                               "how": "quality metrics + zero-shot CLIP (plant presence) + similarity to the reference photographs; none of these identifies the disease"}}
+        if status == AC.REJECTED:
+            out["models"], out["candidate"], out["visual_references"] = [], None, []
+            out["verification"] = {"status": status, "rag_verification_status": "not_applicable", "reasons": reasons,
+                                   "summary": "The image was rejected before any diagnosis: " + self.guidance.for_state(state, None)["why"]}
+            out["guidance"] = self.guidance.for_state(state, {"checks": {"quality": {"failures": qf, "min_side": side, "min_side_threshold": q_th["min_side"]}}, "limitations": []})
+            out["accuracy_context"] = self._accuracy_context(None)
+            return self._finish(out, t0, filename, snapshot=None)
+
+        # ---- per-model results (always shown for a CONFIRMED / UNCERTAIN image) ----
+        models = []
+        for key in OWN_MODELS:
+            info = self.model_info(key)
+            cal, raw = per[key]["cal"], per[key]["raw"]
+            ti = np.argsort(-cal)[:3]
+            li = parse_label(self.classes[int(cal.argmax())])
+            crop_p = np.zeros(len(self.crops))
+            np.add.at(crop_p, self.cls_crop, cal)
+            models.append({**info, "predicted_label": self.classes[int(cal.argmax())], "predicted_crop": li["plant"], "predicted_disease": li["disease"],
+                           "predicted_crop_by_summed_scores": self.crops[int(crop_p.argmax())],
+                           "confidence": float(raw.max()), "calibrated_confidence": float(cal.max()), "agrees_with_primary": bool(int(cal.argmax()) == cand),
+                           "top3": [{"raw_label": self.classes[int(i)], "plant": parse_label(self.classes[int(i)])["plant"], "disease": parse_label(self.classes[int(i)])["disease"],
+                                     "score": float(raw[int(i)]), "calibrated_score": float(cal[int(i)])} for i in ti],
+                           "per_class_scores": {self.classes[i]: round(float(raw[i]), 5) for i in range(len(self.classes))},
+                           "score_meaning": "softmax output of the model for each class (not accuracy, not severity, not a calibrated probability)"})
+        out["models"] = models
+        ci = parse_label(cand_label)
+        crop_p = np.zeros(len(self.crops))
+        np.add.at(crop_p, self.cls_crop, per[primary]["cal"])
+        out["candidate"] = {"raw_label": cand_label, "crop": ci["plant"], "disease": ci["disease"], "is_healthy": ci["is_healthy"], "detected_crop_by_summed_scores": self.crops[int(crop_p.argmax())],
+                            "prediction_confidence": float(per[primary]["raw"][cand]), "calibrated_confidence": float(per[primary]["cal"][cand]), "model": primary,
+                            "confirmed": status == AC.CONFIRMED}
+        out["visual_references"] = [{"ref_id": h["payload"]["ref_id"], "thumbnail_url": f"/api/rag/reference/{h['payload']['ref_id']}", "raw_label": h["payload"]["raw_label"],
+                                     "plant": h["payload"]["plant"], "disease": h["payload"]["disease"], "similarity": h["score"], "source": h["payload"]["source"],
+                                     "dataset": h["payload"]["dataset"], "license": h["payload"]["license"],
+                                     "matches_candidate": h["payload"]["raw_label"] == cand_label} for h in hits]
+        # ---- text evidence from the knowledge base (local embeddings + vector DB), cited ----
+        rank = [h["payload"]["raw_label"] for h in text.search(f"{ci['plant']} {ci['disease']}", limit=3)]
+        evidence = []
+        for name, section in ASPECTS:
+            r = store.search("kb_text", text.embedder.embed_query(f"{ci['plant']} {ci['disease']} {name.replace('_', ' ')}"), limit=1,
+                             where={"raw_label": cand_label, "section": section})
+            if r:
+                p = r[0]["payload"]
+                evidence.append({"aspect": name, "section": section, "document": p["document"], "text": p["text"], "similarity": r[0]["score"]})
+        if status != AC.CONFIRMED:
+            # an unconfirmed candidate must not be turned into a treatment plan: only identification-oriented passages are shown
+            evidence = [e for e in evidence if e["aspect"] in UNCONFIRMED_ASPECTS]
+        agree_models = [m["key"] for m in models if m["agrees_with_primary"]]
+        disagree = [{"key": m["key"], "label": m["label"], "predicted_label": m["predicted_label"], "predicted_crop": m["predicted_crop"],
+                     "predicted_disease": m["predicted_disease"]} for m in models if not m["agrees_with_primary"]]
+        if status == AC.CONFIRMED:
+            rag_status = "verified"
+        elif vis_top is not None and vis_top != cand_label:
+            rag_status = "evidence_disagrees"
+        elif "field_photographs_not_verifiable" in reasons and n_agree == len(OWN_MODELS) and share.get(cand_label, 0) >= cfg["verify_field"]["min_visual_share"]:
+            rag_status = "partially_verified"
+        else:
+            rag_status = "insufficient_evidence"
+        out["verification"] = {
+            "status": status, "rag_verification_status": rag_status, "reasons": reasons, "reason_text": [REASON_TEXT.get(r, r) for r in reasons],
+            "checks": {"model_agreement": {"agreeing_models": agree_models, "disagreeing_models": disagree, "n_agree": n_agree, "of": len(OWN_MODELS)},
+                       "visual_references": {"share_for_candidate": share.get(cand_label, 0.0), "leading_reference_label": vis_top, "leading_reference_share": share.get(vis_top, 0.0) if vis_top else 0.0,
+                                             "k": cfg["knn_k"], "reference_index_size": store.count("ref_images")},
+                       "knowledge_base": {"evidence_available": bool(evidence), "candidate_document_rank_for_name_query": (rank.index(cand_label) + 1) if cand_label in rank else None},
+                       "calibrated_confidence": {"value": float(per[primary]["cal"][cand]), "temperature": cfg["temperatures"][primary]},
+                       "tier": "laboratory-style photograph" if lab_sim >= cfg["lab_like"]["threshold"] else "real-world photograph"},
+            "summary": self._summary(status, rag_status, n_agree, cand_label, vis_top, reasons)}
+        out["evidence"] = {"retrieved_by": "local text embeddings (BAAI/bge-small-en-v1.5) over the knowledge base in the local vector database", "passages": evidence,
+                           "sources": sorted({e["document"] for e in evidence}), "note": "verbatim knowledge-base text; the knowledge base is project-authored without literature citations"}
+        out["accuracy_context"] = self._accuracy_context(per[primary]["raw"][cand])
+        if status == AC.CONFIRMED:
+            out["recommendations"] = self.recommender.structured(cand_label)
+        else:
+            out["uncertain"] = self._uncertain(cand_label, vis_top, reasons, disagree, share, qf)
+        if explain:
+            out["explanation"] = explain_image(per[primary]["lm"], image, per[primary]["x"], cand)
+        return self._finish(out, t0, filename, snapshot={"primary_label": cand_label, "models": {m["key"]: m["predicted_label"] for m in models}, "status": status, "state": state})
+
+    # ------------------------------------------------------------------ helpers
+    def _summary(self, status, rag_status, n_agree, cand_label, vis_top, reasons):
+        ci = parse_label(cand_label)
+        if status == AC.CONFIRMED:
+            return (f"Confirmed: {ci['plant']} — {ci['disease']}. The photograph resembles the laboratory reference photographs, {n_agree} of 3 trained models agree and the nearest "
+                    "reference photographs carry the same label. This is decision support, not a certainty, and it says nothing about severity.")
+        if rag_status == "evidence_disagrees":
+            vt = parse_label(vis_top)
+            return (f"Not confirmed. The primary model suggests {ci['plant']} — {ci['disease']}, but the most similar reference photographs are labelled {vt['plant']} — {vt['disease']}. "
+                    "Neither is confirmed.")
+        if rag_status == "partially_verified":
+            return (f"Not confirmed. All three models and the most similar reference photographs point to {ci['plant']} — {ci['disease']}; for real-world photographs this "
+                    "agreement is shown as provisional evidence only (see the measured reliability below).")
+        return f"Not confirmed. {' '.join(REASON_TEXT.get(r, r) for r in reasons)}"
+
+    def _uncertain(self, cand_label, vis_top, reasons, disagree, share, qf):
+        ci = parse_label(cand_label)
+        ext = self.external_summary()
+        prov = (ext.get("provisional_agreement") or {}) if ext.get("available") else {}
+        alt = [cand_label] + ([vis_top] if vis_top and vis_top != cand_label else [])
+        comparison = []
+        for lab in alt:
+            doc = self.kb.doc_for_label(lab)
+            if not doc:
+                continue
+            info = parse_label(lab)
+            blk = lambda sec: ({"text": self.kb.section(doc, sec), "source": {"document": KB_PREFIX + doc, "section": sec}} if self.kb.section(doc, sec) else None)  # noqa: E731
+            comparison.append({"raw_label": lab, "plant": info["plant"], "disease": info["disease"], "confirmed": False,
+                               "role": "primary model's prediction" if lab == cand_label else "label of the most similar reference photographs",
+                               "visual_reference_share": share.get(lab, 0.0), "symptoms": blk("Symptoms"), "distinguishing_features": blk("Distinguishing Features"),
+                               "warning_signs": blk("Warning Signs"), "when_to_consult_an_expert": blk("When To Consult An Expert")})
+        return {"why": [REASON_TEXT.get(r, r) for r in reasons], "models_that_disagree": disagree, "candidate_comparison": comparison,
+                "additional_photographs_needed": self.guidance.capture_guidance()["sections"], "safe_plant_care": SAFE_CARE,
+                "measured_reliability_of_agreement": ({"statement": ("On independent real-world photographs, results in which all three models and the visual references agreed were correct "
+                                                                     f"{prov['precision']['rate'] * 100:.0f}% of the time ({prov['precision']['k']} of {prov['precision']['n']}; 95% CI "
+                                                                     f"{prov['precision']['ci95'][0] * 100:.0f}–{prov['precision']['ci95'][1] * 100:.0f}%). That is not a confirmation."),
+                                                       **prov} if prov and prov.get("precision", {}).get("n") else None),
+                "no_diagnosis_confirmed": True}
+
+    def _accuracy_context(self, image_confidence):
+        return {"model_evaluation_accuracy": [self.model_info(k)["held_out_test_accuracy"] and {"model": self.model_info(k)["label"], **self.model_info(k)["held_out_test_accuracy"]} for k in OWN_MODELS],
+                "external_field_evaluation": self.external_summary(),
+                "this_image": {"prediction_confidence": None if image_confidence is None else float(image_confidence),
+                               "meaning": "the primary model's score for its predicted class for THIS image"},
+                "distinguish": ["Model evaluation accuracy: how often the model was right on a held-out laboratory test set (not about this image).",
+                                "Prediction confidence: the model's score for its predicted class on this image (not accuracy, not calibrated, not severity).",
+                                "RAG / evidence verification: whether the models, the reference photographs and the knowledge base support the prediction."]}
+
+    def _finish(self, out, t0, filename, snapshot):
+        out["latency_ms"] = round((time.perf_counter() - t0) * 1000, 1)
+        if snapshot is not None:
+            self._snap[out["analysis_id"]] = {**snapshot, "filename": filename, "created": time.time()}
+            while len(self._snap) > 500:
+                self._snap.popitem(last=False)
+        return out
+
+    def close(self):
+        """Release the embedded vector database (its directory is locked while open)."""
+        with self._lock:
+            if self._store is not None:
+                try:
+                    self._store.close()
+                except Exception:  # noqa: BLE001 - interpreter shutdown
+                    pass
+                self._store = self._text = None
+
+    def snapshot(self, analysis_id):
+        return self._snap.get(analysis_id)
+
+    def reference_thumbnail(self, ref_id):
+        p = self.store_dir / "thumbs" / f"{int(ref_id)}.jpg"
+        return p if p.is_file() else None

@@ -1,0 +1,7 @@
+{
+ "file": "rag_h12_set.jsonl",
+ "sha256": "aed584730ef5479b19448809575ea18e53ab1c7e4adcb898e62ae4487a21e313",
+ "n_items": 56,
+ "dropped_before_any_run": [],
+ "written_before_patch2": true
+}

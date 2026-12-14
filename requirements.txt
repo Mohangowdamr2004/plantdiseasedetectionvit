@@ -1,0 +1,40 @@
+# Plantify V7 -- complete Python environment (backend API + ML inference + test suite).
+# Python 3.11 (tested with 3.11.4) on Windows x64.  START_PLANTIFY.bat installs this file into .venv-1 automatically;
+# by hand:   .venv-1\Scripts\python.exe -m pip install -r requirements.txt
+#
+# Versions are the exact set the models were validated with (all reported accuracy numbers were measured on them).
+# Do NOT "upgrade to latest": numpy 2.x / torch 2.6 / transformers 4.44 / timm-free ViT loading are tied to the saved checkpoints.
+#
+# PyTorch: the CUDA 11.8 build is pinned because the development machine has an NVIDIA GTX 1650 and the models are validated on it.
+# The same build also runs on a CPU-only computer (it simply falls back to the CPU; set PLANTIFY_DEVICE=cpu to force it).
+# If you want a smaller CPU-only download instead, replace the two torch lines with:
+#     --extra-index-url https://download.pytorch.org/whl/cpu   +   torch==2.6.0+cpu   torchvision==0.21.0+cpu
+--extra-index-url https://download.pytorch.org/whl/cu118
+
+# --- web API ---------------------------------------------------------------------------------------------------------
+flask==3.0.3
+flask-cors==6.0.5
+argon2-cffi==25.1.0            # Argon2id password hashing (V7 credential sign-in)
+
+# --- ML inference (ViT + MobileNetV2 + fusion, validation gates) -----------------------------------------------------
+torch==2.6.0+cu118
+torchvision==0.21.0+cu118
+transformers==4.44.2           # ViT (ViTForImageClassification) / image processor
+tokenizers==0.19.1
+huggingface-hub==0.24.6
+safetensors==0.4.5
+numpy==2.1.1
+pillow==10.4.0
+scikit-learn==1.9.1            # calibration / out-of-distribution gates
+scipy==1.17.1
+pandas==3.1.1
+opencv-python-headless==5.0.0.93   # leaf localiser
+qdrant-client==1.20.0          # local vector database used by the RAG knowledge base (no server, no LLM)
+requests==2.34.2
+anthropic==2.10.0              # OPTIONAL AI layer (backend/services/llm_service.py); imported lazily - the app runs without it when no PLANTIFY_LLM_API_KEY is set
+PyYAML==6.0.3
+pyarrow==26.0.1
+matplotlib==3.11.2             # report generation (ml/), not needed to serve requests
+
+# --- tests -----------------------------------------------------------------------------------------------------------
+pytest==9.2.0

@@ -1,0 +1,69 @@
+# --- environments ---
+/.pytest_cache/
+venv/
+.venv/
+.venv-1/
+.venv-plantify/
+.vscode/
+**/__pycache__/
+*.pyc
+
+# --- secrets / local config ---
+.env
+backend/.env
+
+# --- datasets (large; acquire via docs/DATASETS.md) ---
+MP_dataset/
+Plant_leaf_diseases_dataset_without_augmentation\ \(1\)/
+Plant_leaf_diseases_dataset_with_augmentation/
+Plant_leaf_diseases_dataset_without_augmentation\ \(1\).zip
+Plant_leaf_diseases_dataset_with_augmentation.zip
+ml/data/raw/
+ml/field/data/
+ml/field/crops/
+ml/realworld/data/
+ml/realworld/data_v*/
+ml/realworld/crops/
+ml/realworld/expert_collection/
+ml/realworld/locked_eval/
+ml/ood/collection/
+ml/ood/field/
+
+# --- trained artifacts & generated outputs (large; reproduce via training scripts) ---
+backups/
+ml/reports/
+ml/**/features/
+ml/**/cache/
+ml/**/runs/
+backend/model_weights/*
+!backend/model_weights/.gitkeep
+ml/**/checkpoints/
+*.pth
+*.pt
+*.safetensors
+*.keras
+*.h5
+backend/uploads/*
+!backend/uploads/.gitkeep
+backend/instance/
+*.db
+
+# --- logs ---
+logs/
+*.log
+
+# --- node ---
+frontend-react/node_modules/
+frontend-react/dist/
+
+# --- legacy app ---
+legacy_flask_app/logs/
+legacy_flask_app/static/generated/
+legacy_flask_app/temp/
+legacy_flask_app/instance/
+legacy_flask_app/models/
+legacy_flask_app/trained_model/
+
+# --- launcher runtime state (pids, local dev secret) ---
+.run/
+.venv-1-broken-*/

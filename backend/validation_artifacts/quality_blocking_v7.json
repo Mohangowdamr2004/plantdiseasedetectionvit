@@ -1,0 +1,12 @@
+{
+ "provenance": "ml/realworld/v7/make_quality_blocking_artifact.py from ml/reports/v6/quality_validation.json and ml/reports/v7/quality_scenarios.json; development data, not an independent test",
+ "too_dark": {
+  "evidence": "In development testing, photographs this dark were right 70% of the time versus 78% for other photographs (3.8% of photographs; the gap is not statistically certain). Plantify declines them to stay on the safe side, so this check can decline photographs that would have been classified correctly."
+ },
+ "blurry": {
+  "evidence": "When ordinary development photographs were blurred this strongly, the models were right 55% of the time versus 78% unblurred. The check is also cautious about light blur: 27% of lightly blurred photographs were declined although they were right 77% of the time."
+ },
+ "low_resolution": {
+  "evidence": "In a synthetic test, ordinary development photographs reduced to 96 px on the short side were still right 78% of the time versus 78% at full size; the models resize every photograph to 224 x 224, so this check is a general input requirement rather than a measured error signal."
+ }
+}

@@ -1,0 +1,77 @@
+{
+ "created": "2026-11-15T21:52:44",
+ "derived_by": "ml/realworld/v3/write_serving_config.py from measured policies",
+ "profile": "v3",
+ "models": [
+  "vit_rw_v3",
+  "mobilenetv2_rw_v3",
+  "cnn_rw_v3"
+ ],
+ "feature_model": "vit_rw_v3",
+ "primary_model": "vit_rw_v3",
+ "view": "full",
+ "knn_k": 5,
+ "embedding_space": "clip+vit",
+ "domain": {
+  "top_n": 5,
+  "threshold": 0.0,
+  "retention": 0.9
+ },
+ "lab_like": {
+  "top_n": 5,
+  "threshold": 0.904336154460907
+ },
+ "verify_lab": {
+  "min_agree": 3,
+  "min_visual_share": 0.9,
+  "min_confidence": 0.99
+ },
+ "verify_field": {
+  "min_agree": 3,
+  "min_visual_share": 0.8,
+  "min_confidence": 0.0,
+  "enabled": false
+ },
+ "temperatures": {
+  "vit_rw_v3": 0.803560118751116,
+  "mobilenetv2_rw_v3": 0.894380466081505,
+  "cnn_rw_v3": 0.88939558418317
+ },
+ "v3_policy": {
+  "primary": "vit_rw_v3",
+  "tau": 0.9648,
+  "plant_prob_threshold": 0.9649834632873535,
+  "partition_sha256": "7036c68b3835eb4d403478dd60ca4c28446ac07928a5466a0d56b0345268a959",
+  "gates": {
+   "delta_a_crop_agreement": 0.0063,
+   "delta_b_class_similarity": 0.7804,
+   "k": 5,
+   "assets": "gate_assets_vit_rw_v3.npz",
+   "assets_sha256": "a8697a8cad5b3d686f59774d7c3c149b635b7991bf81ec4dbc9d69cef22517f7",
+   "provenance": "ml/realworld/v4/fit_gates.py --tag vit_v3 (fit on development data only, retention requirement 0.85); evaluation: docs/ACCURACY_REPORT.md section 'Unsupported-image safety'",
+   "effect": "a CONFIRMED / accepted verdict is downgraded to UNCERTAIN when CLIP does not agree with the predicted crop or the image is unlike the training images of the predicted class; never the other way round"
+  }
+ },
+ "model_accuracy": {
+  "vit_rw_v3": {
+   "value": 0.7649138311975254,
+   "n_images": 2263,
+   "split": "real-world development test set (not independent: it influenced development)",
+   "meaning": "accuracy of this model on 2,263 real-world photographs of the datasets it was fine-tuned on; NOT the accuracy for this image"
+  },
+  "mobilenetv2_rw_v3": {
+   "value": 0.7087936367653557,
+   "n_images": 2263,
+   "split": "real-world development test set (not independent: it influenced development)",
+   "meaning": "accuracy of this model on 2,263 real-world photographs of the datasets it was fine-tuned on; NOT the accuracy for this image"
+  },
+  "cnn_rw_v3": {
+   "value": 0.33274414494034465,
+   "n_images": 2263,
+   "split": "real-world development test set (not independent: it influenced development)",
+   "meaning": "accuracy of this model on 2,263 real-world photographs of the datasets it was fine-tuned on; NOT the accuracy for this image"
+  }
+ },
+ "external_summary_file": "backend/field_summary_v3.json",
+ "visual_index": false
+}

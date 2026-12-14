@@ -1,0 +1,7 @@
+{
+ "file": "rag_heldout_h3_set.jsonl",
+ "sha256": "a710c684554628591ba82196469e7105aa909124219ac01df2c42c3c6778d46d",
+ "n_items": 45,
+ "n_in_scope": 30,
+ "dropped_before_any_run": []
+}

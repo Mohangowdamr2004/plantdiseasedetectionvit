@@ -1,0 +1,734 @@
+{
+ "base": "http://localhost:5173",
+ "checks": [
+  {
+   "name": "signed-out visitors see the landing page (not the app)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "landing shows real coverage numbers from the backend",
+   "ok": true,
+   "detail": "14 crops, 36 crop / condition classes"
+  },
+  {
+   "name": "a private page redirects a signed-out visitor to the sign-in screen",
+   "ok": true,
+   "detail": "/login"
+  },
+  {
+   "name": "the Models page is public and has the three labelled evidence sections",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "the sign-in page offers username/email + password, show/hide, remember me and a registration link only",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "an unknown user gets the generic message",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "register page: full name, username, email, password and confirm password only (1440)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "register page has no verification code, stepper, phone or SMS element (1440)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "the create button is disabled while the form is empty",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "a too-short password keeps the button disabled and says how many characters",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "mismatching passwords are flagged and keep the button disabled",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "an invalid username is flagged before anything is sent",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "a valid form enables the button",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "the account is created and the personal dashboard opens immediately (no code, no verification step)",
+   "ok": true,
+   "detail": "/"
+  },
+  {
+   "name": "dashboard greets the user by name and starts empty (no fake data)",
+   "ok": true,
+   "detail": "Plantify\n\nWORKSPACE\n\nDashboard\nDetect\nCamera\nAssistant\nHistory\n\nLEARN\n\nModels\nAbout\n\nACCOUNT\n\nAK\nAsha Kumar QA\nPlantify member\n\nDecision support only — not a replacement for a local agricultural exten"
+  },
+  {
+   "name": "Quick analysis on the dashboard hands the chosen photograph to the Detect page",
+   "ok": true,
+   "detail": "/detect"
+  },
+  {
+   "name": "the Camera page opens with the camera source selected and a clear fallback to upload",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "photo retention is not offered while the account setting is off",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "analysis completes and the evidence-checked result opens",
+   "ok": true,
+   "detail": "/analysis"
+  },
+  {
+   "name": "the analysis was saved to the user's own history",
+   "ok": true,
+   "detail": "Plantify\n\nWORKSPACE\n\nDashboard\nDetect\nCamera\nAssistant\nHistory\n\nLEARN\n\nModels\nAbout\n\nACCOUNT\n\nAK\nAsha Kumar QA\nPlantify member\n\nDecision support only — not a replacement for a local agricultural exten"
+  },
+  {
+   "name": "searching shows a distinct empty state",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "a stored result opens with its tier, confidence, model scores and the 'no photograph stored' notice",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "turning on image retention is saved by the server",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "with retention on, keeping the photograph is an explicit per-analysis choice",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "profile edits are saved",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "a profile photo can be uploaded",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "the profile photo and completion are reflected on the dashboard",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "the assistant answers from the knowledge base with sources",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "the conversation is saved and listed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "an earlier conversation can be reopened after a reload",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "a conversation can be renamed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "the confusion matrix shows ONE model at a time with a selector for all three",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "axis titles and legend are present",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "the metric bar charts actually draw their bars (not blank)",
+   "ok": true,
+   "detail": "10"
+  },
+  {
+   "name": "hovering a cell shows actual / predicted class names and the count",
+   "ok": true,
+   "detail": "Actual Corn (maize) · Cercospora leaf spot Gray leaf spot\n\nPredicted Corn (maize) · Northern Leaf Blight\n\nMistake: 7 images (2.8% of the 247 Corn (maize) · Cercospora leaf spot Gray leaf spot test ima"
+  },
+  {
+   "name": "a diagonal cell is described as correct",
+   "ok": true,
+   "detail": "Actual Apple · Cedar apple rust\n\nPredicted Apple · Cedar apple rust\n\nCorrect: 134 of 134 test images (100.0%)"
+  },
+  {
+   "name": "exactly three top mix-ups are shown first, the rest in an expandable list",
+   "ok": true,
+   "detail": "3"
+  },
+  {
+   "name": "the remaining mistakes expand",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "selector switches to MobileNetV2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "selector switches to Custom CNN",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "full-screen view opens and closes (Escape)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Escape closes full screen",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "the three evidence kinds are separate sections, and laboratory results are labelled as such",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "choosing Dark applies the dark theme and persists it",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "the dark theme survives a reload",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "the profile shows the name, @username, email and member-since date, and no phone number",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "settings has username / email, change password and delete sections and no contact / OTP element",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "a wrong current password is refused on that field and nothing changes",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "the password is changed (status message) and the form is emptied",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "this browser stays signed in after the change",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "logout returns to the public landing page",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "after logout private pages are closed again",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "the OLD password no longer works (generic message, still on the form)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "the failed attempt emptied the password field",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "show / hide password toggles the field",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "login again with the NEW password (username in capitals) shows the same account and its history",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "'Remember me' created a persistent session",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "the e-mail address works as the identifier too",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "tablet dashboard: no horizontal page scroll",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "tablet detect: no horizontal page scroll",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "tablet history: no horizontal page scroll",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "tablet assistant: no horizontal page scroll",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "tablet profile: no horizontal page scroll",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "tablet settings: no horizontal page scroll",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "tablet compare: no horizontal page scroll",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "tablet: navigation is reachable (menu button)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "tablet: the menu opens with every destination",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "phone dashboard: no horizontal page scroll",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "phone detect: no horizontal page scroll",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "phone history: no horizontal page scroll",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "phone assistant: no horizontal page scroll",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "phone profile: no horizontal page scroll",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "phone settings: no horizontal page scroll",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "phone compare: no horizontal page scroll",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "phone: navigation is reachable (bottom tab bar)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "phone: the menu opens with every destination",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "repeated failed sign-ins are rate-limited in the UI ('Too many attempts')",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "registering an existing username is refused next to the username field",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "...and what was typed is kept",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "registering an existing email address is refused next to the email field",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "the forgotten-password page explains that the administrator resets it (no fake reset form)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "deleting with a wrong password is refused and the account survives",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "after confirming with the password the account is deleted and the user is signed out",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "a deleted account can no longer sign in (generic message)",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "consoleErrors": [],
+ "audits": [
+  {
+   "label": "landing_1440",
+   "w": 1440,
+   "overflowX": false,
+   "wide": [],
+   "small": [],
+   "broken": [],
+   "h1": 1,
+   "title": "Plantify — Plant Disease Detection"
+  },
+  {
+   "label": "login_1440",
+   "w": 1440,
+   "overflowX": false,
+   "wide": [],
+   "small": [],
+   "broken": [],
+   "h1": 1,
+   "title": "Plantify — Plant Disease Detection"
+  },
+  {
+   "label": "dashboard_empty_1440",
+   "w": 1440,
+   "overflowX": false,
+   "wide": [],
+   "small": [],
+   "broken": [],
+   "h1": 1,
+   "title": "Plantify — Plant Disease Detection"
+  },
+  {
+   "label": "camera_1440",
+   "w": 1440,
+   "overflowX": false,
+   "wide": [],
+   "small": [],
+   "broken": [],
+   "h1": 1,
+   "title": "Plantify — Plant Disease Detection"
+  },
+  {
+   "label": "result_1440",
+   "w": 1440,
+   "overflowX": false,
+   "wide": [],
+   "small": [],
+   "broken": [],
+   "h1": 1,
+   "title": "Plantify — Plant Disease Detection"
+  },
+  {
+   "label": "history_1440",
+   "w": 1440,
+   "overflowX": false,
+   "wide": [],
+   "small": [],
+   "broken": [],
+   "h1": 1,
+   "title": "Plantify — Plant Disease Detection"
+  },
+  {
+   "label": "history_detail_1440",
+   "w": 1440,
+   "overflowX": false,
+   "wide": [],
+   "small": [],
+   "broken": [],
+   "h1": 1,
+   "title": "Plantify — Plant Disease Detection"
+  },
+  {
+   "label": "settings_1440",
+   "w": 1440,
+   "overflowX": false,
+   "wide": [],
+   "small": [],
+   "broken": [],
+   "h1": 1,
+   "title": "Plantify — Plant Disease Detection"
+  },
+  {
+   "label": "profile_1440",
+   "w": 1440,
+   "overflowX": false,
+   "wide": [],
+   "small": [],
+   "broken": [],
+   "h1": 1,
+   "title": "Plantify — Plant Disease Detection"
+  },
+  {
+   "label": "dashboard_1440",
+   "w": 1440,
+   "overflowX": false,
+   "wide": [],
+   "small": [],
+   "broken": [],
+   "h1": 1,
+   "title": "Plantify — Plant Disease Detection"
+  },
+  {
+   "label": "assistant_1440",
+   "w": 1440,
+   "overflowX": false,
+   "wide": [],
+   "small": [],
+   "broken": [],
+   "h1": 1,
+   "title": "Plantify — Plant Disease Detection"
+  },
+  {
+   "label": "compare_vit_1440",
+   "w": 1440,
+   "overflowX": false,
+   "wide": [],
+   "small": [],
+   "broken": [],
+   "h1": 1,
+   "title": "Plantify — Plant Disease Detection"
+  },
+  {
+   "label": "dashboard_dark_1440",
+   "w": 1440,
+   "overflowX": false,
+   "wide": [],
+   "small": [],
+   "broken": [],
+   "h1": 1,
+   "title": "Plantify — Plant Disease Detection"
+  },
+  {
+   "label": "dashboard_768",
+   "w": 768,
+   "overflowX": false,
+   "wide": [],
+   "small": [],
+   "broken": [],
+   "h1": 1,
+   "title": "Plantify — Plant Disease Detection"
+  },
+  {
+   "label": "detect_768",
+   "w": 768,
+   "overflowX": false,
+   "wide": [],
+   "small": [],
+   "broken": [],
+   "h1": 1,
+   "title": "Plantify — Plant Disease Detection"
+  },
+  {
+   "label": "history_768",
+   "w": 768,
+   "overflowX": false,
+   "wide": [],
+   "small": [],
+   "broken": [],
+   "h1": 1,
+   "title": "Plantify — Plant Disease Detection"
+  },
+  {
+   "label": "assistant_768",
+   "w": 768,
+   "overflowX": false,
+   "wide": [],
+   "small": [],
+   "broken": [],
+   "h1": 1,
+   "title": "Plantify — Plant Disease Detection"
+  },
+  {
+   "label": "profile_768",
+   "w": 768,
+   "overflowX": false,
+   "wide": [],
+   "small": [],
+   "broken": [],
+   "h1": 1,
+   "title": "Plantify — Plant Disease Detection"
+  },
+  {
+   "label": "settings_768",
+   "w": 768,
+   "overflowX": false,
+   "wide": [],
+   "small": [],
+   "broken": [],
+   "h1": 1,
+   "title": "Plantify — Plant Disease Detection"
+  },
+  {
+   "label": "compare_768",
+   "w": 768,
+   "overflowX": false,
+   "wide": [],
+   "small": [],
+   "broken": [],
+   "h1": 1,
+   "title": "Plantify — Plant Disease Detection"
+  },
+  {
+   "label": "dashboard_390",
+   "w": 390,
+   "overflowX": false,
+   "wide": [],
+   "small": [],
+   "broken": [],
+   "h1": 1,
+   "title": "Plantify — Plant Disease Detection"
+  },
+  {
+   "label": "detect_390",
+   "w": 390,
+   "overflowX": false,
+   "wide": [],
+   "small": [],
+   "broken": [],
+   "h1": 1,
+   "title": "Plantify — Plant Disease Detection"
+  },
+  {
+   "label": "history_390",
+   "w": 390,
+   "overflowX": false,
+   "wide": [],
+   "small": [],
+   "broken": [],
+   "h1": 1,
+   "title": "Plantify — Plant Disease Detection"
+  },
+  {
+   "label": "assistant_390",
+   "w": 390,
+   "overflowX": false,
+   "wide": [],
+   "small": [],
+   "broken": [],
+   "h1": 1,
+   "title": "Plantify — Plant Disease Detection"
+  },
+  {
+   "label": "profile_390",
+   "w": 390,
+   "overflowX": false,
+   "wide": [],
+   "small": [],
+   "broken": [],
+   "h1": 1,
+   "title": "Plantify — Plant Disease Detection"
+  },
+  {
+   "label": "settings_390",
+   "w": 390,
+   "overflowX": false,
+   "wide": [],
+   "small": [],
+   "broken": [],
+   "h1": 1,
+   "title": "Plantify — Plant Disease Detection"
+  },
+  {
+   "label": "compare_390",
+   "w": 390,
+   "overflowX": false,
+   "wide": [],
+   "small": [],
+   "broken": [],
+   "h1": 1,
+   "title": "Plantify — Plant Disease Detection"
+  },
+  {
+   "label": "landing_390",
+   "w": 390,
+   "overflowX": false,
+   "wide": [],
+   "small": [],
+   "broken": [],
+   "h1": 1,
+   "title": "Plantify — Plant Disease Detection"
+  },
+  {
+   "label": "login_390",
+   "w": 390,
+   "overflowX": false,
+   "wide": [],
+   "small": [],
+   "broken": [],
+   "h1": 1,
+   "title": "Plantify — Plant Disease Detection"
+  },
+  {
+   "label": "register_390",
+   "w": 390,
+   "overflowX": false,
+   "wide": [],
+   "small": [],
+   "broken": [],
+   "h1": 1,
+   "title": "Plantify — Plant Disease Detection"
+  }
+ ],
+ "summary": {
+  "checks": 84,
+  "passed": 84,
+  "failed": 0,
+  "consoleErrors": 0
+ }
+}

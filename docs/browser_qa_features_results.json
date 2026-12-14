@@ -1,0 +1,295 @@
+{
+  "results": [
+    {
+      "name": "camera: capture page shows the camera tab and a Start camera button",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "camera: image upload remains available as an alternative tab",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "camera: permission granted -> live preview element is playing frames",
+      "ok": true,
+      "detail": "video 256x256"
+    },
+    {
+      "name": "camera: a live MediaStreamTrack is active while previewing",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "camera: capture shows the captured frame",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "camera: the camera stream is released right after capture",
+      "ok": true,
+      "detail": "live tracks=0"
+    },
+    {
+      "name": "camera: retake restarts a live preview",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "camera -> API: the captured photo gets a real prediction on /results",
+      "ok": true,
+      "detail": "h1=Healthy"
+    },
+    {
+      "name": "camera -> API: the fake camera showed a HEALTHY apple leaf and the ViT says healthy apple",
+      "ok": true,
+      "detail": "h1=Healthy"
+    },
+    {
+      "name": "confidence: shown as 'Prediction confidence: XX.X%'",
+      "ok": true,
+      "detail": "Prediction confidence: 91.2%"
+    },
+    {
+      "name": "confidence: required explanation sentence is displayed verbatim",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "confidence: never presented as severity / infection percentage / calibrated probability",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "comparison: healthy prediction labelled healthy, with side-by-side figures",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "comparison: healthy Apple reference image actually loads (decoded)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "comparison: the user's photo (camera capture) is shown beside it",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "heatmap: ViT attention rollout panel, original and overlay decoded at identical size",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "heatmap: method + limitation text (not confirmed infected pixels, ViT-only method)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "heatmap: opacity slider changes the overlay transparency",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "guidance: section 'Symptoms' present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "guidance: section 'Possible causes' present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "guidance: section 'Treatment options' present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "guidance: section 'Prevention methods' present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "guidance: section 'Agricultural management guidance' present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "guidance: section 'Recovery monitoring' present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "guidance: section 'Source references' present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "guidance: section 'General guidance' present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "guidance: fields say where their text came from; general guidance is separate",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "guidance: recovery monitoring is honest that there is no recovery timeline in the knowledge base",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "guidance: no dosage-style numbers anywhere on the page",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "camera: leaving the capture page (client-side navigation) stops the live stream",
+      "ok": true,
+      "detail": "live before=1, after=0"
+    },
+    {
+      "name": "camera: switching to the upload tab stops the live stream",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "camera: permission denied -> clear message, no crash",
+      "ok": true,
+      "detail": "Camera permission was denied. Allow camera access for this site in your browser's address-bar or site settings, then press “Start camera” again — or upload a photo instead."
+    },
+    {
+      "name": "camera: denied -> 'Upload a photo instead' and 'Try again' offered",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "camera: the upload alternative works after a denial",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "upload: image preview shown after choosing a file",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "camera: unsupported device -> message, no Start button",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "explain[vit]: Detect page names the method for this model",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "explain[vit]: real heatmap shown with the right method label",
+      "ok": true,
+      "detail": "Attention rollout (ViT) 256,256,256,256"
+    },
+    {
+      "name": "explain[vit]: limitation wording present, no infected-area claim",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "comparison[vit]: diseased prediction beside the Apple healthy reference",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "explain[mobilenetv2]: Detect page names the method for this model",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "explain[mobilenetv2]: real heatmap shown with the right method label",
+      "ok": true,
+      "detail": "Grad-CAM (convolutional network) 256,256,256,256"
+    },
+    {
+      "name": "explain[mobilenetv2]: limitation wording present, no infected-area claim",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "comparison[mobilenetv2]: diseased prediction beside the Apple healthy reference",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "explain[cnn]: Detect page names the method for this model",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "explain[cnn]: real heatmap shown with the right method label",
+      "ok": true,
+      "detail": "Grad-CAM (convolutional network) 256,256,256,256"
+    },
+    {
+      "name": "explain[cnn]: limitation wording present, no infected-area claim",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "comparison[cnn]: diseased prediction beside the Apple healthy reference",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "explain[vit_legacy]: Detect page names the method for this model",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "explain[vit_legacy]: real heatmap shown with the right method label",
+      "ok": true,
+      "detail": "Attention rollout (ViT) 256,256,256,256"
+    },
+    {
+      "name": "explain[vit_legacy]: limitation wording present, no infected-area claim",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "comparison[vit_legacy]: diseased prediction beside the Apple healthy reference",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "comparison: crop without a healthy class -> 'No reference available' + reason, no reference image",
+      "ok": true,
+      "detail": "Haunglongbing (Citrus greening)"
+    },
+    {
+      "name": "responsive mobile375: /results has no horizontal page scroll",
+      "ok": true,
+      "detail": "overflow=0px"
+    },
+    {
+      "name": "responsive mobile375: /capture has no horizontal page scroll",
+      "ok": true,
+      "detail": "overflow=0px"
+    },
+    {
+      "name": "responsive tablet768: /results has no horizontal page scroll",
+      "ok": true,
+      "detail": "overflow=-15px"
+    },
+    {
+      "name": "responsive tablet768: /capture has no horizontal page scroll",
+      "ok": true,
+      "detail": "overflow=-15px"
+    },
+    {
+      "name": "console: no uncaught exceptions or console.error during the run",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "consoleErrors": []
+}

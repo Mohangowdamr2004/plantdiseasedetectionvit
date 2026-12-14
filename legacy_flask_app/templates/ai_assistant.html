@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en" class="remember-theme">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Agricultural Assistant</title>
+
+  <link rel="shortcut icon" href="{{ url_for('static', filename='media/favicons/favicon.png') }}">
+  <link rel="stylesheet" id="css-main" href="{{ url_for('static', filename='css/dashmix.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/theme.css') }}">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+  <script src="{{ url_for('static', filename='js/setTheme.js') }}"></script>
+</head>
+
+<body>
+  <div id="page-container">
+    {% include "_main_nav.html" %}
+
+    <main id="main-container">
+      <div class="container py-4" style="max-width: 800px;">
+
+        <div class="text-center mb-4">
+          <h1 class="fw-bold display-6" style="color:#1b3327;">Agricultural Assistant</h1>
+          <p class="text-muted">
+            Ask about any of the {{ plants|length }} plants and their supported diseases — answers are retrieved
+            from this project's own agricultural knowledge base (<code>knowledge_base/</code>), not invented.
+          </p>
+        </div>
+
+        <div class="diagnosis-card mb-4">
+          <h5 class="diagnosis-card__heading"><i class="bi bi-flower1 text-primary me-1"></i> Choose a plant &amp; condition</h5>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label for="plantSelect" class="form-label small fw-bold">Plant</label>
+              <select id="plantSelect" class="form-select">
+                {% for plant_name in plants.keys() %}
+                <option value="{{ plant_name }}">{{ plant_name }}</option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label for="diseaseSelect" class="form-label small fw-bold">Condition</label>
+              <select id="diseaseSelect" class="form-select"></select>
+            </div>
+          </div>
+        </div>
+
+        <div class="diagnosis-card mb-4">
+          <h5 class="diagnosis-card__heading"><i class="bi bi-chat-dots text-primary me-1"></i> Ask a Question</h5>
+          <div id="askAiThread" class="ask-ai-thread"></div>
+          <div class="d-flex gap-2">
+            <input type="text" id="askAiInput" class="form-control" placeholder="e.g. What conditions make it worse?">
+            <button type="button" id="btnAskAi" class="btn btn-primary"><i class="bi bi-send me-1"></i> Ask</button>
+          </div>
+          <div class="small text-muted mt-2">
+            Try: "What should I do now?" · "Can this spread?" · "What conditions make it worse?" ·
+            "How can I prevent this next season?" · "How do I distinguish this from a similar disease?"
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/dashmix.app.min.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/lib/jquery.min.js') }}"></script>
+
+  <script>
+    // Server-rendered {plant: [[raw_label, disease_display], ...]} --
+    // this is the SAME mapping rag_engine.RAW_LABEL_TO_DOC exposes, so
+    // the dropdowns can only ever offer classes this model actually
+    // supports (see app.py's ai_assistant_page()).
+    const PLANTS = {{ plants | tojson }};
+
+    const plantSelect = document.getElementById('plantSelect');
+    const diseaseSelect = document.getElementById('diseaseSelect');
+
+    function populateDiseases() {
+      const diseases = PLANTS[plantSelect.value] || [];
+      diseaseSelect.innerHTML = '';
+      diseases.forEach(([rawLabel, displayName]) => {
+        const opt = document.createElement('option');
+        opt.value = rawLabel;
+        opt.textContent = displayName;
+        diseaseSelect.appendChild(opt);
+      });
+    }
+    plantSelect.addEventListener('change', populateDiseases);
+    populateDiseases();
+
+    function addAskAiBubble(text, kind, groundedIn) {
+      const thread = document.getElementById('askAiThread');
+      const bubble = document.createElement('div');
+      bubble.className = 'ask-ai-bubble ask-ai-bubble--' + kind;
+      bubble.textContent = text;
+      if (groundedIn && groundedIn.length) {
+        const g = document.createElement('div');
+        g.className = 'ask-ai-bubble--grounded';
+        g.textContent = 'Based on: ' + groundedIn.join(', ');
+        bubble.appendChild(g);
+      }
+      thread.appendChild(bubble);
+      thread.scrollTop = thread.scrollHeight;
+    }
+
+    document.getElementById('btnAskAi').addEventListener('click', async () => {
+      const input = document.getElementById('askAiInput');
+      const question = input.value.trim();
+      if (!question) return;
+      const rawLabel = diseaseSelect.value;
+
+      addAskAiBubble(question, 'question', null);
+      input.value = '';
+      try {
+        const resp = await fetch("{{ url_for('ask_ai') }}", {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ raw_label: rawLabel, question: question }),
+        });
+        if (!resp.ok) throw new Error('bad status ' + resp.status);
+        const data = await resp.json();
+        addAskAiBubble(data.answer, 'answer', data.grounded_in);
+      } catch (err) {
+        addAskAiBubble('Sorry, I could not reach the assistant right now. Please try again.', 'answer', null);
+      }
+    });
+    document.getElementById('askAiInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') document.getElementById('btnAskAi').click();
+    });
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,26 @@
+{
+ "_note": "PROPOSED corrections only. The knowledge-base documents, the Qdrant index and backend/kb_sources.json are NOT modified. None of these has been reviewed by an agronomist (agronomist_approved is false for every entry). The assistant shows a 'source conflict' note next to a cited passage that has an entry here; it never silently rewrites the passage.",
+ "created": "2026-11-16",
+ "entries": [
+  {"id": "kbc-1", "document": "potato/early_blight.md", "section": "Prevention", "kb_claim": "rotate away from potato for at least two years",
+   "conflict": "extension guidance (University of Wisconsin; NDSU; University of Maine) says 3 years or more; a Danish field study supports 2 years as the minimum to delay onset",
+   "proposal": "state both: 'at least two years (research minimum); extension guidance is three or more years'", "evidence": ["https://vegpath.plantpath.wisc.edu/diseases/potato-early-blight/", "https://www.ndsu.edu/agriculture/ag-hub/publications/early-blight-potato", "https://extension.umaine.edu/ipm/?p=4592"],
+   "evidence_level": "full text (Wisconsin); search summaries (NDSU, Maine, Danish study)", "agronomist_approved": false, "status": "proposed_not_applied"},
+  {"id": "kbc-2", "document": "corn/common_rust.md", "section": "Environmental Conditions", "kb_claim": "favoured by 60-77 F",
+   "conflict": "Cornell: 60-70 F; an agronomy article and a seed-company page: 61-77 F",
+   "proposal": "state the range as 'roughly 60-77 F (sources differ on the upper limit: 70 vs 77 F)'", "evidence": ["https://cals.cornell.edu/field-crops/corn/diseases-of-corn/common-rust"],
+   "evidence_level": "full text (Cornell); search summaries (others)", "agronomist_approved": false, "status": "proposed_not_applied"},
+  {"id": "kbc-3", "document": "peach/bacterial_spot.md", "section": "Treatment", "kb_claim": "preventive copper sprays can reduce severity",
+   "conflict": "UGA 2025 commentary: spray management is ineffective; Penn State: copper gives moderate, protective-only efficacy; Clemson: copper tolerance / phytotoxicity",
+   "proposal": "add a caution: 'efficacy is moderate and preventive only; resistant cultivars matter most; copper-tolerant strains and leaf injury occur'", "evidence": ["https://site.extension.uga.edu/peaches/2025/09/an-update-of-bacterial-spot-in-peaches/", "https://extension.psu.edu/stone-fruit-disease-bacterial-spot"],
+   "evidence_level": "full text (UGA); search summaries (Penn State, Clemson)", "agronomist_approved": false, "status": "proposed_not_applied"},
+  {"id": "kbc-4", "document": "tomato/target_spot.md", "section": "Prevention", "kb_claim": "rotate out of tomato for 1-2 years",
+   "conflict": "one lower-authority Pacific Islands extension sheet says 3 years; the fungus is reported viable up to 2 years (World Vegetable Center)",
+   "proposal": "unresolved - needs a university source before any change", "evidence": ["https://apps.lucidcentral.org/pppw_v12/text/web_full/entities/tomato_target_spot_163.htm"],
+   "evidence_level": "one full-text page (lower authority)", "agronomist_approved": false, "status": "proposed_not_applied"},
+  {"id": "kbc-5", "document": "cherry/powdery_mildew.md", "section": "Causes", "kb_claim": "overwinters in infected buds; pathogen named Podosphaera clandestina",
+   "conflict": "WSU, Utah State and a BC guide: overwinters as chasmothecia, no evidence of mycelium in dormant buds, current name P. cerasi; Penn State and UC IPM still list buds",
+   "proposal": "state that sources disagree on bud overwintering, name the pathogen P. cerasi (formerly P. clandestina)", "evidence": ["https://extension.usu.edu/planthealth/research/cherry-powdery-mildew-in-utah", "https://pnwhandbooks.org/plantdisease/host-disease/cherry-prunus-spp-powdery-mildew"],
+   "evidence_level": "full text (Utah State); search summaries (WSU, BC, Penn State, UC)", "agronomist_approved": false, "status": "proposed_not_applied"}
+ ]
+}

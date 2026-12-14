@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en" class="remember-theme">
+  <head>
+    <meta charset="utf-8">
+    <!--
+      Available classes for <html> element:
+
+      'dark'                  Enable dark mode - Default dark mode preference can be set in app.js file (always saved and retrieved in localStorage afterwards):
+                                window.Dashmix = new App({ darkMode: "system" }); // "on" or "off" or "system"
+      'dark-custom-defined'   Dark mode is always set based on the preference in app.js file (no localStorage is used)
+      'remember-theme'        Remembers active color theme between pages using localStorage when set through
+                                - Theme helper buttons [data-toggle="theme"]
+    -->
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+
+    <title>Sign up - Plant Disease Detection and Treatment Recommendation Using Deep Learning</title>
+    <meta name="description" content="Dashmix - Bootstrap 5 Admin Template &amp; UI Framework created by pixelcave">
+    <meta name="author" content="pixelcave">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph Meta -->
+    <meta property="og:title" content="Dashmix - Bootstrap 5 Admin Template &amp; UI Framework">
+    <meta property="og:site_name" content="Dashmix">
+    <meta property="og:description" content="Dashmix - Bootstrap 5 Admin Template &amp; UI Framework created by pixelcave">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="">
+    <meta property="og:image" content="">
+
+    <!-- Icons -->
+    <!-- The following icons can be replaced with your own, they are used by desktop and mobile browsers -->
+    <link rel="shortcut icon" href="{{ url_for('static', filename='media/favicons/favicon.png') }}">
+    <link rel="icon" type="image/png" sizes="192x192" href="{{ url_for('static', filename='media/favicons/favicon-192x192.png') }}">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ url_for('static', filename='media/favicons/apple-touch-icon-180x180.png') }}">
+    <!-- END Icons -->
+
+    <!-- Stylesheets -->
+    <!-- Dashmix framework -->
+    <link rel="stylesheet" id="css-main" href="{{ url_for('static', filename='css/dashmix.min.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/theme.css') }}">
+
+    <!-- You can include a specific file from css/themes/ folder to alter the default color theme of the template. eg: -->
+    <!-- <link rel="stylesheet" id="css-theme" href="assets/css/themes/xwork.min.css"> -->
+    <!-- END Stylesheets -->
+
+    <!-- Load and set color theme + dark mode preference (blocking script to prevent flashing) -->
+    <script src="{{ url_for('static', filename='js/setTheme.js') }}"></script>
+  </head>
+
+  <body>
+    <!-- Page Container -->
+    <!--
+      Available classes for #page-container:
+
+      SIDEBAR & SIDE OVERLAY
+
+        'sidebar-r'                                 Right Sidebar and left Side Overlay (default is left Sidebar and right Side Overlay)
+        'sidebar-mini'                              Mini hoverable Sidebar (screen width > 991px)
+        'sidebar-o'                                 Visible Sidebar by default (screen width > 991px)
+        'sidebar-o-xs'                              Visible Sidebar by default (screen width < 992px)
+        'sidebar-dark'                              Dark themed sidebar
+
+        'side-overlay-hover'                        Hoverable Side Overlay (screen width > 991px)
+        'side-overlay-o'                            Visible Side Overlay by default
+
+        'enable-page-overlay'                       Enables a visible clickable Page Overlay (closes Side Overlay on click) when Side Overlay opens
+
+        'side-scroll'                               Enables custom scrolling on Sidebar and Side Overlay instead of native scrolling (screen width > 991px)
+
+      HEADER
+
+        ''                                          Static Header if no class is added
+        'page-header-fixed'                         Fixed Header
+
+
+      FOOTER
+
+        ''                                          Static Footer if no class is added
+        'page-footer-fixed'                         Fixed Footer (please have in mind that the footer has a specific height when is fixed)
+
+      HEADER STYLE
+
+        ''                                          Classic Header style if no class is added
+        'page-header-dark'                          Dark themed Header
+        'page-header-glass'                         Light themed Header with transparency by default
+                                                    (absolute position, perfect for light images underneath - solid light background on scroll if the Header is also set as fixed)
+        'page-header-glass page-header-dark'         Dark themed Header with transparency by default
+                                                    (absolute position, perfect for dark images underneath - solid dark background on scroll if the Header is also set as fixed)
+
+      MAIN CONTENT LAYOUT
+
+        ''                                          Full width Main Content if no class is added
+        'main-content-boxed'                        Full width Main Content with a specific maximum width (screen width > 1200px)
+        'main-content-narrow'                       Full width Main Content with a percentage width (screen width > 1200px)
+    -->
+    <div id="page-container">
+
+      <!-- Main Container -->
+      <main id="main-container">
+        <!-- Page Content -->
+        <div class="bg-image" style="background-image: url('{{ url_for('static', filename='media/photos/Bg_login_page.avif') }}');">
+          <div class="row g-0 justify-content-center bg-black-75 bg-primary-op" style="height: 100vh;">
+            <!-- Main Section -->
+            <div class="bg-body-transparent col-md-6 d-flex align-items-center bg-body-extra-light">
+              <div class="p-3 w-100">
+                <!-- Header -->
+                <div class="mb-3 text-center">
+                  <a class="link-fx fw-bold fs-1" href="{{ url_for('home') }}">
+                    <span class="text-dark">Plant Disease</span><span class="text-primary"> Detection and Treatment Recommendation Using Deep Learning</span>
+                  </a>
+                  <p class="text-uppercase fw-bold fs-sm text-muted">Create New Account</p>
+                </div>
+                <!-- END Header -->
+
+                <!-- Sign Up Form -->
+                <!-- jQuery Validation (.js-validation-signup class is initialized in js/pages/op_auth_signup.min.js which was auto compiled from _js/pages/op_auth_signup.js) -->
+                <!-- For more info and examples you can check out https://github.com/jzaefferer/jquery-validation -->
+                <div class="row g-0 justify-content-center">
+                  <div class="col-sm-8 col-xl-6">
+                    <form class="js-validation-signup" action="{{ url_for('signup') }}" method="POST">
+                      <div class="py-3">
+                          <div class="mb-4">
+                              <input type="text" class="form-control form-control-lg form-control-alt" id="signup-name" name="signup-name" placeholder="Name" required>
+                          </div>
+                          <div class="mb-4">
+                              <input type="email" class="form-control form-control-lg form-control-alt" id="signup-email" name="signup-email" placeholder="Email" required>
+                          </div>
+                          <div class="mb-4">
+                              <input type="password" class="form-control form-control-lg form-control-alt" id="signup-password" name="signup-password" placeholder="Password" required>
+                          </div>
+                          <div class="mb-4">
+                              <input type="password" class="form-control form-control-lg form-control-alt" id="signup-password-confirm" name="signup-password-confirm" placeholder="Confirm Password" required>
+                          </div>
+                      </div>
+                      <div class="mb-4">
+                          <button type="submit" class="btn w-100 btn-lg btn-hero btn-primary">
+                              <i class="fa fa-fw fa-plus opacity-50 me-1"></i> Sign Up
+                          </button>
+                          <p class="mt-3 mb-0 text-center">
+                            <a class="btn btn-sm btn-alt-secondary d-inline-block mb-1" href="{{ url_for('signin') }}">
+                              <i class="fa fa-arrow-left opacity-50 me-1"></i> Back to Login
+                            </a>
+                          </p>
+                      </div>
+                      {% if message %}
+                      <p style="color: red; margin-top: 5px;" class="text-center">{{ message }}</p>
+                      {% endif %}
+                  </form>
+
+                  </div>
+                </div>
+                <!-- END Sign Up Form -->
+              </div>
+            </div>
+            <!-- END Main Section -->
+          </div>
+
+        </div>
+        <!-- END Page Content -->
+      </main>
+      <!-- END Main Container -->
+    </div>
+    <!-- END Page Container -->
+
+    <!--
+      Dashmix JS
+
+      Core libraries and functionality
+      webpack is putting everything together at assets/_js/main/app.js
+    -->
+    <script src="{{ url_for('static', filename='js/dashmix.app.min.js') }}"></script>
+
+    <!--
+      NOTE: this page intentionally does NOT load
+      js/pages/op_auth_signup.min.js (the original Dashmix template's
+      client-side validation). That vendor script hardcodes rules for
+      field names from the original template (signup-username,
+      signup-terms) that no longer exist on this form, and required an
+      "I agree to Terms & Conditions" checkbox this project never asked
+      for -- it was silently blocking every signup submission client-
+      side until that box was checked, with no clear error shown.
+      Server-side validation in app.py's signup() already covers every
+      field here with clear messages, so nothing is lost by dropping it.
+    -->
+    <script src="{{ url_for('static', filename='js/lib/jquery.min.js') }}"></script>
+  </body>
+</html>

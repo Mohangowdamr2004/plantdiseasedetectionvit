@@ -1,0 +1,1090 @@
+<!doctype html>
+<html lang="en" class="remember-theme">
+
+<head>
+  <meta charset="utf-8">
+  <!--
+      Available classes for <html> element:
+
+      'dark'                  Enable dark mode - Default dark mode preference can be set in app.js file (always saved and retrieved in localStorage afterwards):
+                                window.Dashmix = new App({ darkMode: "system" }); // "on" or "off" or "system"
+      'dark-custom-defined'   Dark mode is always set based on the preference in app.js file (no localStorage is used)
+      'remember-theme'        Remembers active color theme between pages using localStorage when set through
+                                - Theme helper buttons [data-toggle="theme"]
+    -->
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+
+  <title>
+
+    Plant Disease Detection and Treatment Recommendation Using Deep Learning
+
+  </title>
+
+  <meta name="description" content="Dashmix - Bootstrap 5 Admin Template &amp; UI Framework created by pixelcave">
+  <meta name="author" content="pixelcave">
+  <meta name="robots" content="index, follow">
+
+  <!-- Open Graph Meta -->
+  <meta property="og:title" content="Dashmix - Bootstrap 5 Admin Template &amp; UI Framework">
+  <meta property="og:site_name" content="Dashmix">
+  <meta property="og:description"
+    content="Dashmix - Bootstrap 5 Admin Template &amp; UI Framework created by pixelcave">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="">
+  <meta property="og:image" content="">
+
+  <!-- Icons -->
+  <!-- The following icons can be replaced with your own, they are used by desktop and mobile browsers -->
+  <!-- Icons -->
+  <link rel="shortcut icon" href="{{ url_for('static', filename='media/favicons/favicon.png') }}">
+  <link rel="icon" type="image/png" sizes="192x192"
+    href="{{ url_for('static', filename='media/favicons/favicon-192x192.png') }}">
+  <link rel="apple-touch-icon" sizes="180x180"
+    href="{{ url_for('static', filename='media/favicons/apple-touch-icon-180x180.png') }}">
+  <!-- END Icons -->
+
+  <!-- Stylesheets -->
+  <!-- Dashmix framework -->
+  <link rel="stylesheet" id="css-main" href="{{ url_for('static', filename='css/dashmix.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/theme.css') }}">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+
+
+
+  <!-- You can include a specific file from css/themes/ folder to alter the default color theme of the template. eg: -->
+  <!-- <link rel="stylesheet" id="css-theme" href="assets/css/themes/xwork.min.css"> -->
+  <!-- END Stylesheets -->
+
+  <!-- Load and set color theme + dark mode preference (blocking script to prevent flashing) -->
+  <script src="{{ url_for('static', filename='js/setTheme.js') }}"></script>
+
+  <style>
+    #disease-description,
+    #disease-cause,
+    #disease-treatment,
+    #disease-prevention {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    }
+
+    .custom-upload {
+      width: 45%;
+      margin: 1.75rem auto;
+      display: block;
+    }
+
+    /* Responsive width for tablets and below */
+    @media (max-width: 768px) {
+      .custom-upload {
+        width: 90%;
+      }
+    }
+
+    .section {
+      text-align: center;
+      padding: 50px 20px;
+    }
+
+    .section h2 {
+      font-size: 45px;
+      margin-bottom: 10px;
+    }
+
+    .section p {
+      font-size: 20px;
+      max-width: 700px;
+      margin: 0 auto 40px;
+      color: #96a1b6;
+    }
+
+    .stats-container {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 50px;
+    }
+
+    .stat {
+      max-width: 160px;
+    }
+
+    .stat img {
+      height: 60px;
+      margin-bottom: 10px;
+    }
+
+    .stat h3 {
+      font-size: 24px;
+      margin: 10px 0 5px;
+      color: #000;
+    }
+
+    .stat p {
+      font-size: 18px;
+      color: #96a1b6;
+    }
+
+    @media (max-width: 600px) {
+      .stats-container {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      /* General card styling */
+      .block {
+        transition: transform 0.3s ease;
+      }
+
+      .block:hover {
+        transform: translateY(-5px);
+      }
+
+      /* Media Queries for responsiveness */
+      @media (max-width: 992px) {
+
+        /* Tablets and below */
+        .block-content {
+          padding: 1.2rem;
+        }
+
+        .block img {
+          max-height: 180px;
+        }
+      }
+
+      @media (max-width: 768px) {
+
+        /* Mobile landscape */
+        .block-content {
+          padding: 1rem;
+        }
+
+        .block img {
+          max-height: 160px;
+        }
+      }
+
+      @media (max-width: 576px) {
+
+        /* Mobile portrait */
+        .col-lg-4 {
+          flex: 0 0 100%;
+          max-width: 100%;
+        }
+
+        .block {
+          margin-bottom: 20px;
+        }
+
+        .block-content {
+          padding: 0.8rem;
+        }
+
+        .block img {
+          max-height: 150px;
+        }
+
+        h5 {
+          font-size: 1.1rem;
+        }
+
+        .fs-sm {
+          font-size: 0.9rem;
+        }
+
+        .small {
+          font-size: 0.85rem;
+        }
+      }
+
+      .ai-numbers-section {
+        background-color: #f8f9fa;
+        color: #000;
+      }
+
+      .ai-numbers-section .stat {
+        background-color: #ffffff;
+        color: #000;
+      }
+
+      /* Dark Mode Support */
+      @media (prefers-color-scheme: dark) {
+        .ai-numbers-section {
+          background-color: #121212;
+          color: #ffffff;
+        }
+
+        .ai-numbers-section .stat {
+          background-color: #1f1f1f;
+          color: #ffffff;
+        }
+
+        .ai-numbers-section img {
+          filter: brightness(0.9) contrast(1.2);
+          /* Optional for icon consistency */
+        }
+      }
+  </style>
+
+
+</head>
+
+<body>
+  <div id="page-container">
+
+    <!-- Main Container -->
+    <main id="main-container">
+      <!-- Page Content -->
+      <div class="container py-4" style="max-width: 1200px; margin: auto;">
+        <h1 class="text-center fw-bold display-5">Plant Disease Detection and Treatment Recommendation Using Deep Learning</h1>
+
+        <p class="text-center lead px-md-5">
+          This project is a web application developed for plant disease detection and treatment recommendation.
+          By analyzing uploaded plant images, it provides disease diagnosis along with detailed causes, treatments, and
+          preventive measures. The system combines computer vision and deep learning to support healthier crop management.
+        </p>
+      </div>
+
+      <div class="bg-image"
+        style="background-image: url('{{ url_for('static', filename='media/photos/photo17@2x.jpg') }}');">
+        <div class="hero bg-black-75">
+          <div class="hero-inner">
+            <div class="content content-full">
+              <div class="row justify-content-center">
+                <div class="py-5 text-center" style="width: 90%;margin-top: 4.5rem;margin-bottom: 4rem;">
+                  <div class="push" style="margin: 0;">
+                    <a class="link-fx fw-bold fs-1" href="index">
+                      <span class="text-white">Agricultural </span><span class="text-primary"> Assistant</span>
+                    </a>
+                  </div>
+                  <!-- Upload / Live Camera toggle. Both paths end up calling the
+                       exact same setSelectedImage() below, so /detect and every
+                       backend behind it is completely unaware of which one was used. -->
+                  <div class="btn-group mb-3" role="group" aria-label="Choose image source">
+                    <button type="button" id="tab-upload-btn" class="btn btn-primary" aria-pressed="true">
+                      <i class="bi bi-upload me-1"></i> Upload Image
+                    </button>
+                    <button type="button" id="tab-camera-btn" class="btn btn-outline-primary" aria-pressed="false">
+                      <i class="bi bi-camera-fill me-1"></i> Live Camera
+                    </button>
+                  </div>
+
+                  <form id="uploadForm" method="post" enctype="multipart/form-data">
+
+                    <div id="panel-upload-input">
+                      <input class="form-control custom-upload" type="file" id="image" accept="image/*">
+                    </div>
+
+                    <!-- Live camera panel: hidden until "Live Camera" is chosen.
+                         getUserMedia() requires a secure context (HTTPS or
+                         localhost) -- a browser restriction, not something this
+                         app can work around. -->
+                    <div id="panel-camera-input" class="custom-upload" style="display:none;">
+                      <video id="cameraFeed" autoplay playsinline class="img-fluid rounded" style="width:100%; max-height:320px; background:#000;"></video>
+                      <canvas id="cameraCanvas" style="display:none;"></canvas>
+                      <div class="mt-2 d-flex gap-2 justify-content-center">
+                        <button type="button" id="btnStartCamera" class="btn btn-sm btn-secondary">Open camera</button>
+                        <button type="button" id="btnSnapPhoto" class="btn btn-sm btn-primary" disabled>Capture</button>
+                        <button type="button" id="btnRetake" class="btn btn-sm btn-alt-secondary" style="display:none;">Retake</button>
+                      </div>
+                      <p id="cameraError" class="text-danger small mt-2" style="display:none;"></p>
+                    </div>
+
+                    <div class="mt-2">
+                      <img id="imagePreview" class="img-fluid"
+                        src="{{ url_for('static', filename='media/photos/placeholder2.png') }}"
+                        alt="Uploaded Image Preview" style="display: block; /* Ensures it's treated as a block element */
+                        margin: 20px auto; /* Centers horizontally */
+                        width: 220px; /* Fixed size */
+                        height: 220px;
+                        object-fit: cover; /* Maintains aspect ratio */
+                        border-radius: 10px;
+                        border: 2px solid #ddd;">
+                    </div>
+
+                    <button type="submit" class="btn btn-hero btn-primary" href="javascript:void(0)"
+                      data-toggle="click-ripple">Detect Disease</button>
+                  </form>
+
+                  <!-- Fullscreen Loader Overlay -->
+                  <div id="loaderOverlay" style="
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 9999;
+  display: none; 
+  align-items: center;
+  justify-content: center;
+">
+                    <div class="text-center text-white">
+                      <div class="spinner-border text-light" role="status" style="width: 4rem; height: 4rem;">
+                        <span class="visually-hidden">Loading...</span>
+                      </div>
+                      <p class="mt-3 fs-5">Processing image... Please wait</p>
+                    </div>
+                  </div>
+
+
+
+                  <br><br>
+
+                  <!-- Disease Information Section -->
+                  <div id="results-container" class="container mt-4 d-none" style="max-width: 900px;">
+
+                    <!-- 1. Disease prediction card -->
+                    <div class="diagnosis-card diagnosis-card--summary">
+                      <div class="diagnosis-card__icon"><i class="bi bi-clipboard2-pulse"></i></div>
+                      <div>
+                        <p class="diagnosis-card__eyebrow">Diagnosis Result</p>
+                        <h3 class="diagnosis-card__title" id="disease-name"></h3>
+                        <p class="diagnosis-card__confidence" id="disease-accuracy"></p>
+                      </div>
+                    </div>
+
+                    <!-- 2. Visual comparison: original leaf vs. ViT attention heatmap,
+                         same frame size/aspect ratio for a clean side-by-side read.
+                         Purely a visualization of the SAME forward pass's attention
+                         output (vit_explainability.py) -- never fed back into the
+                         prediction above. -->
+                    <div class="diagnosis-card mt-3">
+                      <h5 class="diagnosis-card__heading">
+                        <i class="bi bi-images text-primary me-1"></i> Visual Comparison
+                      </h5>
+                      <div class="visual-compare">
+                        <div class="visual-compare__item">
+                          <p class="visual-compare__label">Original Leaf</p>
+                          <div class="visual-compare__frame">
+                            <img id="result-original-image" alt="The leaf photo you submitted">
+                          </div>
+                        </div>
+                        <div class="visual-compare__item">
+                          <p class="visual-compare__label">ViT Attention Heatmap</p>
+                          <div class="visual-compare__frame">
+                            <img id="result-heatmap-image" alt="Heatmap showing which part of the leaf the model focused on">
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- 3. Affected Region -- unchanged data source: cards (or the
+                         honest fallback note) come straight from whatever
+                         model_inference.extract_affected_region() found from the
+                         genuine attention map. No center crop, no fixed coordinates,
+                         nothing fabricated here. -->
+                    <div class="diagnosis-card mt-3">
+                      <h5 class="diagnosis-card__heading">
+                        <i class="bi bi-crop text-success me-1"></i> Affected Region
+                      </h5>
+                      <p id="region-unavailable" class="region-unavailable-note" hidden>
+                        <i class="bi bi-exclamation-triangle me-1"></i> No reliable affected region detected.
+                      </p>
+                      <div id="region-cards" class="row g-3 justify-content-center"></div>
+                    </div>
+
+                    <!-- 4. Disease information / treatment / prevention -- unchanged
+                         content and data source (recommendation_engine.py), just
+                         restyled to match the cards above. -->
+                    <div class="diagnosis-card mt-3 diagnosis-card--row">
+                      <i class="bi bi-info-circle-fill"></i>
+                      <div class="text-start">
+                        <h5>Disease Information</h5>
+                        <p id="disease-description" class="text-muted mb-0">
+                          <!-- Description goes here -->
+                        </p>
+                      </div>
+                    </div>
+
+                    <!-- Cause -->
+                    <div class="diagnosis-card mt-3 diagnosis-card--row diagnosis-card--cause">
+                      <i class="bi bi-exclamation-triangle-fill"></i>
+                      <div class="text-start">
+                        <h5>Cause</h5>
+                        <p id="disease-cause" class="text-muted mb-0">
+                          <!-- Cause goes here -->
+                        </p>
+                      </div>
+                    </div>
+
+                    <!-- Treatment -->
+                    <div class="diagnosis-card mt-3 diagnosis-card--row diagnosis-card--treatment">
+                      <i class="bi bi-prescription"></i>
+                      <div class="text-start">
+                        <h5>Treatment / Recommendation</h5>
+                        <p id="disease-treatment" class="text-muted mb-0">
+                          <!-- Treatment goes here -->
+                        </p>
+                      </div>
+                    </div>
+
+                    <!-- Prevention -->
+                    <div class="diagnosis-card mt-3 mb-4 diagnosis-card--row diagnosis-card--prevention">
+                      <i class="bi bi-shield-check"></i>
+                      <div class="text-start">
+                        <h5>Prevention</h5>
+                        <p id="disease-prevention" class="text-muted mb-0">
+                          <!-- Prevention goes here -->
+                        </p>
+                      </div>
+                    </div>
+
+                  </div>
+
+                  <script>
+
+                    // Hide loader on page load just in case
+                    window.onload = function () {
+                      document.getElementById('loaderOverlay').style.display = 'none';
+                    };
+
+                    // ------------------------------------------------------------------
+                    // Upload / Live Camera: `selectedBlob` holds whichever image (a
+                    // chosen file, or a camera snapshot) is currently queued for
+                    // /detect. Both paths converge here -- the submit handler below,
+                    // and everything on the backend past it, never needs to know
+                    // which one was used.
+                    // ------------------------------------------------------------------
+                    let selectedBlob = null;
+                    let cameraStream = null;
+
+                    const tabUploadBtn = document.getElementById('tab-upload-btn');
+                    const tabCameraBtn = document.getElementById('tab-camera-btn');
+                    const panelUploadInput = document.getElementById('panel-upload-input');
+                    const panelCameraInput = document.getElementById('panel-camera-input');
+                    const fileInput = document.getElementById('image');
+                    const cameraFeed = document.getElementById('cameraFeed');
+                    const cameraCanvas = document.getElementById('cameraCanvas');
+                    const btnStartCamera = document.getElementById('btnStartCamera');
+                    const btnSnapPhoto = document.getElementById('btnSnapPhoto');
+                    const btnRetake = document.getElementById('btnRetake');
+                    const cameraError = document.getElementById('cameraError');
+                    const imagePreview = document.getElementById('imagePreview');
+
+                    function setSelectedImage(blob) {
+                      selectedBlob = blob;
+                      imagePreview.src = URL.createObjectURL(blob);
+                    }
+
+                    function stopCamera() {
+                      if (cameraStream) {
+                        cameraStream.getTracks().forEach((track) => track.stop());
+                        cameraStream = null;
+                      }
+                      btnSnapPhoto.disabled = true;
+                    }
+
+                    function activateTab(which) {
+                      const uploadMode = which === 'upload';
+                      tabUploadBtn.classList.toggle('btn-primary', uploadMode);
+                      tabUploadBtn.classList.toggle('btn-outline-primary', !uploadMode);
+                      tabUploadBtn.setAttribute('aria-pressed', String(uploadMode));
+                      tabCameraBtn.classList.toggle('btn-primary', !uploadMode);
+                      tabCameraBtn.classList.toggle('btn-outline-primary', uploadMode);
+                      tabCameraBtn.setAttribute('aria-pressed', String(!uploadMode));
+                      panelUploadInput.style.display = uploadMode ? 'block' : 'none';
+                      panelCameraInput.style.display = uploadMode ? 'none' : 'block';
+                      if (uploadMode) stopCamera();
+                    }
+                    tabUploadBtn.addEventListener('click', () => activateTab('upload'));
+                    tabCameraBtn.addEventListener('click', () => activateTab('camera'));
+
+                    // -- Camera path --------------------------------------------------
+                    btnStartCamera.addEventListener('click', async () => {
+                      cameraError.style.display = 'none';
+                      try {
+                        // Prefer the rear camera on phones; browsers that don't
+                        // support facingMode just ignore the hint.
+                        cameraStream = await navigator.mediaDevices.getUserMedia({
+                          video: { facingMode: 'environment' },
+                        });
+                        cameraFeed.srcObject = cameraStream;
+                        cameraFeed.style.display = 'block';
+                        btnSnapPhoto.disabled = false;
+                      } catch (err) {
+                        // Graceful fallback: camera denied/unavailable -- upload
+                        // remains fully usable via the other tab.
+                        cameraError.textContent = 'Could not access the camera. Check your browser permissions, or use "Upload Image" instead.';
+                        cameraError.style.display = 'block';
+                      }
+                    });
+
+                    btnSnapPhoto.addEventListener('click', () => {
+                      cameraCanvas.width = cameraFeed.videoWidth;
+                      cameraCanvas.height = cameraFeed.videoHeight;
+                      cameraCanvas.getContext('2d').drawImage(cameraFeed, 0, 0);
+                      cameraCanvas.toBlob((blob) => {
+                        if (!blob) return;
+                        setSelectedImage(blob);
+                        cameraFeed.style.display = 'none';
+                        btnSnapPhoto.style.display = 'none';
+                        btnStartCamera.style.display = 'none';
+                        btnRetake.style.display = 'inline-block';
+                        stopCamera();
+                      }, 'image/jpeg', 0.92);
+                    });
+
+                    btnRetake.addEventListener('click', () => {
+                      selectedBlob = null;
+                      imagePreview.src = "{{ url_for('static', filename='media/photos/placeholder2.png') }}";
+                      cameraFeed.style.display = 'block';
+                      btnSnapPhoto.style.display = 'inline-block';
+                      btnStartCamera.style.display = 'inline-block';
+                      btnRetake.style.display = 'none';
+                      btnStartCamera.click();
+                    });
+
+                    document.getElementById('uploadForm').onsubmit = async function (e) {
+                      e.preventDefault();
+
+                      if (!selectedBlob) {
+                        alert('Please choose a photo or capture one with the camera first.');
+                        return;
+                      }
+
+                      // ✅ Show the loader
+                      document.getElementById('loaderOverlay').style.display = 'flex';
+
+                      const formData = new FormData();
+                      // Give the blob a filename so Flask's request.files behaves
+                      // the same whether it came from <input type="file"> or the
+                      // camera's canvas.toBlob() -- /detect is unaware either way.
+                      formData.append('image', selectedBlob, 'leaf.jpg');
+
+                      try {
+                        const response = await fetch('/detect', {
+                          method: 'POST',
+                          body: formData
+                        });
+
+                        const result = await response.json();
+                        displayResults(result.results, result.history);
+                      } catch (error) {
+                        alert("Something went wrong during detection.");
+                      } finally {
+                        // ✅ Hide loader after processing is done
+                        document.getElementById('loaderOverlay').style.display = 'none';
+                      }
+                    };
+
+
+
+                    function displayResults(results, history = []) {
+                      const resultsContainer = document.getElementById('results-container');
+                      resetAnimation("disease-description");
+                      resetAnimation("disease-cause");
+                      resetAnimation("disease-treatment");
+                      resetAnimation("disease-prevention");
+
+                      if (results && results.length > 0) {
+                        const result = results[0]; // Only use the top result
+
+                        document.getElementById('disease-name').innerText = result.label;
+                        document.getElementById('disease-accuracy').innerText = "Accuracy: " + (result.confidence || "N/A");
+
+                        // 1. Original Image -- same file the user just uploaded,
+                        // already available as a data URL on the upload preview.
+                        const uploadedPreview = document.getElementById('imagePreview');
+                        document.getElementById('result-original-image').src = uploadedPreview.src;
+
+                        // 2. Disease Attention / Heatmap -- PNG generated on the
+                        // backend (model_inference._heatmap_to_base64), not drawn here.
+                        document.getElementById('result-heatmap-image').src =
+                          'data:image/png;base64,' + result.heatmap_base64;
+
+                        // 3. Affected Region -- cards or fallback note, whichever
+                        // the backend decided (model_inference.extract_affected_region).
+                        renderAffectedRegions(result.affected_regions, result.label);
+
+                        document.getElementById('disease-description').innerText = result.description;
+                        document.getElementById('disease-cause').innerText = result.cause;
+                        document.getElementById('disease-treatment').innerText = result.treatment;
+                        document.getElementById('disease-prevention').innerText = result.prevention;
+
+                        resultsContainer.classList.remove('d-none');
+
+                        setTimeout(() => {
+                          const yOffset = resultsContainer.getBoundingClientRect().top + window.scrollY - (window.innerHeight / 2) + (resultsContainer.clientHeight / 2);
+                          window.scrollTo({ top: yOffset, behavior: "smooth" });
+
+                          setTimeout(() => fadeInElement("disease-description"), 500);
+                          setTimeout(() => fadeInElement("disease-cause"), 1000);
+                          setTimeout(() => fadeInElement("disease-treatment"), 1500);
+                          setTimeout(() => fadeInElement("disease-prevention"), 2000);
+                        }, 300);
+                      } else {
+                        resultsContainer.innerHTML = '<p class="text-danger text-center fw-bold">No results found.</p>';
+                        resultsContainer.classList.remove('d-none');
+                      }
+                    }
+
+
+                    // Section 3 (Affected Region): renders whatever the backend
+                    // decided is genuinely supported by the model's attention --
+                    // `result.affected_regions` is either a non-empty array of
+                    // {region_base64, bbox, confidence} or null/undefined, never
+                    // fabricated here.
+                    function renderAffectedRegions(regions, label) {
+                      const container = document.getElementById('region-cards');
+                      const unavailableNote = document.getElementById('region-unavailable');
+                      container.innerHTML = '';
+
+                      if (!regions || regions.length === 0) {
+                        unavailableNote.hidden = false;
+                        return;
+                      }
+                      unavailableNote.hidden = true;
+
+                      regions.forEach((region, index) => {
+                        const col = document.createElement('div');
+                        col.className = 'col-12 col-md-6';
+
+                        const card = document.createElement('div');
+                        card.className = 'border rounded p-3 h-100';
+                        card.style.borderColor = '#198754';
+                        card.style.borderWidth = '2px';
+                        card.style.background = '#f0fff4';
+
+                        const title = document.createElement('h6');
+                        title.className = 'fw-bold text-success text-uppercase mb-2';
+                        title.style.fontSize = '0.8rem';
+                        title.textContent = regions.length > 1 ? `Affected Region ${index + 1}` : 'Affected Region';
+                        card.appendChild(title);
+
+                        const img = document.createElement('img');
+                        img.src = 'data:image/png;base64,' + region.region_base64;
+                        img.className = 'img-fluid rounded mb-2';
+                        img.alt = 'Cropped photo of the affected leaf area';
+                        card.appendChild(img);
+
+                        const confidenceP = document.createElement('p');
+                        confidenceP.className = 'mb-1';
+                        confidenceP.innerHTML = '<strong>Region Confidence:</strong> ' + region.confidence.toFixed(2) + '%';
+                        card.appendChild(confidenceP);
+
+                        const diseaseP = document.createElement('p');
+                        diseaseP.className = 'mb-1';
+                        diseaseP.innerHTML = '<strong>Detected Disease:</strong> ' + label;
+                        card.appendChild(diseaseP);
+
+                        const note = document.createElement('p');
+                        note.className = 'text-muted small mb-0';
+                        note.textContent = 'Highlighted region represents the area that most influenced the model prediction.';
+                        card.appendChild(note);
+
+                        col.appendChild(card);
+                        container.appendChild(col);
+                      });
+                    }
+
+                    function fadeInElement(elementId) {
+                      const element = document.getElementById(elementId);
+                      if (element) {
+                        element.style.opacity = "1";
+                        element.style.transform = "translateY(0)";
+                      }
+                    }
+
+                    function resetAnimation(elementId) {
+                      const element = document.getElementById(elementId);
+                      if (element) {
+                        element.style.opacity = "0";
+                        element.style.transform = "translateY(20px)";
+                      }
+                    }
+                  </script>
+
+
+                </div>
+              </div>
+            </div>
+
+            <!-- Top-right Profile Dropdown -->
+            <!-- Profile Dropdown Button (top-right) -->
+            <div class="dropdown" style="position: absolute;top: 22px;right: 70px;">
+              <button class="btn btn-primary dropdown-toggle" type="button" id="profileDropdown"
+                data-bs-toggle="dropdown" aria-expanded="false">
+                Profile
+              </button>
+              <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="profileDropdown">
+                <li><a class="dropdown-item" href="{{ url_for('index') }}"><i class="bi bi-speedometer2 me-1"></i> Dashboard</a></li>
+                <li><a class="dropdown-item" href="{{ url_for('live_analyzer_page') }}"><i class="bi bi-camera-video me-1"></i> Live Analyzer</a></li>
+                <li><a class="dropdown-item" href="{{ url_for('ai_assistant_page') }}"><i class="bi bi-robot me-1"></i> Agricultural Assistant</a></li>
+                <li><button class="dropdown-item" onclick="toggleHistoryPanel()"><i class="bi bi-clock-history me-1"></i> History</button></li>
+                <li><a class="dropdown-item" href="{{ url_for('about') }}"><i class="bi bi-info-circle me-1"></i> About</a></li>
+                <li>
+                  <hr class="dropdown-divider">
+                </li>
+                <li><a class="dropdown-item text-danger" href="{{ url_for('logout') }}">Sign Out</a></li>
+              </ul>
+            </div>
+
+
+            <!-- History Sidebar Panel (Hidden by default) -->
+            <div id="historyPanel" class="bg-light border-start shadow" style="
+            position: fixed;
+            top: 0;
+            right: -350px;
+            width: 350px;
+            height: 100vh;
+            overflow-y: auto;
+            z-index: 9998;
+            padding: 1rem;
+            transition: right 0.4s ease-in-out;
+            overflow-y: auto;
+          ">
+
+              <!-- Close Button -->
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <button onclick="toggleHistoryPanel()" class="btn-close" aria-label="Close"></button>
+                <button class="btn btn-sm btn-danger" onclick="clearHistory()">Clear History</button>
+              </div>
+
+
+              <h5 class="text-primary mb-3">Your History</h5>
+
+              <!-- List of past detections -->
+              <ul class="list-group mb-4" id="historyList"></ul>
+
+              <!-- Details will appear below -->
+              <div id="historyDetail" style="display: block;">
+                <!-- <img id="historyImage" class="img-fluid mb-2 rounded" src="" alt="Disease Image"> -->
+                <h6 id="historyLabel" class="fw-bold text-success"></h6>
+                <p><strong>Confidence:</strong> <span id="historyConfidence"></span></p>
+                <p><strong>Description:</strong> <span id="historyDescription"></span></p>
+                <p><strong>Cause:</strong> <span id="historyCause"></span></p>
+                <p><strong>Treatment:</strong> <span id="historyTreatment"></span></p>
+                <p><strong>Prevention:</strong> <span id="historyPrevention"></span></p>
+              </div>
+            </div>
+
+
+            <script>
+              let historyPanelOpen = false;
+
+              function toggleHistoryPanel() {
+                const panel = document.getElementById('historyPanel');
+
+                if (!historyPanelOpen) {
+                  panel.style.right = '0'; // Slide in
+                  historyPanelOpen = true;
+
+                  // Fetch history from the server
+                  fetch('/get-history')  // We will create this route
+                    .then(response => response.json())
+                    .then(data => {
+                      updateHistorySidebar(data.history); // 🧠 Pass only when user asks
+                    });
+                } else {
+                  panel.style.right = '-350px'; // Slide out
+                  historyPanelOpen = false;
+                }
+              }
+
+
+              function updateHistorySidebar(history) {
+                const listContainer = document.getElementById("historyList");
+                const detailContainer = document.getElementById("historyDetail");
+
+                listContainer.innerHTML = "";
+                detailContainer.innerHTML = ""; // clear previous detail blocks
+
+                history.forEach((item, index) => {
+                  const resultId = `entry-${index}`;
+
+                  // 🟦 1. Create List Item
+                  const listItem = document.createElement("li");
+                  listItem.classList.add("list-group-item", "list-group-item-action");
+                  listItem.textContent = `${item.label} (${item.timestamp})`;
+                  listItem.style.cursor = "pointer";
+
+                  listItem.addEventListener("click", () => {
+                    const target = document.getElementById(resultId);
+                    if (target) {
+                      target.scrollIntoView({ behavior: "smooth", block: "start" });
+                    }
+                  });
+
+                  listContainer.appendChild(listItem);
+
+                  // 🟩 2. Create Detail Block
+                  const detailBlock = document.createElement("div");
+                  detailBlock.id = resultId;
+                  detailBlock.classList.add("mb-4", "p-3", "border", "rounded", "bg-white");
+
+                  detailBlock.innerHTML = `
+      <h6 class="fw-bold text-success">${item.label}</h6>
+      <p><strong>Confidence:</strong> ${item.confidence}</p>
+      <p><strong>Description:</strong> ${item.description}</p>
+      <p><strong>Cause:</strong> ${item.cause}</p>
+      <p><strong>Treatment:</strong> ${item.treatment}</p>
+      <p><strong>Prevention:</strong> ${item.prevention}</p>
+    `;
+
+                  detailContainer.appendChild(detailBlock);
+                });
+              }
+
+
+
+              function clearHistory() {
+                if (!confirm("Are you sure you want to delete your entire history?")) return;
+
+                fetch("/clear-history", { method: "POST" })
+                  .then(response => response.json())
+                  .then(data => {
+                    if (data.success) {
+                      // Clear UI
+                      document.getElementById("historyList").innerHTML = "";
+                      document.getElementById("historyDetail").style.display = "none";
+                      alert("History cleared successfully.");
+                    } else {
+                      alert("Failed to clear history.");
+                    }
+                  });
+              }
+            </script>
+
+
+
+
+
+            <!-- 🔹 Top-right buttons container -->
+            <div style="position: absolute; top: 20px; right: 20px; display: flex; gap: 12px; align-items: center;">
+              <!-- Info button -->
+              <button type="button" class="btn btn-info rounded-circle" style="width: 40px; height: 40px;"
+                data-bs-toggle="modal" data-bs-target="#infoModal">
+                i
+              </button>
+            </div>
+
+
+
+            <!-- 🔹 Info Modal -->
+            <div class="modal fade" id="infoModal" tabindex="-1" aria-labelledby="infoModalLabel" aria-hidden="true">
+              <div class="modal-dialog modal-dialog-scrollable modal-lg">
+                <div class="modal-content">
+                  <div class="modal-header">
+                    <h5 class="modal-title" id="infoModalLabel">Plant Disease Detection and Treatment Recommendation Using Deep Learning</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                  </div>
+                  <div class="modal-body" style="white-space: pre-wrap;">
+                    You can use this app by uploading image of the plant and then the app will detect the disease and
+                    give you disease description, cause, treatment, and preventions.
+
+                    🌱 Plants:
+                    1. Apple
+                    2. Blueberry
+                    3. Cherry (including sour)
+                    4. Corn (maize)
+                    5. Grape
+                    6. Orange
+                    7. Peach
+                    8. Pepper, bell
+                    9. Potato
+                    10. Raspberry
+                    11. Soybean
+                    12. Squash
+                    13. Strawberry
+                    14. Tomato
+
+                    🦠 Diseases (and health status):
+                    1. Apple scab
+                    2. Black rot
+                    3. Cedar apple rust
+                    4. Powdery mildew
+                    5. Cercospora leaf spot / Gray leaf spot
+                    6. Common rust
+                    7. Northern Leaf Blight
+                    8. Black rot (Grape)
+                    9. Esca (Black Measles)
+                    10. Leaf blight (Isariopsis Leaf Spot)
+                    11. Haunglongbing (Citrus greening)
+                    12. Bacterial spot
+                    13. Early blight
+                    14. Late blight
+                    15. Leaf scorch
+                    16. Leaf Mold
+                    17. Septoria leaf spot
+                    18. Spider mites (Two-spotted spider mite)
+                    19. Target Spot
+                    20. Tomato Yellow Leaf Curl Virus
+                    21. Tomato mosaic virus
+                    22. Algal spot
+                    23. Brown blight
+                    24. Gray blight
+                    25. Helopeltis
+                    26. Red spot
+                    27. Healthy
+                  </div>
+                  <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+
+      <!-- Grid Section -->
+      <div class="container py-5" style="max-width: 1200px; margin: auto;"> <!-- Increased padding and width -->
+        <h4 class="text-center mt-0">Common Plant Diseases</h4> <!-- Added a subtitle -->
+
+        <div class="row g-4 mt-3"> <!-- Adjusted spacing -->
+          <!-- Story -->
+          <div class="col-lg-4">
+            <a class="block block-rounded block-link-pop h-100 mb-0" href="#">
+              <img class="img-fluid w-100 rounded" src="{{ url_for('static', filename='media/photos/photo21@2x.jpg') }}"
+                alt="Apple Black Rot" style="max-height: 200px; object-fit: cover;"> <!-- Larger image -->
+              <div class="block-content p-4"> <!-- More padding for readability -->
+                <h5 class="mb-2">Apple</h5>
+                <p class="fs-sm text-primary font-weight-bold">Black Rot</p>
+                <p class="small">
+                  A fungal disease that causes dark, sunken lesions on leaves and branches. Infected fruits develop
+                  concentric rings of rot, reducing yield and quality. Regular pruning and fungicide application help
+                  control its spread.
+                </p>
+              </div>
+            </a>
+          </div>
+          <!-- END Story -->
+
+          <!-- Story -->
+          <div class="col-lg-4">
+            <a class="block block-rounded block-link-pop h-100 mb-0" href="#">
+              <img class="img-fluid w-100 rounded" src="{{ url_for('static', filename='media/photos/photo13@2x.jpg') }}"
+                alt="Grape Esca" style="max-height: 200px; object-fit: cover;">
+              <div class="block-content p-4">
+                <h5 class="mb-2">Grape</h5>
+                <p class="fs-sm text-primary font-weight-bold">Esca (Black Measles)</p>
+                <p class="small">
+                  A complex fungal disease affecting grapevines. Symptoms include leaf necrosis, wood discoloration, and
+                  reduced fruit quality. Severe cases weaken vines, leading to economic losses. Vineyard management
+                  plays a crucial role in prevention.
+                </p>
+              </div>
+            </a>
+          </div>
+          <!-- END Story -->
+
+          <!-- Story -->
+          <div class="col-lg-4">
+            <a class="block block-rounded block-link-pop h-100 mb-0" href="#">
+              <img class="img-fluid w-100 rounded" src="{{ url_for('static', filename='media/photos/photo23@2x.jpg') }}"
+                alt="Orange Citrus Greening" style="max-height: 200px; object-fit: cover;">
+              <div class="block-content p-4">
+                <h5 class="mb-2">Orange</h5>
+                <p class="fs-sm text-primary font-weight-bold">Huanglongbing (Citrus Greening)</p>
+                <p class="small">
+                  A bacterial disease causing yellowing leaves, stunted growth, and bitter, misshapen fruit. Spread by
+                  insect vectors, it threatens citrus orchards globally. Early detection and strict disease management
+                  are essential.
+                </p>
+              </div>
+            </a>
+          </div>
+          <!-- END Story -->
+        </div>
+        <!-- END Grid Section -->
+
+        <section class="section ai-numbers-section py-5" style="margin-top: 60px;">
+          <h2>Project Highlights</h2>
+          <p>
+            Powered by deep learning and computer vision, the system detects crop diseases instantly and
+            supports smarter, sustainable farming.
+          </p>
+
+          <div class="stats-container">
+            <div class="stat">
+              <img src="https://img.icons8.com/fluency/96/clock.png" alt="Diagnosis Time" width="50">
+              <h3>1.2 sec</h3>
+              <p>Get your crop diagnosed in just 2.2 seconds.</p>
+            </div>
+
+            <div class="stat">
+              <img src="https://img.icons8.com/color/100/vegetarian-food.png" alt="Crop Support">
+              <h3>14+</h3>
+              <p>Supports disease detection for 14 unique plants.</p>
+            </div>
+
+            <div class="stat">
+              <img src="https://plantix.net/en/assets/img/icons/fact-treatment.svg" alt="Diseases Covered">
+              <h3>27+</h3>
+              <p>Find the right treatment for 27+ plant diseases.</p>
+            </div>
+
+            <div class="stat">
+              <img src="https://img.icons8.com/fluency/100/statistics.png" alt="Model Accuracy">
+              <h3>96.8%</h3>
+              <p>Model accuracy ensures highly reliable detection.</p>
+            </div>
+          </div>
+        </section>
+
+
+
+        <!-- END Page Content -->
+    </main>
+    <!-- END Main Container -->
+  </div>
+  <!-- END Page Container -->
+
+  <!--
+      Dashmix JS
+
+      Core libraries and functionality
+      webpack is putting everything together at assets/_js/main/app.js
+    -->
+  <script src="{{ url_for('static', filename='js/dashmix.app.min.js') }}"></script>
+
+  <!-- jQuery (required for jQuery Countdown plugin) -->
+  <script src="{{ url_for('static', filename='js/lib/jquery.min.js') }}"></script>
+
+  <!-- Page JS Plugins -->
+  <script src="{{ url_for('static', filename='js/plugins/jquery-countdown/jquery.countdown.min.js') }}"></script>
+
+  <!-- Page JS Code -->
+  <script src="{{ url_for('static', filename='js/pages/op_coming_soon.min.js') }}"></script>
+
+  <!-- Show the uploaded image -->
+  <script>
+    document.getElementById('image').addEventListener('change', function (event) {
+      const file = event.target.files[0];
+      if (file) {
+        // setSelectedImage() (declared in the upload-form script above,
+        // shared here since both are classic top-level <script> blocks
+        // on the same page) sets selectedBlob AND the preview -- so a
+        // chosen file and a camera capture both feed /detect identically.
+        setSelectedImage(file);
+        document.getElementById('imagePreview').style.display = 'block';
+      }
+    });
+  </script>
+
+
+  <footer class="bg-dark text-white " style="padding: 50px;">
+    <div class="container">
+      <div class="row text-center text-md-start align-items-center">
+
+        <!-- Left: Project Info -->
+        <div class="col-md-12 mb-3">
+          <h5 class="text-uppercase fw-bold">Plant Disease Detection and Treatment Recommendation Using Deep Learning</h5>
+          <p class="mb-1 small">
+            Developed by the team of JHENKAR S, MOHAN GOWDA MR, NANDA KUMAR, and LIKHITH D S under the guidance of Ms. YAMUNA H.
+          </p>
+          <p class="text-muted small mb-0">© 2026 SIDDAGANGA INSTITUTE OF TECHNOLOGY, TUMAKURU-572103. All rights reserved.</p>
+        </div>
+
+      </div>
+    </div>
+  </footer>
+
+
+</body>
+
+</html>

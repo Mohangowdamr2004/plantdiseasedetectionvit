@@ -1,0 +1,151 @@
+{
+ "models": {
+  "vit": {
+   "checkpoint": "ml/vit/runs/vit_b16_v1/best",
+   "checkpoint_sha256": "f4f2035107e9b8ce905cbcc637f61964abd2a4e6e4138640f9127f293df335d6",
+   "method": "maha@0.001",
+   "temperature": 0.5677281453745727,
+   "thresholds": {
+    "ood": -4373.577568318195,
+    "confidence": 0.9963218569755554
+   },
+   "operating_point": {
+    "retention": 0.99,
+    "dev_far": 0.0033112582781456954,
+    "meets_target": true
+   },
+   "artifact": "vit.npz",
+   "shrinkage": 0.001
+  },
+  "mobilenetv2": {
+   "checkpoint": "ml/mobilenet/runs/mnv2_v1/best.pt",
+   "checkpoint_sha256": "e7040435ff2443a4c0d50128781504c3ee8b127beb02cf4f91cfdd914fabc095",
+   "method": "maha@0.1",
+   "temperature": 0.5424809250508142,
+   "thresholds": {
+    "ood": -3854.988934589101,
+    "confidence": 0.9930387735366821
+   },
+   "operating_point": {
+    "retention": 0.98,
+    "dev_far": 0.024834437086092714,
+    "meets_target": true
+   },
+   "artifact": "mobilenetv2.npz",
+   "shrinkage": 0.1
+  },
+  "cnn": {
+   "checkpoint": "ml/cnn/runs/cnn_v1/best.pt",
+   "checkpoint_sha256": "6ff817040b7024cde7d430a60d41b6adb626ee698776f625a7179b50c303705d",
+   "method": "cosine",
+   "temperature": 0.5421584558922241,
+   "thresholds": {
+    "ood": 0.8638554001395712,
+    "confidence": 0.9752318859100342
+   },
+   "operating_point": {
+    "retention": 0.95,
+    "dev_far": 0.018211920529801324,
+    "meets_target": true
+   },
+   "artifact": "cnn.npz",
+   "shrinkage": null
+  },
+  "vit_legacy": {
+   "checkpoint": "legacy_flask_app/models/trained_model",
+   "checkpoint_sha256": "a19f4242c389883cd52977e903c9542d1268fcf423b3e9913a8b81855daaa597",
+   "method": "maha@0.001",
+   "temperature": 0.967463053632539,
+   "thresholds": {
+    "ood": -3013.015091749894,
+    "confidence": 0.9977710843086243
+   },
+   "operating_point": {
+    "retention": 0.99,
+    "dev_far": 0.0,
+    "meets_target": true
+   },
+   "artifact": "vit_legacy.npz",
+   "shrinkage": 0.001
+  },
+  "vit_rw_v3": {
+   "method": "msp_calibrated",
+   "temperature": 0.803560118751116,
+   "thresholds": {
+    "ood": 0.0,
+    "confidence": 0.9648
+   },
+   "checkpoint_sha256": "9a1ef9fec50a78f1ca571f644c068e645239a23efc74e55e3f58d955f9de06c8",
+   "operating_point": "v3 policy 'vit_v3': tau 0.9648 = smallest calibrated confidence with precision >= 0.95 on val_policy and <= 5% / 2% false acceptance on the unsupported / unrelated DEVELOPMENT halves; no classifier-embedding domain detector is part of this rule",
+   "artifact": null,
+   "policy_file": "ml/reports/realworld_v3/policy_vit_v3.json",
+   "gates": {
+    "delta_a_crop_agreement": 0.0063,
+    "delta_b_class_similarity": 0.7804,
+    "k": 5,
+    "assets": "gate_assets_vit_rw_v3.npz",
+    "assets_sha256": "a8697a8cad5b3d686f59774d7c3c149b635b7991bf81ec4dbc9d69cef22517f7",
+    "provenance": "ml/realworld/v4/fit_gates.py --tag vit_v3 (fit on development data only, retention requirement 0.85); evaluation: docs/ACCURACY_REPORT.md section 'Unsupported-image safety'",
+    "effect": "a CONFIRMED / accepted verdict is downgraded to UNCERTAIN when CLIP does not agree with the predicted crop or the image is unlike the training images of the predicted class; never the other way round"
+   },
+   "view": "full"
+  },
+  "mobilenetv2_rw_v3": {
+   "method": "msp_calibrated",
+   "temperature": 0.894380466081505,
+   "thresholds": {
+    "ood": 0.0,
+    "confidence": 0.9364
+   },
+   "checkpoint_sha256": "b3a9d8d59ba73d33cab875405bf37bc14c6b0713ac813422115d22ad7bdd878f",
+   "operating_point": "v3 policy 'mnv2_v3': tau 0.9364 = smallest calibrated confidence with precision >= 0.95 on val_policy and <= 5% / 2% false acceptance on the unsupported / unrelated DEVELOPMENT halves; no classifier-embedding domain detector is part of this rule",
+   "artifact": null,
+   "policy_file": "ml/reports/realworld_v3/policy_mnv2_v3.json",
+   "gates": {
+    "delta_a_crop_agreement": 0.0029,
+    "delta_b_class_similarity": 0.7325,
+    "k": 5,
+    "assets": "gate_assets_mobilenetv2_rw_v3.npz",
+    "assets_sha256": "4c7da1aad2ee523dc3967782d4dacc1167cf9f28a266f57a98aaa6eb836c888c",
+    "provenance": "ml/realworld/v4/fit_gates.py --tag mnv2_v3 (fit on development data only, retention requirement 0.85); evaluation: docs/ACCURACY_REPORT.md section 'Unsupported-image safety'",
+    "effect": "a CONFIRMED / accepted verdict is downgraded to UNCERTAIN when CLIP does not agree with the predicted crop or the image is unlike the training images of the predicted class; never the other way round"
+   },
+   "view": "tta_flip"
+  },
+  "cnn_rw_v3": {
+   "method": "msp_calibrated",
+   "temperature": 0.88939558418317,
+   "thresholds": {
+    "ood": 0.0,
+    "confidence": 0.921
+   },
+   "checkpoint_sha256": "409dc525bd1525cfc40e22031d81db982320a457a22e051a1d7a7a73f18e1ecb",
+   "operating_point": "v3 policy 'cnn_v3': tau 0.9210 = smallest calibrated confidence with precision >= 0.95 on val_policy and <= 5% / 2% false acceptance on the unsupported / unrelated DEVELOPMENT halves; no classifier-embedding domain detector is part of this rule",
+   "artifact": null,
+   "policy_file": "ml/reports/realworld_v3/policy_cnn_v3.json",
+   "view": "tta_flip"
+  }
+ },
+ "clip": {
+  "repo": "openai/clip-vit-base-patch32",
+  "revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+  "weights_file": "pytorch_model.bin",
+  "weights_sha256": "a63082132ba4f97a80bea76823f544493bffa8082296d62d71581a4feff1576f",
+  "used": "zero-shot, unmodified",
+  "thresholds": {
+   "plant_prob": 0.9649834632873535,
+   "leaf_prob": 0.7753973603248596
+  }
+ },
+ "created": "2026-11-14T22:05:03",
+ "quality": {
+  "min_side": 96,
+  "min_sharpness": 33.60379734039306,
+  "derived_by": "ml/ood/quality_study.py",
+  "tolerance_pp": 2.0
+ },
+ "quality_dark": {
+  "min_brightness": 80.91653442382812,
+  "damaging_factor": 0.35
+ }
+}

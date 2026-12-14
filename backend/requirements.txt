@@ -1,0 +1,4 @@
+# Plantify backend (REST API).  The single, complete, pinned dependency list is the project-root requirements.txt (included below);
+# the web/auth packages it contains for this backend are:  flask, flask-cors, argon2-cffi (Argon2id password hashing), pytest.
+# The ML packages (torch, torchvision, transformers, numpy, scikit-learn, ...) are in the same root file.
+-r ../requirements.txt

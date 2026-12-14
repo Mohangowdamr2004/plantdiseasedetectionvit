@@ -1,0 +1,490 @@
+{
+ "_note": "External sources located by web search on 2026-11-15; each 'supports' statement comes from the search-result summary of the page, not from reading its full text. The knowledge-base text itself is project-authored and unchanged.",
+ "by_label": {
+  "Tomato___Early_blight": {
+   "document": "legacy_flask_app/knowledge_base/tomato/early_blight.md",
+   "sources": [
+    {
+     "publisher": "University of Minnesota Extension",
+     "title": "Early blight in tomato and potato",
+     "url": "https://extension.umn.edu/disease-management/early-blight-tomato-and-potato",
+     "supports": "Alternaria; lesions start on older lower leaves; yellow halo; concentric rings",
+     "accessed": "2026-11-15",
+     "verification": "search-result summary of the page read 2026-11-15; full text not read"
+    },
+    {
+     "publisher": "University of Maryland Extension",
+     "title": "Early Blight of Tomatoes",
+     "url": "https://extension.umd.edu/resource/early-blight-tomatoes",
+     "supports": "mulch against soil splash; spacing for air circulation; fungicide at first symptoms",
+     "accessed": "2026-11-15",
+     "verification": "search-result summary of the page read 2026-11-15; full text not read"
+    }
+   ],
+   "source_notes": null,
+   "externally_source_backed": true
+  },
+  "Tomato___Late_blight": {
+   "document": "legacy_flask_app/knowledge_base/tomato/late_blight.md",
+   "sources": [
+    {
+     "publisher": "Cornell Vegetable Program",
+     "title": "Late Blight (tomato)",
+     "url": "https://www.vegetables.cornell.edu/crops/tomatoes/late-blight/",
+     "supports": "water-soaked lesions, white sporulation in humid conditions; remove affected plants",
+     "accessed": "2026-11-15",
+     "verification": "search-result summary of the page read 2026-11-15; full text not read"
+    },
+    {
+     "publisher": "Penn State Extension",
+     "title": "Tomato-Potato Late Blight in the Home Garden",
+     "url": "https://extension.psu.edu/tomato-potato-late-blight-in-the-home-garden",
+     "supports": "rapid defoliation; no variety has complete resistance",
+     "accessed": "2026-11-15",
+     "verification": "search-result summary of the page read 2026-11-15; full text not read"
+    },
+    {
+     "publisher": "University of Maryland Extension",
+     "title": "Late Blight of Tomato and Potato",
+     "url": "https://extension.umd.edu/resource/late-blight-tomato-and-potato",
+     "supports": "cannot be cured once symptoms are seen; transplants / seed potatoes can bring it in",
+     "accessed": "2026-11-15",
+     "verification": "search-result summary of the page read 2026-11-15; full text not read"
+    }
+   ],
+   "source_notes": null,
+   "externally_source_backed": true
+  },
+  "Tomato___Septoria_leaf_spot": {
+   "document": "legacy_flask_app/knowledge_base/tomato/septoria_leaf_spot.md",
+   "sources": [
+    {
+     "publisher": "University of Wisconsin-Madison Plant Pathology",
+     "title": "Tomato Septoria Leaf Spot",
+     "url": "https://vegpath.plantpath.wisc.edu/diseases/tomato-septoria-leaf-spot/",
+     "supports": "small round tan-gray spots with dark margins and black fruiting bodies; lower leaves first; humidity and wet conditions",
+     "accessed": "2026-11-15",
+     "verification": "search-result summary of the page read 2026-11-15; full text not read"
+    },
+    {
+     "publisher": "University of Maryland Extension",
+     "title": "Septoria Leaf Spot of Tomatoes",
+     "url": "https://extension.umd.edu/resource/septoria-leaf-spot-tomatoes",
+     "supports": "fungicide early; spacing; remove infected leaves",
+     "accessed": "2026-11-15",
+     "verification": "search-result summary of the page read 2026-11-15; full text not read"
+    }
+   ],
+   "source_notes": "Sources disagree on whether the fungus survives in soil (Wisconsin) or only on crop residue (Penn State); removing debris is advised by both.",
+   "externally_source_backed": true
+  },
+  "Tomato___Leaf_Mold": {
+   "document": "legacy_flask_app/knowledge_base/tomato/leaf_mold.md",
+   "sources": [
+    {
+     "publisher": "University of Minnesota Extension",
+     "title": "Tomato leaf mold",
+     "url": "https://extension.umn.edu/disease-management/tomato-leaf-mold",
+     "supports": "humidity above 85%; scout in humid periods",
+     "accessed": "2026-11-15",
+     "verification": "search-result summary of the page read 2026-11-15; full text not read"
+    },
+    {
+     "publisher": "Cornell Vegetable Program",
+     "title": "Tomato Leaf Mold",
+     "url": "https://www.vegetables.cornell.edu/pest-management/disease-factsheets/tomato-leaf-mold/",
+     "supports": "relative humidity >85% triggers conidia germination; remove diseased plants in greenhouse",
+     "accessed": "2026-11-15",
+     "verification": "search-result summary of the page read 2026-11-15; full text not read"
+    },
+    {
+     "publisher": "Penn State Extension",
+     "title": "Managing Leaf Mold in High Tunnels",
+     "url": "https://extension.psu.edu/managing-leaf-mold-in-high-tunnels",
+     "supports": "reduce canopy humidity; Passalora fulva; fungicides must be coupled with cultural practice",
+     "accessed": "2026-11-15",
+     "verification": "search-result summary of the page read 2026-11-15; full text not read"
+    }
+   ],
+   "source_notes": null,
+   "externally_source_backed": true
+  },
+  "Tomato___Bacterial_spot": {
+   "document": "legacy_flask_app/knowledge_base/tomato/bacterial_spot.md",
+   "sources": [
+    {
+     "publisher": "UC IPM",
+     "title": "Bacterial Spot / Tomato",
+     "url": "https://ipm.ucanr.edu/agriculture/tomato/bacterial-spot/",
+     "supports": "seedborne; copper is a protectant only; copper resistance known",
+     "accessed": "2026-11-15",
+     "verification": "search-result summary of the page read 2026-11-15; full text not read"
+    },
+    {
+     "publisher": "University of Minnesota Extension",
+     "title": "Bacterial spot of tomato and pepper",
+     "url": "https://extension.umn.edu/disease-management/bacterial-spot-tomato-and-pepper",
+     "supports": "Xanthomonas; seed and transplants; splashing water",
+     "accessed": "2026-11-15",
+     "verification": "search-result summary of the page read 2026-11-15; full text not read"
+    },
+    {
+     "publisher": "UF/IFAS EDIS",
+     "title": "PP353 Integrated Management of Bacterial Spot on Tomato in Florida",
+     "url": "https://edis.ifas.ufl.edu/publication/pp353",
+     "supports": "copper provides only partial management",
+     "accessed": "2026-11-15",
+     "verification": "search-result summary of the page read 2026-11-15; full text not read"
+    }
+   ],
+   "source_notes": null,
+   "externally_source_backed": true
+  },
+  "Tomato___Target_Spot": {
+   "document": "legacy_flask_app/knowledge_base/tomato/target_spot.md",
+   "sources": [
+    {
+     "publisher": "UF/IFAS EDIS",
+     "title": "PP351 Target Spot of Tomato in Florida",
+     "url": "https://edis.ifas.ufl.edu/pp351",
+     "supports": "Corynespora cassiicola; early lesions resemble bacterial spot; fungicide is the main control",
+     "accessed": "2026-11-15",
+     "verification": "search-result summary of the page read 2026-11-15; full text not read"
+    }
+   ],
+   "source_notes": null,
+   "externally_source_backed": true
+  },
+  "Tomato___Spider_mites Two-spotted_spider_mite": {
+   "document": "legacy_flask_app/knowledge_base/tomato/spider_mites.md",
+   "sources": [],
+   "source_notes": "No tomato-specific extension page was found; general spider-mite guidance from other crops (UC IPM) was not used as a source for this document.",
+   "externally_source_backed": false
+  },
+  "Tomato___Tomato_mosaic_virus": {
+   "document": "legacy_flask_app/knowledge_base/tomato/mosaic_virus.md",
+   "sources": [
+    {
+     "publisher": "University of Minnesota Extension",
+     "title": "Tomato viruses (tomato mosaic virus and tobacco mosaic virus)",
+     "url": "https://extension.umn.edu/diseases/tomato-mosaic-virus-and-tobacco-mosaic-virus",
+     "supports": "mechanical / seed transmission; sanitation; pull up infected plants",
+     "accessed": "2026-11-15",
+     "verification": "search-result summary of the page read 2026-11-15; full text not read"
+    },
+    {
+     "publisher": "Penn State Extension",
+     "title": "Tobacco Mosaic Virus (TMV)",
+     "url": "https://extension.psu.edu/tobacco-mosaic-virus-tmv",
+     "supports": "wash hands and tools; tobacco products can carry it",
+     "accessed": "2026-11-15",
+     "verification": "search-result summary of the page read 2026-11-15; full text not read"
+    }
+   ],
+   "source_notes": "Disposal advice differs between sources (burn vs. bury / compost away from fields); follow local extension guidance.",
+   "externally_source_backed": true
+  },
+  "Tomato___Tomato_Yellow_Leaf_Curl_Virus": {
+   "document": "legacy_flask_app/knowledge_base/tomato/yellow_leaf_curl_virus.md",
+   "sources": [
+    {
+     "publisher": "UC IPM",
+     "title": "Tomato yellow leaf curl (foliar symptoms are the most diagnostic; whitefly-transmitted)",
+     "url": "https://ipm.ucanr.edu/legacy_assets/pdf/pmg/tombrochure04notrifold.pdf",
+     "supports": "whitefly vector; leaf yellowing and upward curl; stunting",
+     "accessed": "2026-11-15",
+     "verification": "search-result summary of the page read 2026-11-15; full text not read"
+    }
+   ],
+   "source_notes": null,
+   "externally_source_backed": true
+  },
+  "Apple___Cedar_apple_rust": {
+   "document": "legacy_flask_app/knowledge_base/apple/cedar_apple_rust.md",
+   "sources": [
+    {
+     "publisher": "Penn State Extension",
+     "title": "Pome Fruit Disease - Rust",
+     "url": "https://extension.psu.edu/pome-fruit-disease-rust",
+     "supports": "spore discharge from about pink stage; protectant timing; too late once lesions are visible",
+     "accessed": "2026-11-15",
+     "verification": "search-result summary of the page read 2026-11-15; full text not read"
+    },
+    {
+     "publisher": "University of Minnesota Extension",
+     "title": "Cedar-apple rust and related rust diseases",
+     "url": "https://extension.umn.edu/plant-diseases/cedar-apple-rust",
+     "supports": "alternate host cycle (juniper / cedar and apple)",
+     "accessed": "2026-11-15",
+     "verification": "search-result summary of the page read 2026-11-15; full text not read"
+    },
+    {
+     "publisher": "Purdue Extension",
+     "title": "Cedar Apple and Related Rusts",
+     "url": "https://www.extension.purdue.edu/extmedia/BP/BP-35.html",
+     "supports": "generally does not warrant fungicide in landscapes; chronic cases may",
+     "accessed": "2026-11-15",
+     "verification": "search-result summary of the page read 2026-11-15; full text not read"
+    }
+   ],
+   "source_notes": "Extension advice differs on spraying: Penn State gives a protectant window from pink bud; University of Minnesota and Purdue say fungicides are generally not needed for ornamental / home trees. The knowledge base states only the spray option.",
+   "externally_source_backed": true
+  },
+  "Grape___Esca_(Black_Measles)": {
+   "document": "legacy_flask_app/knowledge_base/grape/esca_black_measles.md",
+   "sources": [
+    {
+     "publisher": "UC IPM",
+     "title": "Esca (Black Measles) / Grape",
+     "url": "https://ipm.ucanr.edu/agriculture/grape/esca-black-measles/",
+     "supports": "infection through pruning wounds; wound protection; no curative control",
+     "accessed": "2026-11-15",
+     "verification": "search-result summary of the page read 2026-11-15; full text not read"
+    },
+    {
+     "publisher": "eXtension Grapes",
+     "title": "Grapevine Measles",
+     "url": "https://grapes.extension.org/grapevine-measles/",
+     "supports": "no effective curative management; wound protection",
+     "accessed": "2026-11-15",
+     "verification": "search-result summary of the page read 2026-11-15; full text not read"
+    }
+   ],
+   "source_notes": null,
+   "externally_source_backed": true
+  },
+  "Grape___Black_rot": {
+   "document": "legacy_flask_app/knowledge_base/grape/black_rot.md",
+   "sources": [
+    {
+     "publisher": "Penn State Extension",
+     "title": "Grape Disease - Black Rot",
+     "url": "https://extension.psu.edu/grape-disease-black-rot",
+     "supports": "berries susceptible ~6 weeks after bloom; mummies; protectant fungicides",
+     "accessed": "2026-11-15",
+     "verification": "search-result summary of the page read 2026-11-15; full text not read"
+    },
+    {
+     "publisher": "eXtension Grapes",
+     "title": "Black Rot of Grapes",
+     "url": "https://grapes.extension.org/black-rot-of-grapes/",
+     "supports": "overwinters in mummies; spray from just before bloom",
+     "accessed": "2026-11-15",
+     "verification": "search-result summary of the page read 2026-11-15; full text not read"
+    },
+    {
+     "publisher": "Cornell CALS",
+     "title": "Grapes 101: Managing Black Rot",
+     "url": "https://cals.cornell.edu/news/2014/03/grapes-101-managing-black-rot",
+     "supports": "just before bloom through two weeks after bloom is the key protection period",
+     "accessed": "2026-11-15",
+     "verification": "search-result summary of the page read 2026-11-15; full text not read"
+    }
+   ],
+   "source_notes": null,
+   "externally_source_backed": true
+  },
+  "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)": {
+   "document": "legacy_flask_app/knowledge_base/grape/leaf_blight_isariopsis.md",
+   "sources": [],
+   "source_notes": "No authoritative page was found for this disease; the document is not externally source-backed.",
+   "externally_source_backed": false
+  },
+  "Orange___Haunglongbing_(Citrus_greening)": {
+   "document": "legacy_flask_app/knowledge_base/orange/huanglongbing_citrus_greening.md",
+   "sources": [
+    {
+     "publisher": "UC IPM",
+     "title": "Huanglongbing / Citrus",
+     "url": "https://ipm.ucanr.edu/agriculture/citrus/huanglongbing/",
+     "supports": "Candidatus Liberibacter asiaticus; Asian citrus psyllid vector; no cure; remove infected trees",
+     "accessed": "2026-11-15",
+     "verification": "search-result summary of the page read 2026-11-15; full text not read"
+    }
+   ],
+   "source_notes": null,
+   "externally_source_backed": true
+  },
+  "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot": {
+   "document": "legacy_flask_app/knowledge_base/corn/cercospora_gray_leaf_spot.md",
+   "sources": [
+    {
+     "publisher": "Purdue Extension",
+     "title": "Gray Leaf Spot (BP-56)",
+     "url": "https://www.extension.purdue.edu/extmedia/BP/BP-56.html",
+     "supports": "overwinters in residue; worse in corn-on-corn / reduced tillage; fungicide thresholds",
+     "accessed": "2026-11-15",
+     "verification": "search-result summary of the page read 2026-11-15; full text not read"
+    },
+    {
+     "publisher": "Crop Protection Network",
+     "title": "Gray Leaf Spot of Corn",
+     "url": "https://cropprotectionnetwork.org/encyclopedia/gray-leaf-spot-of-corn",
+     "supports": "rectangular lesions between veins; rotation, tillage, resistant hybrids",
+     "accessed": "2026-11-15",
+     "verification": "search-result summary of the page read 2026-11-15; full text not read"
+    }
+   ],
+   "source_notes": null,
+   "externally_source_backed": true
+  },
+  "Corn_(maize)___Northern_Leaf_Blight": {
+   "document": "legacy_flask_app/knowledge_base/corn/northern_leaf_blight.md",
+   "sources": [
+    {
+     "publisher": "University of Minnesota Extension",
+     "title": "Northern corn leaf blight",
+     "url": "https://extension.umn.edu/corn-pest-management/northern-corn-leaf-blight",
+     "supports": "cigar-shaped lesions up to 6 in; lower leaves first",
+     "accessed": "2026-11-15",
+     "verification": "search-result summary of the page read 2026-11-15; full text not read"
+    },
+    {
+     "publisher": "Cornell CALS",
+     "title": "Northern Corn Leaf Blight",
+     "url": "https://cals.cornell.edu/field-crops/corn/diseases-of-corn/northern-corn-leaf-blight",
+     "supports": "resistant hybrids, residue management, fungicide VT-R2",
+     "accessed": "2026-11-15",
+     "verification": "search-result summary of the page read 2026-11-15; full text not read"
+    }
+   ],
+   "source_notes": null,
+   "externally_source_backed": true
+  },
+  "Corn_(maize)___Common_rust_": {
+   "document": "legacy_flask_app/knowledge_base/corn/common_rust.md",
+   "sources": [
+    {
+     "publisher": "Cornell CALS",
+     "title": "Common Rust",
+     "url": "https://cals.cornell.edu/field-crops/corn/diseases-of-corn/common-rust",
+     "supports": "brick-red pustules on both surfaces; spores blown north from southern states; resistant hybrids",
+     "accessed": "2026-11-15",
+     "verification": "search-result summary of the page read 2026-11-15; full text not read"
+    }
+   ],
+   "source_notes": null,
+   "externally_source_backed": true
+  },
+  "Pepper,_bell___Bacterial_spot": {
+   "document": "legacy_flask_app/knowledge_base/pepper/bacterial_spot.md",
+   "sources": [
+    {
+     "publisher": "UC IPM",
+     "title": "Bacterial Spot / Peppers",
+     "url": "https://ipm.ucanr.edu/agriculture/peppers/bacterial-spot/",
+     "supports": "seedborne; copper protectant; copper + mancozeb",
+     "accessed": "2026-11-15",
+     "verification": "search-result summary of the page read 2026-11-15; full text not read"
+    },
+    {
+     "publisher": "University of Minnesota Extension",
+     "title": "Bacterial spot of tomato and pepper",
+     "url": "https://extension.umn.edu/disease-management/bacterial-spot-tomato-and-pepper",
+     "supports": "Xanthomonas; seed / transplants",
+     "accessed": "2026-11-15",
+     "verification": "search-result summary of the page read 2026-11-15; full text not read"
+    }
+   ],
+   "source_notes": null,
+   "externally_source_backed": true
+  },
+  "Peach___Bacterial_spot": {
+   "document": "legacy_flask_app/knowledge_base/peach/bacterial_spot.md",
+   "sources": [
+    {
+     "publisher": "University of Georgia Extension",
+     "title": "An update of bacterial spot in peaches (2025)",
+     "url": "https://site.extension.uga.edu/peaches/2025/09/an-update-of-bacterial-spot-in-peaches/",
+     "supports": "warm humid rainy windy weather; spray programs have limited effect; resistant cultivars matter",
+     "accessed": "2026-11-15",
+     "verification": "search-result summary of the page read 2026-11-15; full text not read"
+    }
+   ],
+   "source_notes": "University of Georgia Extension (2025) reports that spray programs have limited effect and that cultivar resistance matters most; the knowledge base presents copper as reducing severity.",
+   "externally_source_backed": true
+  },
+  "Squash___Powdery_mildew": {
+   "document": "legacy_flask_app/knowledge_base/squash/powdery_mildew.md",
+   "sources": [
+    {
+     "publisher": "Cornell Vegetable Program",
+     "title": "Cucurbit Powdery Mildew",
+     "url": "https://www.vegetables.cornell.edu/pest-management/disease-factsheets/cucurbit-powdery-mildew/",
+     "supports": "Podosphaera xanthii; integrated management; resistance in squash is only intermediate",
+     "accessed": "2026-11-15",
+     "verification": "search-result summary of the page read 2026-11-15; full text not read"
+    }
+   ],
+   "source_notes": "Cornell reports that resistance in squash and pumpkin varieties is only intermediate and that fungicide resistance is documented.",
+   "externally_source_backed": true
+  },
+  "Strawberry___Leaf_scorch": {
+   "document": "legacy_flask_app/knowledge_base/strawberry/leaf_scorch.md",
+   "sources": [
+    {
+     "publisher": "UC IPM",
+     "title": "Leaf Scorch of Strawberries",
+     "url": "https://ipm.ucanr.edu/PMG/GARDEN/FRUIT/DISEASE/leafscorch.html",
+     "supports": "drip or furrow irrigation; fungus overwinters on leaves",
+     "accessed": "2026-11-15",
+     "verification": "search-result summary of the page read 2026-11-15; full text not read"
+    },
+    {
+     "publisher": "NC State Extension",
+     "title": "Leaf Scorch of Strawberry",
+     "url": "https://content.ces.ncsu.edu/leaf-scorch-of-strawberry",
+     "supports": "Diplocarpon earlianum; leaf spots with indistinct borders (older page)",
+     "accessed": "2026-11-15",
+     "verification": "search-result summary of the page read 2026-11-15; full text not read"
+    }
+   ],
+   "source_notes": null,
+   "externally_source_backed": true
+  },
+  "Potato___Early_blight": {
+   "document": "legacy_flask_app/knowledge_base/potato/early_blight.md",
+   "sources": [
+    {
+     "publisher": "University of Wisconsin-Madison Plant Pathology",
+     "title": "Potato Early Blight",
+     "url": "https://vegpath.plantpath.wisc.edu/diseases/potato-early-blight/",
+     "supports": "overwinters on debris; spread by wind/splash",
+     "accessed": "2026-11-15",
+     "verification": "search-result summary of the page read 2026-11-15; full text not read"
+    }
+   ],
+   "source_notes": null,
+   "externally_source_backed": true
+  },
+  "Potato___Late_blight": {
+   "document": "legacy_flask_app/knowledge_base/potato/late_blight.md",
+   "sources": [
+    {
+     "publisher": "University of Maryland Extension",
+     "title": "Late Blight of Tomato and Potato",
+     "url": "https://extension.umd.edu/resource/late-blight-tomato-and-potato",
+     "supports": "cannot be cured once symptoms appear; infected seed potatoes",
+     "accessed": "2026-11-15",
+     "verification": "search-result summary of the page read 2026-11-15; full text not read"
+    },
+    {
+     "publisher": "Penn State Extension",
+     "title": "Tomato-Potato Late Blight in the Home Garden",
+     "url": "https://extension.psu.edu/tomato-potato-late-blight-in-the-home-garden",
+     "supports": "no variety has complete resistance",
+     "accessed": "2026-11-15",
+     "verification": "search-result summary of the page read 2026-11-15; full text not read"
+    }
+   ],
+   "source_notes": null,
+   "externally_source_backed": true
+  },
+  "Cherry_(including_sour)___Powdery_mildew": {
+   "document": "legacy_flask_app/knowledge_base/cherry/powdery_mildew.md",
+   "sources": [],
+   "source_notes": "No authoritative page was found for this disease; the document is not externally source-backed.",
+   "externally_source_backed": false
+  }
+ }
+}

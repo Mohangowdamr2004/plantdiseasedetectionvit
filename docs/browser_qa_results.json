@@ -1,0 +1,330 @@
+{
+  "results": [
+    {
+      "name": "home: loads with heading",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "home: lists real models from the API",
+      "ok": true,
+      "detail": "Models on this server ViT-B/16 ready Vision Transformer ViT-B/16 (google/vit-base-patch16-224) fine-tuned on the Plantify train split. Supports attention-rollout explanations. MobileNetV2 ready MobileNetV2 (ImageNet-pretrained torchvision weights) fine-tuned on the Plantify train split. Custom CNN r"
+    },
+    {
+      "name": "nav: Detect link navigates to /detect",
+      "ok": true,
+      "detail": "path=/detect"
+    },
+    {
+      "name": "nav: Compare link navigates to /compare",
+      "ok": true,
+      "detail": "path=/compare"
+    },
+    {
+      "name": "nav: Assistant link navigates to /assistant",
+      "ok": true,
+      "detail": "path=/assistant"
+    },
+    {
+      "name": "nav: History link navigates to /history",
+      "ok": true,
+      "detail": "path=/history"
+    },
+    {
+      "name": "nav: About link navigates to /about",
+      "ok": true,
+      "detail": "path=/about"
+    },
+    {
+      "name": "detect: four models offered, default is ViT",
+      "ok": true,
+      "detail": "vit:enabled:true,mobilenetv2:enabled:false,cnn:enabled:false,vit_legacy:enabled:false"
+    },
+    {
+      "name": "detect: legacy model labelled as reference",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "detect: submit disabled before an image is chosen",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "detect[vit]: image preview shown",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "results[vit]: page reached with a diagnosis",
+      "ok": true,
+      "detail": "Cedar apple rust | conf 93.8% | heatmap true"
+    },
+    {
+      "name": "results[vit]: shows confidence, top predictions, treatment/recommendation text",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "results[vit]: names the model used",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "results[vit]: attention heatmap rendered",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "detect[mobilenetv2]: image preview shown",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "results[mobilenetv2]: page reached with a diagnosis",
+      "ok": true,
+      "detail": "Cedar apple rust | conf 95.5% | heatmap true"
+    },
+    {
+      "name": "results[mobilenetv2]: shows confidence, top predictions, treatment/recommendation text",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "results[mobilenetv2]: names the model used",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "detect[cnn]: image preview shown",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "results[cnn]: page reached with a diagnosis",
+      "ok": true,
+      "detail": "Cedar apple rust | conf 96.5% | heatmap true"
+    },
+    {
+      "name": "results[cnn]: shows confidence, top predictions, treatment/recommendation text",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "results[cnn]: names the model used",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "detect[vit_legacy]: image preview shown",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "results[vit_legacy]: page reached with a diagnosis",
+      "ok": true,
+      "detail": "Cedar apple rust | conf 99.9% | heatmap true"
+    },
+    {
+      "name": "results[vit_legacy]: shows confidence, top predictions, treatment/recommendation text",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "results[vit_legacy]: names the model used",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "results[vit_legacy]: reference/third-party wording visible",
+      "ok": true,
+      "detail": "Third-party reference model"
+    },
+    {
+      "name": "compare: charts rendered (recharts svg present)",
+      "ok": true,
+      "detail": "svgs=7"
+    },
+    {
+      "name": "compare: displayed accuracies equal the API/report values",
+      "ok": true,
+      "detail": "api=99.78, 99.73, 99.62"
+    },
+    {
+      "name": "compare: legacy ViT in a separate 'not trained in this project' section",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "compare: PlantVillage-only caveat visible",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "assistant: grounded answer with source",
+      "ok": true,
+      "detail": "source. If the knowledge base has nothing relevant, the assistant says so instead of guessing. It never gi"
+    },
+    {
+      "name": "assistant: unsupported question -> clear fallback",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "assistant: dosage question -> safety note, no dose",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "assistant: undocumented disease -> no substitution",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "history: lists the predictions made in this browser",
+      "ok": true,
+      "detail": "Plantify Home Detect Camera Models Assistant History About Prediction history Clear history History is stored on the server against an anonymous id kept in this browser. Photos are never saved — only"
+    },
+    {
+      "name": "history: one entry per model run (>=4)",
+      "ok": true,
+      "detail": "model mentions=20"
+    },
+    {
+      "name": "error: backend unreachable -> clear message (detect)",
+      "ok": true,
+      "detail": "Backend unavailable"
+    },
+    {
+      "name": "error: backend unreachable -> compare shows error, no invented numbers",
+      "ok": true,
+      "detail": "Plantify Home Detect Camera Models Assistant History About Backend unavailable Cannot reach the Plantify backend. Make sure it is running (python -m "
+    },
+    {
+      "name": "error: recovers once the backend is reachable again",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "error: non-image file rejected with a message",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "error: unknown route shows a not-found page",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "responsive mobile375: / has no horizontal page scroll",
+      "ok": true,
+      "detail": "overflow=0px"
+    },
+    {
+      "name": "responsive mobile375: /detect has no horizontal page scroll",
+      "ok": true,
+      "detail": "overflow=0px"
+    },
+    {
+      "name": "responsive mobile375: /results has no horizontal page scroll",
+      "ok": true,
+      "detail": "overflow=0px"
+    },
+    {
+      "name": "responsive mobile375: /compare has no horizontal page scroll",
+      "ok": true,
+      "detail": "overflow=0px"
+    },
+    {
+      "name": "responsive mobile375: /assistant has no horizontal page scroll",
+      "ok": true,
+      "detail": "overflow=0px"
+    },
+    {
+      "name": "responsive mobile375: /history has no horizontal page scroll",
+      "ok": true,
+      "detail": "overflow=0px"
+    },
+    {
+      "name": "responsive mobile375: /about has no horizontal page scroll",
+      "ok": true,
+      "detail": "overflow=0px"
+    },
+    {
+      "name": "responsive mobile375: navigation menu toggle exists",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "responsive tablet768: / has no horizontal page scroll",
+      "ok": true,
+      "detail": "overflow=-15px"
+    },
+    {
+      "name": "responsive tablet768: /detect has no horizontal page scroll",
+      "ok": true,
+      "detail": "overflow=-15px"
+    },
+    {
+      "name": "responsive tablet768: /results has no horizontal page scroll",
+      "ok": true,
+      "detail": "overflow=-9px"
+    },
+    {
+      "name": "responsive tablet768: /compare has no horizontal page scroll",
+      "ok": true,
+      "detail": "overflow=-15px"
+    },
+    {
+      "name": "responsive tablet768: /assistant has no horizontal page scroll",
+      "ok": true,
+      "detail": "overflow=0px"
+    },
+    {
+      "name": "responsive tablet768: /history has no horizontal page scroll",
+      "ok": true,
+      "detail": "overflow=-15px"
+    },
+    {
+      "name": "responsive tablet768: /about has no horizontal page scroll",
+      "ok": true,
+      "detail": "overflow=-15px"
+    },
+    {
+      "name": "console: no uncaught exceptions or console.error during the run",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "consoleErrors": [],
+  "modelRuns": {
+    "vit": {
+      "arrived": true,
+      "h1": "Cedar apple rust",
+      "confidence": "93.8%",
+      "heatmap": true,
+      "len": 10711
+    },
+    "mobilenetv2": {
+      "arrived": true,
+      "h1": "Cedar apple rust",
+      "confidence": "95.5%",
+      "heatmap": true,
+      "len": 10769
+    },
+    "cnn": {
+      "arrived": true,
+      "h1": "Cedar apple rust",
+      "confidence": "96.5%",
+      "heatmap": true,
+      "len": 10768
+    },
+    "vit_legacy": {
+      "arrived": true,
+      "h1": "Cedar apple rust",
+      "confidence": "99.9%",
+      "heatmap": true,
+      "len": 10982
+    }
+  }
+}

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgriVision &mdash; Plant Disease Detection</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+</head>
+<body>
+
+  <div class="site-nav-bar">
+    <nav class="site-nav">
+      <a class="brand" href="{{ url_for('home') }}">AgriVision</a>
+      <div class="links">
+        <a href="{{ url_for('about') }}">About</a>
+        <a href="{{ url_for('signin') }}">Sign in</a>
+        <a class="btn btn-primary" style="padding:9px 18px;" href="{{ url_for('signup') }}">Get started</a>
+      </div>
+    </nav>
+  </div>
+
+  <header class="container" style="display:flex; align-items:center; gap:48px; padding:48px 24px 24px; flex-wrap:wrap;">
+    <div style="flex:1 1 420px;">
+      <h1 style="font-size:clamp(2.1rem, 4vw, 3.1rem);">
+        Know what's wrong with a crop before it spreads.
+      </h1>
+      <p style="font-size:1.15rem; max-width:46ch;">
+        Photograph a leaf, and a Vision Transformer model trained on plant
+        disease imagery tells you what it sees &mdash; the disease, how
+        confident it is, and what to do about it.
+      </p>
+      <div style="display:flex; gap:14px; margin-top:28px; flex-wrap:wrap;">
+        <a class="btn btn-primary" href="{{ url_for('signup') }}">Get started</a>
+        <a class="btn btn-secondary" href="{{ url_for('about') }}">See how it works</a>
+      </div>
+    </div>
+
+    <div style="flex:1 1 320px; min-width:280px;">
+      <!-- Hand-drawn leaf + scan-line motif; no external image assets. -->
+      <svg viewBox="0 0 400 400" role="img" aria-label="Illustration of a leaf being scanned for disease" style="width:100%; height:auto;">
+        <ellipse cx="200" cy="330" rx="150" ry="14" fill="#1B3327" opacity="0.06"/>
+        <path d="M200 60
+                 C 120 90, 70 170, 90 250
+                 C 105 315, 155 345, 200 345
+                 C 245 345, 295 315, 310 250
+                 C 330 170, 280 90, 200 60 Z"
+              fill="#E9F1EA" stroke="#3F7D58" stroke-width="3"/>
+        <path d="M200 70 C 200 140, 200 260, 200 340" stroke="#3F7D58" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M200 150 C 175 165, 155 175, 138 170" stroke="#3F7D58" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <path d="M200 150 C 225 165, 245 175, 262 170" stroke="#3F7D58" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <path d="M200 210 C 172 227, 150 236, 130 232" stroke="#3F7D58" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <path d="M200 210 C 228 227, 250 236, 270 232" stroke="#3F7D58" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <!-- lesion spots the "model" is attending to -->
+        <circle cx="165" cy="195" r="7" fill="#B4532A" opacity="0.75"/>
+        <circle cx="235" cy="255" r="5" fill="#B4532A" opacity="0.6"/>
+        <!-- scan line -->
+        <line x1="70" y1="140" x2="330" y2="140" stroke="#D8B26B" stroke-width="2.5"/>
+        <circle cx="70" cy="140" r="5" fill="#D8B26B"/>
+        <circle cx="330" cy="140" r="5" fill="#D8B26B"/>
+      </svg>
+    </div>
+  </header>
+
+  <section class="container">
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:28px;">
+      <div class="card">
+        <h3 style="font-size:1.15rem;">Instant diagnosis</h3>
+        <p>Upload a photo or capture one live from your camera. The model
+          responds with a disease name and a confidence score in seconds.</p>
+      </div>
+      <div class="card">
+        <h3 style="font-size:1.15rem;">See what the model sees</h3>
+        <p>Every result comes with an attention heatmap overlaid on your
+          photo, showing exactly which part of the leaf drove the prediction.</p>
+      </div>
+      <div class="card">
+        <h3 style="font-size:1.15rem;">Treatment, not just a label</h3>
+        <p>Each disease is mapped to its cause, treatment, and prevention
+          guidance &mdash; so a diagnosis comes with a next step.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="container">
+    <p style="margin:0;">Plant Disease Detection and Treatment Recommendation Using Deep Learning &mdash;
+      Department of Computer Science &amp; Engineering, Siddaganga Institute of Technology, Tumakuru.</p>
+  </footer>
+
+</body>
+</html>

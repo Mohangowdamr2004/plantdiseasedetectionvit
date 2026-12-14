@@ -1,0 +1,46 @@
+{
+  "_comment": "Reviewed mapping of PlantWild (uqtwei2/PlantWild, 89 in-the-wild classes) to the 36 classes of this project. A class listed with a label is a SUPPORTED crop+condition. Classes in `unsupported_condition_of_supported_crop` are photographs of a supported crop with a condition this project has no class for (any confirmed disease label on them is wrong). Classes in `unsupported_crop` are crops outside the 14 supported ones. All other PlantWild classes are not used.",
+  "labels": {
+    "apple rust": "Apple___Cedar_apple_rust",
+    "apple leaf": "Apple___healthy",
+    "bell pepper leaf": "Pepper,_bell___healthy",
+    "bell pepper leaf spot": "Pepper,_bell___Bacterial_spot",
+    "blueberry leaf": "Blueberry___healthy",
+    "cherry leaf": "Cherry_(including_sour)___healthy",
+    "cherry powdery mildew": "Cherry_(including_sour)___Powdery_mildew",
+    "citrus greening disease": "Orange___Haunglongbing_(Citrus_greening)",
+    "corn gray leaf spot": "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+    "corn northern leaf blight": "Corn_(maize)___Northern_Leaf_Blight",
+    "corn rust": "Corn_(maize)___Common_rust_",
+    "corn leaf": "Corn_(maize)___healthy",
+    "grape black rot": "Grape___Black_rot",
+    "grape leaf": "Grape___healthy",
+    "peach leaf": "Peach___healthy",
+    "potato early blight": "Potato___Early_blight",
+    "potato late blight": "Potato___Late_blight",
+    "potato leaf": "Potato___healthy",
+    "raspberry leaf": "Raspberry___healthy",
+    "soybean leaf": "Soybean___healthy",
+    "squash powdery mildew": "Squash___Powdery_mildew",
+    "strawberry leaf": "Strawberry___healthy",
+    "strawberry leaf scorch": "Strawberry___Leaf_scorch",
+    "tomato bacterial leaf spot": "Tomato___Bacterial_spot",
+    "tomato early blight": "Tomato___Early_blight",
+    "tomato late blight": "Tomato___Late_blight",
+    "tomato leaf": "Tomato___healthy",
+    "tomato leaf mold": "Tomato___Leaf_Mold",
+    "tomato mosaic virus": "Tomato___Tomato_mosaic_virus",
+    "tomato septoria leaf spot": "Tomato___Septoria_leaf_spot",
+    "tomato yellow leaf curl virus": "Tomato___Tomato_Yellow_Leaf_Curl_Virus"
+  },
+  "unsupported_condition_of_supported_crop": [
+    "apple black rot", "apple mosaic virus", "apple scab", "blueberry rust", "cherry leaf spot", "citrus canker", "corn smut",
+    "grape downy mildew", "grape leaf spot", "grapevine leafroll disease", "peach leaf curl", "squash leaf"
+  ],
+  "unsupported_crop": [
+    "banana leaf", "banana panama disease", "basil leaf", "bean leaf", "broccoli leaf", "cabbage leaf", "carrot cavity spot", "cauliflower leaf",
+    "celery leaf", "coffee leaf", "cucumber leaf", "eggplant leaf", "garlic leaf", "ginger leaf", "lettuce leaf", "maple leaf", "plum leaf",
+    "rice leaf", "tobacco leaf", "zucchini yellow mosaic virus"
+  ],
+  "caps": {"supported": 150, "unsupported_condition_of_supported_crop": 40, "unsupported_crop": 40}
+}

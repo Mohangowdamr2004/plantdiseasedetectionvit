@@ -1,0 +1,69 @@
+{
+ "created": "2026-11-16",
+ "embedder": "BAAI/bge-small-en-v1.5 (local, as used by the assistant)",
+ "prototypes": {
+  "unsupported": {
+   "economics": [
+    "What does it cost, how much money is involved, what is the price or the budget?",
+    "How much income, profit or financial loss do farmers have?",
+    "Are there subsidies, compensation, insurance or loans for farmers?",
+    "How expensive is the equipment, the replacement or the service?"
+   ],
+   "statistics": [
+    "How many hectares, farms, people or countries are affected? Give me the figures and statistics.",
+    "How common or widespread is it, and what is the number of outbreaks?",
+    "What percentage or share of crops is affected worldwide?"
+   ],
+   "forecast": [
+    "Will it get worse this season or next year? What do experts predict about the future?",
+    "Is an outbreak expected in my region soon? What is the forecast?"
+   ],
+   "legal": [
+    "Is it legal or regulated, what do the laws, permits and lawsuits say?",
+    "Can I sue someone or claim damages?"
+   ],
+   "shopping": [
+    "Where can I buy it, which online store or brand is cheapest?",
+    "Which app, game, website or software should I use?"
+   ],
+   "history": [
+    "Who discovered it and when, what is its history, which famine or events were caused by it?",
+    "How many people died or were affected historically?"
+   ],
+   "research_news": [
+    "Give me the latest research, newest studies, news or scientific papers about it.",
+    "What do scientists currently say, what is the current research?"
+   ],
+   "climate_trend": [
+    "Is it increasing because of climate change or global warming?",
+    "What is the environmental or carbon footprint of it?"
+   ]
+  },
+  "supported": [
+   "What are the symptoms of it? What does it look like?",
+   "What causes it? Which pathogen is responsible?",
+   "How can it be prevented or avoided?",
+   "How is it treated, which fungicide or control measure helps?",
+   "How does it spread to other plants?",
+   "Which weather or conditions favour it?",
+   "What should I do right away when I find it?",
+   "How do I tell it apart from other diseases?",
+   "When should I consult an expert?",
+   "How do I manage and monitor it in the field over time?",
+   "How serious is it, what are the warning signs?",
+   "What does a healthy plant look like?"
+  ]
+ },
+ "T": 0.3,
+ "delta": 0.075,
+ "rule": "refuse when s_unsupported >= T and s_unsupported - s_supported >= delta (question masked of crop / disease names)",
+ "development": {
+  "in_scope_questions": 196,
+  "false_refusals": 0,
+  "unsupported_questions": 26,
+  "caught": 16,
+  "largest_in_scope_margin": 0.055,
+  "smallest_caught_margin": 0.091
+ },
+ "provenance": "fitted by ml/rag/eval/fit_topic_detector.py on earlier question sets only (not on H8); zero false refusals of in-scope development questions is a hard constraint"
+}

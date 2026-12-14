@@ -1,0 +1,144 @@
+{
+ "created": "2026-11-15T21:52:44",
+ "derived_by": "ml/realworld/v3/write_serving_config.py from measured policies",
+ "profile": "v3",
+ "models": [
+  "vit_rw_v3",
+  "mobilenetv2_rw_v3"
+ ],
+ "feature_model": "vit_rw_v3",
+ "primary_model": "vit_rw_v3",
+ "view": "full",
+ "knn_k": 5,
+ "embedding_space": "clip+vit",
+ "domain": {
+  "top_n": 5,
+  "threshold": 0.0,
+  "retention": 0.9
+ },
+ "lab_like": {
+  "top_n": 5,
+  "threshold": 0.904336154460907
+ },
+ "verify_lab": {
+  "min_agree": 3,
+  "min_visual_share": 0.9,
+  "min_confidence": 0.99
+ },
+ "verify_field": {
+  "min_agree": 3,
+  "min_visual_share": 0.8,
+  "min_confidence": 0.0,
+  "enabled": false
+ },
+ "temperatures": {
+  "vit_rw_v3": 0.803560118751116,
+  "mobilenetv2_rw_v3": 0.894380466081505,
+  "cnn_rw_v3": 0.88939558418317
+ },
+ "v3_policy": {
+  "primary": "vit_rw_v3",
+  "tau": 0.9648,
+  "plant_prob_threshold": 0.9649834632873535,
+  "partition_sha256": "7036c68b3835eb4d403478dd60ca4c28446ac07928a5466a0d56b0345268a959",
+  "gates": {
+   "delta_a_crop_agreement": 0.0063,
+   "delta_b_class_similarity": 0.7804,
+   "k": 5,
+   "assets": "gate_assets_vit_rw_v3.npz",
+   "assets_sha256": "a8697a8cad5b3d686f59774d7c3c149b635b7991bf81ec4dbc9d69cef22517f7",
+   "provenance": "ml/realworld/v4/fit_gates.py --tag vit_v3 (fit on development data only, retention requirement 0.85); evaluation: docs/ACCURACY_REPORT.md section 'Unsupported-image safety'",
+   "effect": "a CONFIRMED / accepted verdict is downgraded to UNCERTAIN when CLIP does not agree with the predicted crop or the image is unlike the training images of the predicted class; never the other way round"
+  }
+ },
+ "model_accuracy": {
+  "vit_rw_v3": {
+   "value": 0.7649138311975254,
+   "n_images": 2263,
+   "split": "real-world development test set (not independent: it influenced development)",
+   "meaning": "accuracy of this model on 2,263 real-world photographs of the datasets it was fine-tuned on; NOT the accuracy for this image"
+  },
+  "mobilenetv2_rw_v3": {
+   "value": 0.7087936367653557,
+   "n_images": 2263,
+   "split": "real-world development test set (not independent: it influenced development)",
+   "meaning": "accuracy of this model on 2,263 real-world photographs of the datasets it was fine-tuned on; NOT the accuracy for this image"
+  },
+  "cnn_rw_v3": {
+   "value": 0.33274414494034465,
+   "n_images": 2263,
+   "split": "real-world development test set (not independent: it influenced development)",
+   "meaning": "accuracy of this model on 2,263 real-world photographs of the datasets it was fine-tuned on; NOT the accuracy for this image"
+  }
+ },
+ "external_summary_file": "backend/field_summary_v3.json",
+ "visual_index": false,
+ "two_model_note": "Main workflow = ViT-B/16 (primary) + MobileNetV2 (secondary). The v3 CONFIRMED rule uses only the primary model's calibrated confidence, so removing the Custom CNN from the model list does not change any verdict. cnn_rw_v3 temperature kept for the record.",
+ "fusion": {
+  "enabled": true,
+  "weights": {
+   "vit_rw_v3": 0.7,
+   "mobilenetv2_rw_v3": 0.3
+  },
+  "view": "tta_flip",
+  "tau": 0.9481,
+  "rule": "s = sum_k w_k * log softmax(logits_k / T_k) over the two main models, where logits_k is the mean over three views (the whole photograph, a centre crop of 85 % and a centre crop of 70 %; every view is the image and its mirror image averaged); P = softmax(s); candidate = argmax P; CONFIRMED needs quality gate, plant gate, P[candidate] >= tau, then the two veto-only safety gates",
+  "provenance": "V6: ml/realworld/v6/posthoc.py (weights) and policy_fused.py. V7: ml/realworld/v7/tta_views.py + analyze_tta.py (crop views adopted by the V6 accuracy rule) and ml/realworld/v7/policy_tta.py (tau re-fitted with the SAME rule as V6 on the new score: 0.9514 -> 0.9481; criteria 1-4 all met); reports in ml/reports/v6/ and ml/reports/v7/. Rollback: backups/pre_v7/backend/analysis_config_v3.before_crop_views.json",
+  "measured_development": {
+   "set": "v3_dev_test (n=2263; development data, NOT independent)",
+   "accuracy_vit_alone": 0.7645,
+   "accuracy_fusion_v6_views": 0.7817,
+   "accuracy_fusion": 0.8025,
+   "paired_bootstrap_95ci_of_difference_vs_vit_alone": [
+    0.0261,
+    0.0504
+   ],
+   "paired_bootstrap_95ci_of_difference_vs_v6_fusion": [
+    0.0115,
+    0.0305
+   ],
+   "confirmed_coverage_with_gates": 0.1613,
+   "accuracy_among_confirmed_with_gates": 0.9836,
+   "false_confirmed_unsupported_crop_test": 0.0062,
+   "v6_for_comparison_same_subset_refit": {
+    "tau": 0.9519,
+    "coverage": 0.1502,
+    "accuracy_among_confirmed": 0.9824,
+    "false_confirmed_unsupported_crop_test": 0.0083
+   }
+  },
+  "v6_tau": 0.9514,
+  "crop_views": [
+   0.85,
+   0.7
+  ]
+ },
+ "tiers": {
+  "enabled": true,
+  "probable_min_confidence": 0.5,
+  "rule": "PROBABLE = status UNCERTAIN, fused confidence >= probable_min_confidence and < tau, BOTH models name the decided class, and both veto-only safety gates pass. UNSUPPORTED = a prediction that reaches tau but is vetoed by a safety gate. UNSUITABLE = REJECTED. Everything else = UNCERTAIN. The tier never changes status, state, the confirmation threshold or what is shown as a diagnosis.",
+  "provenance": "ml/realworld/v7/tiers.py on the SERVED views (crop-view fusion; probable_min_confidence = smallest value on a 0.5-0.92 grid whose PROBABLE band is >= 85 % correct on v3_val_policy with >= 60 predictions); report ml/reports/v7/tiers.json (unsupported-condition sets scored on a fixed 1,500-photograph subset). The earlier fit on the V6 views is ml/reports/v7/tiers_v6views.json (same p_lo).",
+  "measured_development": {
+   "set": "v3_dev_test (n=2263; development data, NOT independent)",
+   "share": {
+    "CONFIRMED": 0.1613,
+    "PROBABLE": 0.2408,
+    "UNCERTAIN": 0.4065,
+    "UNSUPPORTED": 0.0446,
+    "UNSUITABLE": 0.1467
+   },
+   "accuracy": {
+    "CONFIRMED": 0.9836,
+    "PROBABLE": 0.8807,
+    "UNCERTAIN": 0.6837,
+    "UNSUPPORTED": 0.9703,
+    "UNSUITABLE": 0.753
+   },
+   "top3_accuracy_among_uncertain": 0.9337,
+   "false_probable_independent_unsupported_crops": 0.0187,
+   "false_probable_unsupported_conditions_of_supported_crops": 0.132,
+   "unsupported_crop_detector_auc": 0.84,
+   "unsupported_crop_detector_adopted": false
+  }
+ }
+}

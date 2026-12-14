@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analyze a leaf &mdash; AgriVision</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+  <style>
+    /* Page-specific bits that don't earn a place in the shared stylesheet. */
+    .mode-toggle { display:flex; gap:8px; margin-bottom:20px; }
+    .mode-toggle button {
+      flex:1; padding:10px; border-radius:8px; border:1px solid var(--border);
+      background:#fff; font-weight:600; cursor:pointer; font-family:var(--sans);
+    }
+    .mode-toggle button[aria-pressed="true"] { background:var(--leaf); color:#fff; border-color:var(--leaf); }
+    .panel { display:none; }
+    .panel.active { display:block; }
+    #preview-wrap { margin-top:16px; display:none; }
+    #preview-wrap img { border-radius:8px; border:1px solid var(--border); max-height:320px; }
+    video#camera-feed { width:100%; max-height:360px; border-radius:8px; background:#000; }
+    #error-banner {
+      display:none; background:#FBEAE3; border:1px solid var(--rust); color:var(--rust);
+      padding:14px 16px; border-radius:8px; margin-bottom:20px;
+    }
+    #loading { display:none; color:var(--ink-soft); margin-top:16px; }
+    #results { display:none; margin-top:40px; }
+    .result-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:24px; }
+    .result-grid img { border-radius:8px; border:1px solid var(--border); width:100%; }
+    .confidence-badge {
+      display:inline-block; background:var(--leaf-light); color:var(--forest);
+      padding:4px 12px; border-radius:100px; font-weight:600; font-size:0.9rem;
+    }
+    dt { font-weight:600; color:var(--forest); margin-top:14px; }
+    dd { margin:4px 0 0; color:var(--ink-soft); }
+
+    /* Numbered section headers, one per required block (1. Original ...
+       5. Treatment) -- a plain rule + label rather than anything fancy,
+       so each section reads as a clearly separate step down the page. */
+    .result-section { margin-top:36px; padding-top:20px; border-top:1px solid var(--border); }
+    .result-section:first-of-type { border-top:none; }
+    .section-title {
+      text-transform:uppercase; letter-spacing:0.04em; font-size:0.85rem;
+      font-weight:700; color:var(--forest); margin-bottom:12px;
+    }
+
+    /* Section 3: affected-region cards. Bordered and tinted so they
+       read as visually distinct from the plain photo (section 1) and
+       the heatmap overlay (section 2) above -- three different kinds
+       of "picture," three different frames. */
+    #region-cards { display:grid; gap:16px; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); }
+    .region-card {
+      border:2px solid var(--leaf); border-radius:10px; padding:16px;
+      background:var(--leaf-light);
+    }
+    .region-card img {
+      width:100%; border-radius:6px; border:1px solid var(--border);
+      display:block; margin-bottom:12px; background:#fff;
+    }
+    .region-card-title {
+      font-weight:700; color:var(--forest); margin:0 0 10px;
+      text-transform:uppercase; font-size:0.8rem; letter-spacing:0.04em;
+    }
+    .region-card p { margin:6px 0; font-size:0.92rem; }
+    .region-card .region-card-note { color:var(--ink-soft); font-size:0.85rem; margin-top:10px; }
+    #region-unavailable {
+      background:#FBEAE3; border:1px solid var(--rust); color:var(--rust);
+      padding:12px 16px; border-radius:8px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="site-nav-bar">
+    <nav class="site-nav">
+      <a class="brand" href="{{ url_for('home') }}">AgriVision</a>
+      <div class="links">
+        <a href="{{ url_for('index') }}">Dashboard</a>
+        <a href="{{ url_for('view_history') }}">History</a>
+        <a href="{{ url_for('logout') }}">Log out</a>
+      </div>
+    </nav>
+  </div>
+
+  <main class="container" style="max-width:760px; padding-top:24px; padding-bottom:64px;">
+    <h1 style="font-size:1.9rem;">Analyze a leaf</h1>
+    <p>Upload a clear, well-lit photo of a single leaf, or use your camera
+      to take one now.</p>
+
+    <div id="error-banner" role="alert"></div>
+
+    <form id="capture-form">
+      <div class="mode-toggle" role="tablist" aria-label="Choose image source">
+        <button type="button" id="tab-upload" aria-pressed="true" role="tab">Upload a photo</button>
+        <button type="button" id="tab-camera" aria-pressed="false" role="tab">Use camera</button>
+      </div>
+
+      <div id="panel-upload" class="panel active">
+        <label for="file-input" style="display:block; font-weight:600; margin-bottom:8px;">
+          Leaf photo (JPG or PNG)
+        </label>
+        <input type="file" id="file-input" name="image" accept="image/jpeg,image/png">
+      </div>
+
+      <div id="panel-camera" class="panel">
+        <!-- getUserMedia requires a secure context (HTTPS or localhost). -->
+        <video id="camera-feed" autoplay playsinline></video>
+        <canvas id="camera-canvas" style="display:none;"></canvas>
+        <div style="display:flex; gap:10px; margin-top:12px;">
+          <button type="button" id="btn-start-camera" class="btn btn-secondary">Open camera</button>
+          <button type="button" id="btn-snap" class="btn btn-primary" disabled>Snap photo</button>
+        </div>
+      </div>
+
+      <div id="preview-wrap">
+        <p style="font-weight:600; margin-bottom:8px;">Preview</p>
+        <img id="preview-img" alt="Preview of the leaf photo to be analyzed">
+      </div>
+
+      <div style="display:flex; align-items:center; gap:16px; margin-top:24px; flex-wrap:wrap;">
+        <label for="lang-select" style="font-weight:600;">Language:
+          <select id="lang-select" style="margin-left:8px; padding:6px 10px; border-radius:6px; border:1px solid var(--border);">
+            <option value="en" selected>English</option>
+            <option value="hi">Hindi</option>
+            <option value="kn">Kannada</option>
+          </select>
+        </label>
+        <!-- NOTE: hi/kn only return real translations if disease_description.json
+             has matching Description_hi / Description_kn style keys for a given
+             disease; otherwise the app falls back to the English text. -->
+        <button type="submit" id="btn-analyze" class="btn btn-primary" disabled>Analyze photo</button>
+      </div>
+    </form>
+
+    <p id="loading">Analyzing your leaf image&hellip;</p>
+
+    <section id="results">
+      <h2>Disease Detection Result</h2>
+      <div>
+        <h3 id="result-label" style="margin-bottom:6px;"></h3>
+        <span id="result-confidence" class="confidence-badge"></span>
+      </div>
+
+      <div class="result-grid">
+        <div class="result-section">
+          <p class="section-title">1. Original Image</p>
+          <img id="result-original" alt="The leaf photo you submitted">
+        </div>
+        <div class="result-section">
+          <p class="section-title">2. Disease Attention / Heatmap</p>
+          <img id="result-heatmap" alt="Heatmap showing which part of the leaf the model focused on">
+        </div>
+      </div>
+
+      <div class="result-section">
+        <p class="section-title">3. Affected Region</p>
+        <p id="region-unavailable" role="status" hidden>Affected region could not be localized reliably.</p>
+        <div id="region-cards"></div>
+      </div>
+
+      <div class="result-section">
+        <p class="section-title">4. Disease Information</p>
+        <dl>
+          <dt>Description</dt><dd id="result-description"></dd>
+          <dt>Likely cause</dt><dd id="result-cause"></dd>
+        </dl>
+      </div>
+
+      <div class="result-section">
+        <p class="section-title">5. Treatment / Recommendation</p>
+        <dl>
+          <dt>Treatment</dt><dd id="result-treatment"></dd>
+          <dt>Prevention</dt><dd id="result-prevention"></dd>
+        </dl>
+      </div>
+
+      <button type="button" id="btn-reset" class="btn btn-secondary" style="margin-top:20px;">
+        Analyze another image
+      </button>
+    </section>
+  </main>
+
+  <script>
+    // ------------------------------------------------------------------
+    // State: `selectedBlob` holds whichever image (uploaded file or
+    // camera snapshot) is currently queued for analysis.
+    // ------------------------------------------------------------------
+    let selectedBlob = null;
+    let cameraStream = null;
+
+    const tabUpload = document.getElementById('tab-upload');
+    const tabCamera = document.getElementById('tab-camera');
+    const panelUpload = document.getElementById('panel-upload');
+    const panelCamera = document.getElementById('panel-camera');
+    const fileInput = document.getElementById('file-input');
+    const video = document.getElementById('camera-feed');
+    const canvas = document.getElementById('camera-canvas');
+    const btnStartCamera = document.getElementById('btn-start-camera');
+    const btnSnap = document.getElementById('btn-snap');
+    const previewWrap = document.getElementById('preview-wrap');
+    const previewImg = document.getElementById('preview-img');
+    const btnAnalyze = document.getElementById('btn-analyze');
+    const form = document.getElementById('capture-form');
+    const errorBanner = document.getElementById('error-banner');
+    const loading = document.getElementById('loading');
+    const results = document.getElementById('results');
+    const btnReset = document.getElementById('btn-reset');
+
+    function showError(message) {
+      errorBanner.textContent = message;
+      errorBanner.style.display = 'block';
+    }
+    function clearError() {
+      errorBanner.style.display = 'none';
+      errorBanner.textContent = '';
+    }
+
+    function setSelectedImage(blob) {
+      selectedBlob = blob;
+      previewImg.src = URL.createObjectURL(blob);
+      previewWrap.style.display = 'block';
+      btnAnalyze.disabled = false;
+    }
+
+    // -- Mode switching -------------------------------------------------
+    function activateTab(which) {
+      const uploadMode = which === 'upload';
+      tabUpload.setAttribute('aria-pressed', String(uploadMode));
+      tabCamera.setAttribute('aria-pressed', String(!uploadMode));
+      panelUpload.classList.toggle('active', uploadMode);
+      panelCamera.classList.toggle('active', !uploadMode);
+      if (uploadMode) stopCamera();
+    }
+    tabUpload.addEventListener('click', () => activateTab('upload'));
+    tabCamera.addEventListener('click', () => activateTab('camera'));
+
+    // -- Upload path ------------------------------------------------------
+    fileInput.addEventListener('change', () => {
+      clearError();
+      const file = fileInput.files[0];
+      if (!file) return;
+      const okTypes = ['image/jpeg', 'image/png'];
+      if (!okTypes.includes(file.type)) {
+        showError('Please choose a JPG or PNG image.');
+        fileInput.value = '';
+        return;
+      }
+      setSelectedImage(file);
+    });
+
+    // -- Camera path ------------------------------------------------------
+    async function startCamera() {
+      clearError();
+      try {
+        // Prefer the rear camera on phones ("environment"); browsers
+        // that don't support facingMode just ignore the hint.
+        cameraStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: 'environment' },
+        });
+        video.srcObject = cameraStream;
+        btnSnap.disabled = false;
+      } catch (err) {
+        showError('Could not access the camera. Check your browser permissions, or upload a photo instead.');
+      }
+    }
+
+    function stopCamera() {
+      if (cameraStream) {
+        cameraStream.getTracks().forEach((track) => track.stop());
+        cameraStream = null;
+      }
+      btnSnap.disabled = true;
+    }
+
+    btnStartCamera.addEventListener('click', startCamera);
+
+    btnSnap.addEventListener('click', () => {
+      canvas.width = video.videoWidth;
+      canvas.height = video.videoHeight;
+      canvas.getContext('2d').drawImage(video, 0, 0);
+      canvas.toBlob((blob) => {
+        if (blob) setSelectedImage(blob);
+      }, 'image/jpeg', 0.92);
+    });
+
+    // -- Submit -----------------------------------------------------------
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      clearError();
+      if (!selectedBlob) {
+        showError('Choose or capture a leaf photo first.');
+        return;
+      }
+
+      const formData = new FormData();
+      // Give the blob a filename so Flask's request.files behaves the
+      // same whether the image came from <input type="file"> or canvas.toBlob().
+      formData.append('image', selectedBlob, 'leaf.jpg');
+      formData.append('lang', document.getElementById('lang-select').value);
+
+      btnAnalyze.disabled = true;
+      loading.style.display = 'block';
+      results.style.display = 'none';
+
+      try {
+        const response = await fetch('{{ url_for("detect_disease") }}', {
+          method: 'POST',
+          body: formData,
+        });
+        const data = await response.json();
+
+        if (!response.ok || data.error || (data.results && data.results.error)) {
+          const message = data.error || (data.results && data.results.error) || 'Something went wrong. Please try again.';
+          showError(message);
+          return;
+        }
+
+        const result = data.results[0];
+        renderResult(result);
+      } catch (err) {
+        showError('Could not reach the server. Check your connection and try again.');
+      } finally {
+        loading.style.display = 'none';
+        btnAnalyze.disabled = false;
+      }
+    });
+
+    function renderResult(result) {
+      document.getElementById('result-original').src = previewImg.src;
+      document.getElementById('result-heatmap').src = 'data:image/png;base64,' + result.heatmap_base64;
+      document.getElementById('result-label').textContent = result.label;
+      document.getElementById('result-confidence').textContent = 'Confidence: ' + result.confidence;
+      document.getElementById('result-description').textContent = result.description;
+      document.getElementById('result-cause').textContent = result.cause;
+      document.getElementById('result-treatment').textContent = result.treatment;
+      document.getElementById('result-prevention').textContent = result.prevention;
+      renderAffectedRegions(result.affected_regions, result.label);
+      results.style.display = 'block';
+      results.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Section 3 (Affected Region): the backend already decided WHICH
+    // region(s), if any, are genuinely supported by the model's
+    // attention (model_inference.extract_affected_region) -- this just
+    // renders whatever it sent back. `result.affected_regions` is
+    // either a non-empty array of {region_base64, bbox, confidence}
+    // or null/undefined, never fabricated here.
+    function renderAffectedRegions(regions, label) {
+      const container = document.getElementById('region-cards');
+      const unavailableNote = document.getElementById('region-unavailable');
+      container.innerHTML = '';
+
+      if (!regions || regions.length === 0) {
+        unavailableNote.hidden = false;
+        return;
+      }
+      unavailableNote.hidden = true;
+
+      regions.forEach((region, index) => {
+        const card = document.createElement('div');
+        card.className = 'region-card';
+
+        const title = document.createElement('p');
+        title.className = 'region-card-title';
+        title.textContent = regions.length > 1 ? `Affected Region ${index + 1}` : 'Affected Region';
+        card.appendChild(title);
+
+        const img = document.createElement('img');
+        img.src = 'data:image/png;base64,' + region.region_base64;
+        img.alt = 'Cropped photo of the affected leaf area';
+        card.appendChild(img);
+
+        const confidenceLine = document.createElement('p');
+        confidenceLine.innerHTML = '<strong>Region Confidence:</strong> ' + region.confidence.toFixed(2) + '%';
+        card.appendChild(confidenceLine);
+
+        const diseaseLine = document.createElement('p');
+        diseaseLine.innerHTML = '<strong>Detected Disease:</strong> ' + label;
+        card.appendChild(diseaseLine);
+
+        const note = document.createElement('p');
+        note.className = 'region-card-note';
+        note.textContent = 'Highlighted region represents the area that most influenced the model prediction.';
+        card.appendChild(note);
+
+        container.appendChild(card);
+      });
+    }
+
+    btnReset.addEventListener('click', () => {
+      selectedBlob = null;
+      fileInput.value = '';
+      previewWrap.style.display = 'none';
+      results.style.display = 'none';
+      btnAnalyze.disabled = true;
+      clearError();
+      activateTab('upload');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>

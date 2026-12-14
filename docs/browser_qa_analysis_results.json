@@ -1,0 +1,161 @@
+{
+  "pass": 31,
+  "total": 31,
+  "results": [
+    {
+      "name": "existing navigation preserved",
+      "ok": true,
+      "detail": "Home|Detect|Camera|Models|Assistant|History|About"
+    },
+    {
+      "name": "camera page also offers the evidence-checked analysis mode",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "single-model mode is the default and unchanged",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "confirmed: lands on /analysis with the disease named",
+      "ok": true,
+      "detail": "status=CONFIRMED h1=Early blight"
+    },
+    {
+      "name": "confirmed: crop and prediction confidence shown, confidence not called accuracy",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "confirmed: model comparison lists ViT-B/16, MobileNetV2 and Custom CNN with agreement and checkpoint hashes",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "confirmed: held-out test accuracy labelled as such (not per-image)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "confirmed: RAG verification status 'Verified by evidence' + visual reference thumbnails really loaded",
+      "ok": true,
+      "detail": "[[\"/api/rag/reference/821\",true,256],[\"/api/rag/reference/813\",true,256],[\"/api/rag/reference/811\",true,256],[\"/api/rag/reference/832\",true,256],[\"/api/rag/reference/820\",true,256]]"
+    },
+    {
+      "name": "confirmed: cited knowledge-base passages with source file and section",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "confirmed: symptoms, treatment, prevention present with sources",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "confirmed: heatmap shown when requested",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "confirmed: three accuracy notions kept apart; external 95% target stated as not reached",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "confirmed: wording never claims RAG changes weights / retrains",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "confirmed result is saved to history",
+      "ok": true,
+      "detail": "history 3 -> 4"
+    },
+    {
+      "name": "mobile 390px: confirmed analysis page has no horizontal page scroll",
+      "ok": true,
+      "detail": "489 vs 489"
+    },
+    {
+      "name": "uncertain (models disagree): 'Not confirmed', no diagnosis, no disease heading",
+      "ok": true,
+      "detail": "status=UNCERTAIN h1=Not confirmed"
+    },
+    {
+      "name": "uncertain: shows why and which model(s) disagree",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "uncertain: asks for better photographs and gives safe general care without a product recommendation",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "uncertain: no treatment / prevention text for the unconfirmed candidate and no confidence line",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "uncertain: measured reliability is a statement, not a confirmation",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "feedback form offers the 36 classes",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "feedback submission stored as PENDING with the 'does not change any model' wording",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "feedback list shows the submission as pending (never verified by the API)",
+      "ok": true,
+      "detail": "[\"pending\",\"pending\",\"pending\",\"pending\"]"
+    },
+    {
+      "name": "incorrect unanimous prediction on a real-world photograph is NOT confirmed",
+      "ok": true,
+      "detail": "status=UNCERTAIN"
+    },
+    {
+      "name": "rejected (unsupported crop): no-diagnosis page",
+      "ok": true,
+      "detail": "state=UNSUPPORTED_CROP"
+    },
+    {
+      "name": "rejected (unsupported crop): no model table, evidence, confidence or treatment",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "rejected (non-plant): no-diagnosis page",
+      "ok": true,
+      "detail": "state=NON_PLANT_IMAGE"
+    },
+    {
+      "name": "rejected (non-plant): no model table, evidence, confidence or treatment",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Models page shows the external field evaluation, 95% target stated honestly",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Models page separates selective accuracy from overall accuracy and reports false acceptance / rejection",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no console errors or exceptions",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

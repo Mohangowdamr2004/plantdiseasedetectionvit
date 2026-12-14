@@ -1,0 +1,202 @@
+/*
+  main.css
+  --------
+  Shared design tokens + layout primitives for the landing, about, and
+  capture pages added to AgriVision. Kept as one small stylesheet
+  (rather than a framework) so it's easy to read and defend in a viva.
+
+  Palette is drawn from the subject matter: leaf greens and soil/wheat
+  tones, not a generic SaaS palette. Rust is reserved for warnings/
+  errors only, so it stays meaningful rather than decorative.
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap');
+
+:root {
+  --forest: #1B3327;
+  --leaf: #3F7D58;
+  --leaf-light: #E9F1EA;
+  --wheat: #D8B26B;
+  --parchment: #F3EEE3;
+  --ink: #23261F;
+  --ink-soft: #55584C;
+  --rust: #B4532A;
+  --border: #DAD3C1;
+
+  --serif: 'Fraunces', 'Georgia', serif;
+  --sans: 'Inter', system-ui, -apple-system, sans-serif;
+
+  --max-width: 1080px;
+  --radius: 10px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--sans);
+  color: var(--ink);
+  /* Layered wash instead of a flat parchment fill -- present enough to
+     feel designed, subtle enough to stay out of the way of content. */
+  background:
+    radial-gradient(1200px 640px at 100% -10%, rgba(63, 125, 88, 0.10), transparent 60%),
+    radial-gradient(900px 520px at -8% 105%, rgba(216, 178, 107, 0.18), transparent 55%),
+    var(--parchment);
+  background-attachment: fixed;
+  line-height: 1.55;
+}
+
+img { max-width: 100%; display: block; }
+
+a { color: var(--leaf); }
+
+h1, h2, h3 {
+  font-family: var(--serif);
+  color: var(--forest);
+  line-height: 1.15;
+  margin: 0 0 0.5em;
+}
+
+p { margin: 0 0 1em; color: var(--ink-soft); max-width: 62ch; }
+
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* -- Nav ---------------------------------------------------------- */
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+/* Full-width sticky bar behind .site-nav, via a real wrapper element
+   (not a box-shadow hack) so it can't paint over page content. */
+.site-nav-bar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(243, 238, 227, 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(27, 51, 39, 0.08);
+}
+
+.site-nav .brand {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 1.3rem;
+  color: var(--forest);
+  text-decoration: none;
+}
+
+.site-nav .links {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+}
+
+.site-nav .links a {
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.site-nav .links a:hover { color: var(--leaf); }
+
+/* -- Buttons -------------------------------------------------------*/
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 26px;
+  border-radius: var(--radius);
+  font-weight: 600;
+  font-size: 1rem;
+  text-decoration: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+  font-family: var(--sans);
+  transition: transform 0.12s ease, background 0.12s ease;
+}
+
+.btn:active { transform: translateY(1px); }
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--leaf), #2c5a3e);
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(63, 125, 88, 0.28);
+}
+.btn-primary:hover {
+  background: linear-gradient(135deg, #48936a, #2c5a3e);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(63, 125, 88, 0.34);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--forest);
+  border-color: var(--border);
+}
+.btn-secondary:hover { border-color: var(--leaf); }
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Keep a visible focus ring everywhere; don't strip outline: none. */
+a:focus-visible, button:focus-visible, input:focus-visible {
+  outline: 3px solid var(--wheat);
+  outline-offset: 2px;
+}
+
+/* -- Cards / sections ------------------------------------------------*/
+
+.card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px rgba(27, 51, 39, 0.10);
+  border-color: var(--leaf);
+}
+
+section { padding: 64px 0; }
+
+.eyebrow-note {
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+
+footer {
+  border-top: 1px solid var(--border);
+  padding: 32px 0 48px;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+}
+
+@media (max-width: 720px) {
+  .site-nav .links { gap: 14px; font-size: 0.9rem; }
+  section { padding: 40px 0; }
+}

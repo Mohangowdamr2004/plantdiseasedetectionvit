@@ -1,0 +1,290 @@
+{
+ "created": "2026-11-16",
+ "provenance": "ml/realworld/v6/quality_validation.py: thresholds fitted on v3_val_policy; 'validated' = accuracy gap >= 5 points on v3_dev_test with a bootstrap 95% CI excluding 0 (development data, not independent)",
+ "validated_signals": {
+  "sharpness_hi": {
+   "signal": "sharpness",
+   "direction": "hi",
+   "threshold_fitted_on_val_policy": 4260.9704,
+   "dev_test": {
+    "flagged_share": 0.034,
+    "accuracy_flagged": 0.6282,
+    "accuracy_unflagged": 0.7872,
+    "gap": 0.159,
+    "gap_bootstrap_95ci": [
+     0.0571,
+     0.2702
+    ]
+   }
+  },
+  "clip_plant_lo": {
+   "signal": "clip_plant",
+   "direction": "lo",
+   "threshold_fitted_on_val_policy": 0.8898,
+   "dev_test": {
+    "flagged_share": 0.035,
+    "accuracy_flagged": 0.6203,
+    "accuracy_unflagged": 0.7875,
+    "gap": 0.1673,
+    "gap_bootstrap_95ci": [
+     0.0645,
+     0.2775
+    ]
+   }
+  }
+ },
+ "all_candidates": {
+  "overexposed_fraction_hi": {
+   "threshold_fitted_on_val_policy": 0.5591,
+   "val_policy": {
+    "flagged_share": 0.05,
+    "accuracy_gap": -0.0361
+   },
+   "dev_test": {
+    "flagged_share": 0.058,
+    "accuracy_flagged": 0.9015,
+    "accuracy_unflagged": 0.7743,
+    "gap": -0.1272,
+    "gap_bootstrap_95ci": [
+     -0.1817,
+     -0.072
+    ]
+   },
+   "validated": false
+  },
+  "dark_fraction_hi": {
+   "threshold_fitted_on_val_policy": 0.0544,
+   "val_policy": {
+    "flagged_share": 0.151,
+    "accuracy_gap": 0.0767
+   },
+   "dev_test": {
+    "flagged_share": 0.121,
+    "accuracy_flagged": 0.8102,
+    "accuracy_unflagged": 0.7778,
+    "gap": -0.0324,
+    "gap_bootstrap_95ci": [
+     -0.0817,
+     0.0213
+    ]
+   },
+   "validated": false
+  },
+  "contrast_lo": {
+   "threshold_fitted_on_val_policy": 30.3192,
+   "val_policy": {
+    "flagged_share": 0.05,
+    "accuracy_gap": 0.0563
+   },
+   "dev_test": {
+    "flagged_share": 0.108,
+    "accuracy_flagged": 0.8197,
+    "accuracy_unflagged": 0.7771,
+    "gap": -0.0426,
+    "gap_bootstrap_95ci": [
+     -0.0929,
+     0.0075
+    ]
+   },
+   "validated": false
+  },
+  "foreground_fraction_lo": {
+   "threshold_fitted_on_val_policy": 0.4699,
+   "val_policy": {
+    "flagged_share": 0.2,
+    "accuracy_gap": 0.0132
+   },
+   "dev_test": {
+    "flagged_share": 0.251,
+    "accuracy_flagged": 0.7989,
+    "accuracy_unflagged": 0.7759,
+    "gap": -0.023,
+    "gap_bootstrap_95ci": [
+     -0.0605,
+     0.0169
+    ]
+   },
+   "validated": false
+  },
+  "foreground_fraction_hi": {
+   "threshold_fitted_on_val_policy": 0.6983,
+   "val_policy": {
+    "flagged_share": 0.3,
+    "accuracy_gap": 0.0314
+   },
+   "dev_test": {
+    "flagged_share": 0.264,
+    "accuracy_flagged": 0.7809,
+    "accuracy_unflagged": 0.782,
+    "gap": 0.001,
+    "gap_bootstrap_95ci": [
+     -0.0362,
+     0.0404
+    ]
+   },
+   "validated": false
+  },
+  "background_clutter_hi": {
+   "threshold_fitted_on_val_policy": 55.1754,
+   "val_policy": {
+    "flagged_share": 0.25,
+    "accuracy_gap": -0.012
+   },
+   "dev_test": {
+    "flagged_share": 0.223,
+    "accuracy_flagged": 0.7743,
+    "accuracy_unflagged": 0.7838,
+    "gap": 0.0096,
+    "gap_bootstrap_95ci": [
+     -0.0312,
+     0.0508
+    ]
+   },
+   "validated": false
+  },
+  "n_subjects_hi": {
+   "threshold_fitted_on_val_policy": 3.0,
+   "val_policy": {
+    "flagged_share": 0.057,
+    "accuracy_gap": 0.0224
+   },
+   "dev_test": {
+    "flagged_share": 0.072,
+    "accuracy_flagged": 0.7654,
+    "accuracy_unflagged": 0.783,
+    "gap": 0.0175,
+    "gap_bootstrap_95ci": [
+     -0.0523,
+     0.0831
+    ]
+   },
+   "validated": false
+  },
+  "brightness_lo": {
+   "threshold_fitted_on_val_policy": 79.2545,
+   "val_policy": {
+    "flagged_share": 0.05,
+    "accuracy_gap": 0.0378
+   },
+   "dev_test": {
+    "flagged_share": 0.038,
+    "accuracy_flagged": 0.7011,
+    "accuracy_unflagged": 0.7849,
+    "gap": 0.0838,
+    "gap_bootstrap_95ci": [
+     -0.0092,
+     0.1822
+    ]
+   },
+   "validated": false
+  },
+  "brightness_hi": {
+   "threshold_fitted_on_val_policy": 136.3819,
+   "val_policy": {
+    "flagged_share": 0.3,
+    "accuracy_gap": -0.0147
+   },
+   "dev_test": {
+    "flagged_share": 0.375,
+    "accuracy_flagged": 0.8221,
+    "accuracy_unflagged": 0.7574,
+    "gap": -0.0647,
+    "gap_bootstrap_95ci": [
+     -0.1004,
+     -0.031
+    ]
+   },
+   "validated": false
+  },
+  "sharpness_lo": {
+   "threshold_fitted_on_val_policy": 319.3126,
+   "val_policy": {
+    "flagged_share": 0.05,
+    "accuracy_gap": 0.0194
+   },
+   "dev_test": {
+    "flagged_share": 0.054,
+    "accuracy_flagged": 0.7886,
+    "accuracy_unflagged": 0.7813,
+    "gap": -0.0073,
+    "gap_bootstrap_95ci": [
+     -0.0808,
+     0.0646
+    ]
+   },
+   "validated": false
+  },
+  "sharpness_hi": {
+   "threshold_fitted_on_val_policy": 4260.9704,
+   "val_policy": {
+    "flagged_share": 0.05,
+    "accuracy_gap": 0.0378
+   },
+   "dev_test": {
+    "flagged_share": 0.034,
+    "accuracy_flagged": 0.6282,
+    "accuracy_unflagged": 0.7872,
+    "gap": 0.159,
+    "gap_bootstrap_95ci": [
+     0.0571,
+     0.2702
+    ]
+   },
+   "validated": true
+  },
+  "min_side_lo": {
+   "threshold_fitted_on_val_policy": 427.0,
+   "val_policy": {
+    "flagged_share": 0.295,
+    "accuracy_gap": 0.126
+   },
+   "dev_test": {
+    "flagged_share": 0.31,
+    "accuracy_flagged": 0.786,
+    "accuracy_unflagged": 0.7798,
+    "gap": -0.0063,
+    "gap_bootstrap_95ci": [
+     -0.0431,
+     0.0296
+    ]
+   },
+   "validated": false
+  },
+  "clip_leaf_lo": {
+   "threshold_fitted_on_val_policy": 0.0797,
+   "val_policy": {
+    "flagged_share": 0.151,
+    "accuracy_gap": -0.0748
+   },
+   "dev_test": {
+    "flagged_share": 0.132,
+    "accuracy_flagged": 0.7987,
+    "accuracy_unflagged": 0.7791,
+    "gap": -0.0195,
+    "gap_bootstrap_95ci": [
+     -0.0674,
+     0.0289
+    ]
+   },
+   "validated": false
+  },
+  "clip_plant_lo": {
+   "threshold_fitted_on_val_policy": 0.8898,
+   "val_policy": {
+    "flagged_share": 0.05,
+    "accuracy_gap": 0.0748
+   },
+   "dev_test": {
+    "flagged_share": 0.035,
+    "accuracy_flagged": 0.6203,
+    "accuracy_unflagged": 0.7875,
+    "gap": 0.1673,
+    "gap_bootstrap_95ci": [
+     0.0645,
+     0.2775
+    ]
+   },
+   "validated": true
+  }
+ }
+}

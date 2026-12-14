@@ -1,0 +1,116 @@
+{
+  "model": "vit",
+  "results": [
+    {
+      "name": "validated healthy leaf [vit]: state HEALTHY_PREDICTION, 'Image validated', normal result with confidence",
+      "ok": true,
+      "detail": "state=HEALTHY_PREDICTION h1=Healthy"
+    },
+    {
+      "name": "validated diseased leaf [vit]: state SUPPORTED_PREDICTION with the disease named",
+      "ok": true,
+      "detail": "state=SUPPORTED_PREDICTION h1=Cedar apple rust"
+    },
+    {
+      "name": "accepted predictions are stored in history",
+      "ok": true,
+      "detail": "history 0 -> 2"
+    },
+    {
+      "name": "flowers (5 unrelated photos, test half): at most 1 accepted as a diagnosis, the rest show no diagnosis",
+      "ok": true,
+      "detail": "{\"OUT_OF_DISTRIBUTION\":5}"
+    },
+    {
+      "name": "animals (5 unrelated photos, test half): at most 1 accepted as a diagnosis, the rest show no diagnosis",
+      "ok": true,
+      "detail": "{\"NON_PLANT_IMAGE\":5}"
+    },
+    {
+      "name": "humans (5 unrelated photos, test half): at most 1 accepted as a diagnosis, the rest show no diagnosis",
+      "ok": true,
+      "detail": "{\"NON_PLANT_IMAGE\":5}"
+    },
+    {
+      "name": "buildings (5 unrelated photos, test half): at most 1 accepted as a diagnosis, the rest show no diagnosis",
+      "ok": true,
+      "detail": "{\"NON_PLANT_IMAGE\":5}"
+    },
+    {
+      "name": "ground_soil (5 unrelated photos, test half): at most 1 accepted as a diagnosis, the rest show no diagnosis",
+      "ok": true,
+      "detail": "{\"NON_PLANT_IMAGE\":5}"
+    },
+    {
+      "name": "unfamiliar_leaves (5 unrelated photos, test half): at most 1 accepted as a diagnosis, the rest show no diagnosis",
+      "ok": true,
+      "detail": "{\"UNSUPPORTED_CROP\":5}"
+    },
+    {
+      "name": "overall false acceptance in this browser sample is reported",
+      "ok": true,
+      "detail": "0/30 unrelated photos accepted (0.0%)"
+    },
+    {
+      "name": "at least three DIFFERENT non-accepted state pages were rendered across the categories",
+      "ok": true,
+      "detail": "OUT_OF_DISTRIBUTION, NON_PLANT_IMAGE, UNSUPPORTED_CROP"
+    },
+    {
+      "name": "blurred supported leaf -> LOW_QUALITY_IMAGE, no diagnosis, names the blur",
+      "ok": true,
+      "detail": "state=LOW_QUALITY_IMAGE"
+    },
+    {
+      "name": "low-resolution supported leaf -> LOW_QUALITY_IMAGE with the pixel numbers",
+      "ok": true,
+      "detail": "state=LOW_QUALITY_IMAGE"
+    },
+    {
+      "name": "unreadable file -> 'Image could not be read' (VALIDATION_ERROR), stays on the Detect page",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "'Ask the assistant about photo requirements' opens the assistant and it answers from the cited guidance document",
+      "ok": true,
+      "detail": "Sources (2)"
+    },
+    {
+      "name": "rejected / uncertain images are NOT stored in history",
+      "ok": true,
+      "detail": "history stayed 2 -> 2"
+    },
+    {
+      "name": "rejected-image page has no horizontal scroll at 375 px",
+      "ok": true,
+      "detail": "overflow=0px state=NON_PLANT_IMAGE"
+    },
+    {
+      "name": "console: no uncaught exceptions or console.error during the run",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "outcomes": {
+    "flowers": {
+      "OUT_OF_DISTRIBUTION": 5
+    },
+    "animals": {
+      "NON_PLANT_IMAGE": 5
+    },
+    "humans": {
+      "NON_PLANT_IMAGE": 5
+    },
+    "buildings": {
+      "NON_PLANT_IMAGE": 5
+    },
+    "ground_soil": {
+      "NON_PLANT_IMAGE": 5
+    },
+    "unfamiliar_leaves": {
+      "UNSUPPORTED_CROP": 5
+    }
+  },
+  "consoleErrors": []
+}

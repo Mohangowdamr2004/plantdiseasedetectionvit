@@ -1,0 +1,161 @@
+{
+  "pass": 31,
+  "total": 31,
+  "results": [
+    {
+      "name": "existing navigation preserved",
+      "ok": true,
+      "detail": "Home|Detect|Camera|Models|Assistant|History|About"
+    },
+    {
+      "name": "camera page also offers the evidence-checked analysis mode",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "single-model mode is the default and unchanged",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "v3 confirmed disease: lands on /analysis with the disease named",
+      "ok": true,
+      "detail": "status=CONFIRMED h1=Leaf scorch; offline choice said Strawberry___Leaf_scorch"
+    },
+    {
+      "name": "v3 confirmed: crop and prediction confidence shown, confidence not called accuracy",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "v3 confirmed: comparison lists ViT-B/16, MobileNetV2 and Custom CNN with checkpoint hashes",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "v3 confirmed: cited knowledge-base passages with source file and section",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "v3 confirmed: symptoms, treatment, prevention present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "v3 confirmed: heatmap shown when requested",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "v3 confirmed: accuracy notions kept apart and development vs locked results separated",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "v3 confirmed: no claim of reference-photograph verification (index disabled for v3)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "v3 confirmed result is saved to history",
+      "ok": true,
+      "detail": "history 0 -> 1"
+    },
+    {
+      "name": "v3 confirmed healthy: status CONFIRMED and presented as healthy",
+      "ok": true,
+      "detail": "status=CONFIRMED h1=Healthy; offline Raspberry___healthy"
+    },
+    {
+      "name": "mobile 390px: analysis page has no horizontal page scroll",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "uncertain (low confidence): 'Not confirmed', no diagnosis, no disease heading",
+      "ok": true,
+      "detail": "status=UNCERTAIN h1=Not confirmed"
+    },
+    {
+      "name": "uncertain (low confidence): the reason is explained to the user",
+      "ok": true,
+      "detail": "Why Plantify did not confirm a diagnosis The evidence below is shown so you can see what was checked. Model comparison three trained models  Each model looked at your photo independently. \"Prediction confidence\" is that model's score for its own top class on this"
+    },
+    {
+      "name": "uncertain (low confidence): no treatment / prevention text, no confidence line, safe care without a product recommendation",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "feedback form offers the 36 classes",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "feedback submission stored as PENDING with the 'does not change any model' wording",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "gate veto (crop): bean leaf predicted as 'Pepper,_bell___Bacterial_spot' at 0.97: 'Not confirmed', no diagnosis, no disease heading",
+      "ok": true,
+      "detail": "status=UNCERTAIN h1=Not confirmed"
+    },
+    {
+      "name": "gate veto (crop): bean leaf predicted as 'Pepper,_bell___Bacterial_spot' at 0.97: the reason is explained to the user",
+      "ok": true,
+      "detail": "Why Plantify did not confirm a diagnosis The evidence below is shown so you can see what was checked. Model comparison three trained models  Each model looked at your photo independently. \"Prediction confidence\" is that model's score for its own top class on this"
+    },
+    {
+      "name": "gate veto (crop): bean leaf predicted as 'Pepper,_bell___Bacterial_spot' at 0.97: no treatment / prevention text, no confidence line, safe care without a product recommendation",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "gate veto (similarity): 'Apple___Cedar_apple_rust' at 0.97: 'Not confirmed', no diagnosis, no disease heading",
+      "ok": true,
+      "detail": "status=UNCERTAIN h1=Not confirmed"
+    },
+    {
+      "name": "gate veto (similarity): 'Apple___Cedar_apple_rust' at 0.97: the reason is explained to the user",
+      "ok": true,
+      "detail": "Why Plantify did not confirm a diagnosis The evidence below is shown so you can see what was checked. Model comparison three trained models  Each model looked at your photo independently. \"Prediction confidence\" is that model's score for its own top class on this"
+    },
+    {
+      "name": "gate veto (similarity): 'Apple___Cedar_apple_rust' at 0.97: no treatment / prevention text, no confidence line, safe care without a product recommendation",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "rejected (non-plant): no-diagnosis page",
+      "ok": true,
+      "detail": "state=NON_PLANT_IMAGE"
+    },
+    {
+      "name": "rejected (non-plant): no model table, evidence, confidence or treatment",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "single-model ViT v3 from the browser returns a real, labelled result",
+      "ok": true,
+      "detail": "Plantify Home Detect Camera Models Assistant History About  ← Analyse another leaf · Use the camera  Disease detected Leaf scorch  Crop: Strawberry  Prediction "
+    },
+    {
+      "name": "Models page shows the external field evaluation, target stated honestly",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Models page separates selective accuracy from overall accuracy and reports false acceptance / rejection",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no console errors or exceptions",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

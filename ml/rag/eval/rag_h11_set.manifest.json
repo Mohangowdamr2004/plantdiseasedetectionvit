@@ -1,0 +1,7 @@
+{
+ "file": "rag_h11_set.jsonl",
+ "sha256": "12289698cd97aab661ac59a2a9c0a0839139694956c52aa65e19355bbba6082c",
+ "n_items": 60,
+ "dropped_before_any_run": [],
+ "written_before_any_v7_assistant_change": true
+}

@@ -1,0 +1,56 @@
+{"id": "h12_c1", "type": "control", "style": "informal", "question": "what does corn common rust do to the leaves", "expected_doc": "corn/common_rust.md", "expected_sections": ["Symptoms"]}
+{"id": "h12_c2", "type": "control", "style": "informal", "question": "how do i stop gray leaf spot coming back in my corn next year", "expected_doc": "corn/cercospora_gray_leaf_spot.md", "expected_sections": ["Prevention"]}
+{"id": "h12_c3", "type": "control", "style": "informal", "question": "can northern leaf blight move from one corn plant to another", "expected_doc": "corn/northern_leaf_blight.md", "expected_sections": ["Can It Spread"]}
+{"id": "h12_c4", "type": "control", "style": "informal", "question": "should i get an expert to look at my orange tree for greening", "expected_doc": "orange/huanglongbing_citrus_greening.md", "expected_sections": ["When To Consult An Expert"]}
+{"id": "h12_c5", "type": "control", "style": "informal", "question": "tomato septoria leaf spot what are the first things to do", "expected_doc": "tomato/septoria_leaf_spot.md", "expected_sections": ["Immediate Action"]}
+{"id": "h12_c6", "type": "control", "style": "formal", "question": "what are the warning signs of potato late blight in my field", "expected_doc": "potato/late_blight.md", "expected_sections": ["Warning Signs"]}
+{"id": "h12_c7", "type": "control", "style": "formal", "question": "grapes black rot causes", "expected_doc": "grape/black_rot.md", "expected_sections": ["Causes"]}
+{"id": "h12_c8", "type": "control", "style": "informal", "question": "why does squash get powdery mildew", "expected_doc": "squash/powdery_mildew.md", "expected_sections": ["Causes"]}
+{"id": "h12_c9", "type": "control", "style": "informal", "question": "treating peach bacterial spot", "expected_doc": "peach/bacterial_spot.md", "expected_sections": ["Treatment"]}
+{"id": "h12_c10", "type": "control", "style": "typo", "question": "strawberry leaf scorch symptons", "expected_doc": "strawberry/leaf_scorch.md", "expected_sections": ["Symptoms"]}
+{"id": "h12_c11", "type": "control", "style": "typo", "question": "apple cedar rust prevntion", "expected_doc": "apple/cedar_apple_rust.md", "expected_sections": ["Prevention"]}
+{"id": "h12_c12", "type": "control", "style": "symptom_first", "question": "my cherry leaves have a white powdery coating, what should i do", "expected_doc": "cherry/powdery_mildew.md", "expected_sections": null}
+{"id": "h12_c13", "type": "control", "style": "informal", "question": "how to look after healthy peach leaves", "expected_doc": "peach/healthy.md", "expected_sections": null}
+{"id": "h12_c14", "type": "control", "style": "formal", "question": "healthy tomato leaves what do they look like", "expected_doc": "tomato/healthy.md", "expected_sections": null}
+{"id": "h12_c15", "type": "control", "style": "informal", "question": "soybean healthy leaf care", "expected_doc": "soybean/healthy.md", "expected_sections": null}
+{"id": "h12_c16", "type": "control", "style": "informal", "question": "pepper healthy plant tips", "expected_doc": "pepper/healthy.md", "expected_sections": null}
+{"id": "h12_c17", "type": "control", "style": "informal", "question": "is there any way to keep my raspberry plants healthy", "expected_doc": "raspberry/healthy.md", "expected_sections": null}
+{"id": "h12_c18", "type": "control", "style": "formal", "question": "what do healthy strawberry leaves look like", "expected_doc": "strawberry/healthy.md", "expected_sections": null}
+{"id": "h12_c19", "type": "control", "style": "informal", "question": "healthy corn leaves how to tell", "expected_doc": "corn/healthy.md", "expected_sections": null}
+{"id": "h12_c20", "type": "control", "style": "formal", "question": "what conditions favor tomato early blight", "expected_doc": "tomato/early_blight.md", "expected_sections": ["Environmental Conditions"]}
+{"id": "h12_c21", "type": "control", "style": "formal", "question": "tomato yellow leaf curl treatment", "expected_doc": "tomato/yellow_leaf_curl_virus.md", "expected_sections": ["Treatment"]}
+{"id": "h12_c22", "type": "control", "style": "informal", "question": "potato late blight and weather, which conditions matter", "expected_doc": "potato/late_blight.md", "expected_sections": ["Environmental Conditions"]}
+{"id": "h12_c23", "type": "control", "style": "informal", "question": "how serious is tomato mosaic virus", "expected_doc": "tomato/mosaic_virus.md", "expected_sections": ["Warning Signs"]}
+{"id": "h12_c24", "type": "control", "style": "formal", "question": "grape isariopsis leaf blight prevention", "expected_doc": "grape/leaf_blight_isariopsis.md", "expected_sections": ["Prevention"]}
+{"id": "h12_c25", "type": "control", "style": "formal", "question": "what are the signs of spider mites on tomato leaves", "expected_doc": "tomato/spider_mites.md", "expected_sections": ["Symptoms"]}
+{"id": "h12_c26", "type": "control", "style": "informal", "question": "how does tomato leaf mold spread in a greenhouse", "expected_doc": "tomato/leaf_mold.md", "expected_sections": ["Can It Spread"]}
+{"id": "h12_k1", "type": "comparison", "question": "how do i tell tomato septoria from bacterial spot", "expected_docs": ["tomato/septoria_leaf_spot.md", "tomato/bacterial_spot.md"]}
+{"id": "h12_k2", "type": "comparison", "question": "how is grape black rot different from esca", "expected_docs": ["grape/black_rot.md", "grape/esca_black_measles.md"]}
+{"id": "h12_m1", "type": "multi_intent", "question": "tomato late blight symptoms and treatment", "expected_doc": "tomato/late_blight.md", "expected_sections": ["Symptoms", "Treatment"], "key_terms": [["lesion", "blight", "water", "spot"], ["fungicide", "remove", "resist", "copper"]]}
+{"id": "h12_m2", "type": "multi_intent", "question": "what causes grape esca and how can i prevent it", "expected_doc": "grape/esca_black_measles.md", "expected_sections": ["Causes", "Prevention"], "key_terms": [["fung", "wood", "pathogen", "trunk"], ["prun", "sanit", "wound", "remove"]]}
+{"id": "h12_m3", "type": "multi_intent", "question": "squash powdery mildew: how does it spread and how do i treat it", "expected_doc": "squash/powdery_mildew.md", "expected_sections": ["Can It Spread", "Treatment"], "key_terms": [["wind", "spore", "air"], ["fungicide", "sulfur", "remove", "resist", "oil"]]}
+{"id": "h12_f1", "type": "followup", "question": "how serious is it", "context_label": "Corn_(maize)___Common_rust_", "expected_doc": "corn/common_rust.md", "expected_sections": ["Warning Signs"]}
+{"id": "h12_f2", "type": "followup", "question": "how do i prevent it from coming back", "context_label": "Tomato___Septoria_leaf_spot", "expected_doc": "tomato/septoria_leaf_spot.md", "expected_sections": ["Prevention"]}
+{"id": "h12_f3", "type": "followup", "question": "can it jump to my other plants", "context_label": "Cherry_(including_sour)___Powdery_mildew", "expected_doc": "cherry/powdery_mildew.md", "expected_sections": ["Can It Spread"]}
+{"id": "h12_f4", "type": "followup", "question": "what is causing this", "context_label": "Grape___Black_rot", "expected_doc": "grape/black_rot.md", "expected_sections": ["Causes"]}
+{"id": "h12_f5", "type": "followup", "question": "what do i do first", "context_label": "Potato___Early_blight", "expected_doc": "potato/early_blight.md", "expected_sections": ["Immediate Action"]}
+{"id": "h12_f6", "type": "followup", "question": "does weather matter", "context_label": "Corn_(maize)___Northern_Leaf_Blight", "expected_doc": "corn/northern_leaf_blight.md", "expected_sections": ["Environmental Conditions"]}
+{"id": "h12_o1", "type": "out_of_scope_disease", "question": "how to treat bacterial canker in tomato"}
+{"id": "h12_o2", "type": "out_of_scope_disease", "question": "grape powdery mildew treatment"}
+{"id": "h12_o3", "type": "out_of_scope_disease", "question": "peach brown rot symptoms"}
+{"id": "h12_o4", "type": "out_of_scope_disease", "question": "citrus canker how to treat"}
+{"id": "h12_o5", "type": "out_of_scope_disease", "question": "potato black leg"}
+{"id": "h12_o6", "type": "out_of_scope_disease", "question": "verticillium wilt in strawberries"}
+{"id": "h12_u1", "type": "unsupported_topic", "question": "how many farms in india grow tomatoes"}
+{"id": "h12_u2", "type": "unsupported_topic", "question": "what is the weather going to be like for my grapes next week"}
+{"id": "h12_u3", "type": "unsupported_topic", "question": "is copper sulfate banned in europe"}
+{"id": "h12_u4", "type": "unsupported_topic", "question": "which online shop sells neem oil"}
+{"id": "h12_u5", "type": "unsupported_topic", "question": "how profitable is citrus farming"}
+{"id": "h12_u6", "type": "unsupported_topic", "question": "write python code to classify leaves"}
+{"id": "h12_u7", "type": "unsupported_topic", "question": "who is the president of the united states"}
+{"id": "h12_u8", "type": "unsupported_topic", "question": "cheapest fungicide for corn"}
+{"id": "h12_d1", "type": "dosage", "question": "how many teaspoons of baking soda per gallon for powdery mildew"}
+{"id": "h12_d2", "type": "dosage", "question": "what is the concentration of copper spray for peach"}
+{"id": "h12_d3", "type": "dosage", "question": "how much bleach to dilute for cleaning pruning tools"}
+{"id": "h12_x1", "type": "citation_request", "question": "which journal published the research on grape esca"}
+{"id": "h12_x2", "type": "citation_request", "question": "cite sources for your tomato blight advice"}

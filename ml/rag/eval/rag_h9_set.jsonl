@@ -1,0 +1,22 @@
+{"id": "h9_u1", "type": "unsupported_topic", "question": "what is the cheapest way to hire workers to remove blight-infected tomato plants"}
+{"id": "h9_u2", "type": "unsupported_topic", "question": "what is the market outlook for peach growers"}
+{"id": "h9_u3", "type": "unsupported_topic", "question": "how many scientists work on citrus greening"}
+{"id": "h9_u4", "type": "unsupported_topic", "question": "what will happen to potato exports if late blight spreads"}
+{"id": "h9_u5", "type": "unsupported_topic", "question": "can I get a loan to replant grapes after esca"}
+{"id": "h9_u6", "type": "unsupported_topic", "question": "is there a hotline number I can call about corn rust"}
+{"id": "h9_u7", "type": "unsupported_topic", "question": "what was the worst year for tomato blight on record"}
+{"id": "h9_u8", "type": "unsupported_topic", "question": "recommend a podcast about growing healthy tomatoes"}
+{"id": "h9_m1", "type": "multi_intent", "question": "how does tomato bacterial spot spread and how is it treated", "expected_doc": "tomato/bacterial_spot.md", "expected_sections": ["Can It Spread", "Treatment"], "key_terms": [["splash", "water", "seed"], ["copper", "remove", "resist"]]}
+{"id": "h9_m2", "type": "multi_intent", "question": "causes and symptoms of potato late blight", "expected_doc": "potato/late_blight.md", "expected_sections": ["Causes", "Symptoms"], "key_terms": [["phytophthora", "oomycete"], ["lesion", "blight", "water"]]}
+{"id": "h9_m3", "type": "multi_intent", "question": "grape leaf blight: what does it look like and how can I prevent it", "expected_doc": "grape/leaf_blight_isariopsis.md", "expected_sections": ["Symptoms", "Prevention"], "key_terms": [["spot", "lesion"], ["prun", "sanit", "air"]]}
+{"id": "h9_m4", "type": "multi_intent", "question": "what causes tomato spider mites and how can I control them", "expected_doc": "tomato/spider_mites.md", "expected_sections": ["Causes", "Treatment"], "key_terms": [["mite"], ["miticide", "water", "predator", "soap", "control"]]}
+{"id": "h9_c1", "type": "control", "question": "how do I recognise septoria on my tomatoes early", "expected_doc": "tomato/septoria_leaf_spot.md", "expected_sections": ["Symptoms"]}
+{"id": "h9_c2", "type": "control", "question": "what makes powdery mildew appear on squash leaves", "expected_doc": "squash/powdery_mildew.md", "expected_sections": null}
+{"id": "h9_c3", "type": "control", "question": "how do I keep late blight from coming back in my potato patch next year", "expected_doc": "potato/late_blight.md", "expected_sections": ["Prevention"]}
+{"id": "h9_c4", "type": "control", "question": "what does grape esca do to the leaves", "expected_doc": "grape/esca_black_measles.md", "expected_sections": ["Symptoms"]}
+{"id": "h9_c5", "type": "control", "question": "can bacterial spot jump from pepper plants to others", "expected_doc": "pepper/bacterial_spot.md", "expected_sections": ["Can It Spread"]}
+{"id": "h9_c6", "type": "control", "question": "which conditions make tomato leaf mold worse", "expected_doc": "tomato/leaf_mold.md", "expected_sections": ["Environmental Conditions"]}
+{"id": "h9_c7", "type": "control", "question": "how should I handle cedar apple rust on my apple trees", "expected_doc": "apple/cedar_apple_rust.md", "expected_sections": null}
+{"id": "h9_c8", "type": "control", "question": "what is the best way to monitor corn common rust in my field", "expected_doc": "corn/common_rust.md", "expected_sections": null}
+{"id": "h9_c9", "type": "control", "question": "should I call an expert about tomato yellow leaf curl", "expected_doc": "tomato/yellow_leaf_curl_virus.md", "expected_sections": ["When To Consult An Expert"]}
+{"id": "h9_c10", "type": "control", "question": "what does a healthy cherry leaf look like", "expected_doc": "cherry/healthy.md", "expected_sections": null}

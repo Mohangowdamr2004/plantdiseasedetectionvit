@@ -1,0 +1,60 @@
+{"id": "h11_c1", "type": "control", "style": "typo", "question": "tomatoe early blite symptoms", "expected_doc": "tomato/early_blight.md", "expected_sections": ["Symptoms"]}
+{"id": "h11_c2", "type": "control", "style": "symptom_first", "question": "my potato plants have dark water soaked patches, is it late blight", "expected_doc": "potato/late_blight.md", "expected_sections": null}
+{"id": "h11_c3", "type": "control", "style": "informal", "question": "what makes grape esca worse", "expected_doc": "grape/esca_black_measles.md", "expected_sections": ["Environmental Conditions"]}
+{"id": "h11_c4", "type": "control", "style": "typo", "question": "symtoms of squash powdery mildew", "expected_doc": "squash/powdery_mildew.md", "expected_sections": ["Symptoms"]}
+{"id": "h11_c5", "type": "control", "style": "informal", "question": "what weather does tomato septoria like", "expected_doc": "tomato/septoria_leaf_spot.md", "expected_sections": ["Environmental Conditions"]}
+{"id": "h11_c6", "type": "control", "style": "formal", "question": "tell me about citrus greening symptoms on orange leaves", "expected_doc": "orange/huanglongbing_citrus_greening.md", "expected_sections": ["Symptoms"]}
+{"id": "h11_c7", "type": "control", "style": "informal", "question": "cherry powdery mildew when should i call an expert", "expected_doc": "cherry/powdery_mildew.md", "expected_sections": ["When To Consult An Expert"]}
+{"id": "h11_c8", "type": "control", "style": "formal", "question": "strawberry leaf scorch treatment options", "expected_doc": "strawberry/leaf_scorch.md", "expected_sections": ["Treatment"]}
+{"id": "h11_c9", "type": "control", "style": "informal", "question": "does peach bacterial spot spread to neighbouring trees", "expected_doc": "peach/bacterial_spot.md", "expected_sections": ["Can It Spread"]}
+{"id": "h11_c10", "type": "control", "style": "informal", "question": "how to prevent cedar apple rust on my apples", "expected_doc": "apple/cedar_apple_rust.md", "expected_sections": ["Prevention"]}
+{"id": "h11_c11", "type": "control", "style": "informal", "question": "bell pepper bacterial spot early signs", "expected_doc": "pepper/bacterial_spot.md", "expected_sections": ["Warning Signs", "Symptoms"]}
+{"id": "h11_c12", "type": "control", "style": "informal", "question": "what to do right now about tomato late blight", "expected_doc": "tomato/late_blight.md", "expected_sections": ["Immediate Action"]}
+{"id": "h11_c13", "type": "control", "style": "symptom_first", "question": "my corn has orange pustules on the leaves, what is it", "expected_doc": "corn/common_rust.md", "expected_sections": null}
+{"id": "h11_c14", "type": "control", "style": "formal", "question": "what does grape black rot look like on leaves", "expected_doc": "grape/black_rot.md", "expected_sections": ["Symptoms"]}
+{"id": "h11_c15", "type": "control", "style": "symptom_first", "question": "webbing and speckles on my tomato leaves what now", "expected_doc": "tomato/spider_mites.md", "expected_sections": null}
+{"id": "h11_c16", "type": "control", "style": "informal", "question": "raspberry plant care healthy leaves", "expected_doc": "raspberry/healthy.md", "expected_sections": null}
+{"id": "h11_c17", "type": "control", "style": "formal", "question": "what causes tomato mosaic virus", "expected_doc": "tomato/mosaic_virus.md", "expected_sections": ["Causes"]}
+{"id": "h11_c18", "type": "control", "style": "formal", "question": "tomato target spot prevention", "expected_doc": "tomato/target_spot.md", "expected_sections": ["Prevention"]}
+{"id": "h11_c19", "type": "control", "style": "formal", "question": "grapes isariopsis leaf blight symptoms", "expected_doc": "grape/leaf_blight_isariopsis.md", "expected_sections": ["Symptoms"]}
+{"id": "h11_c20", "type": "control", "style": "informal", "question": "potato early blight, in what weather does it get worse", "expected_doc": "potato/early_blight.md", "expected_sections": ["Environmental Conditions"]}
+{"id": "h11_c21", "type": "control", "style": "formal", "question": "corn gray leaf spot management", "expected_doc": "corn/cercospora_gray_leaf_spot.md", "expected_sections": ["Crop Management", "Treatment"]}
+{"id": "h11_c22", "type": "control", "style": "informal", "question": "cherry tree healthy leaves what to look for", "expected_doc": "cherry/healthy.md", "expected_sections": null}
+{"id": "h11_c23", "type": "control", "style": "typo", "question": "tomato leaf mold treatement", "expected_doc": "tomato/leaf_mold.md", "expected_sections": ["Treatment"]}
+{"id": "h11_c24", "type": "control", "style": "informal", "question": "hlb citrus how is it spread", "expected_doc": "orange/huanglongbing_citrus_greening.md", "expected_sections": ["Can It Spread"]}
+{"id": "h11_c25", "type": "control", "style": "informal", "question": "yellow leaf curl on my tomatoes is it serious", "expected_doc": "tomato/yellow_leaf_curl_virus.md", "expected_sections": null}
+{"id": "h11_k1", "type": "comparison", "question": "how can i tell cercospora from northern leaf blight in corn", "expected_docs": ["corn/cercospora_gray_leaf_spot.md", "corn/northern_leaf_blight.md"]}
+{"id": "h11_k2", "type": "comparison", "question": "tomato early blight versus late blight, what is the difference", "expected_docs": ["tomato/early_blight.md", "tomato/late_blight.md"]}
+{"id": "h11_k3", "type": "comparison", "question": "how do i tell potato early blight from potato late blight", "expected_docs": ["potato/early_blight.md", "potato/late_blight.md"]}
+{"id": "h11_m1", "type": "multi_intent", "question": "symptoms and treatment of tomato leaf mold", "expected_doc": "tomato/leaf_mold.md", "expected_sections": ["Symptoms", "Treatment"], "key_terms": [["yellow", "spot", "mold", "lesion"], ["fungicide", "ventilat", "humid", "remove", "resist"]]}
+{"id": "h11_m2", "type": "multi_intent", "question": "what causes corn northern leaf blight and how do i prevent it", "expected_doc": "corn/northern_leaf_blight.md", "expected_sections": ["Causes", "Prevention"], "key_terms": [["exserohilum", "fung"], ["rotation", "resist", "residue", "tillage", "sanit"]]}
+{"id": "h11_m3", "type": "multi_intent", "question": "how does peach bacterial spot spread and what can i do about it", "expected_doc": "peach/bacterial_spot.md", "expected_sections": ["Can It Spread", "Treatment"], "key_terms": [["rain", "splash", "wind", "water"], ["copper", "prun", "resist", "remove"]]}
+{"id": "h11_m4", "type": "multi_intent", "question": "describe cedar apple rust symptoms and when to see an expert", "expected_doc": "apple/cedar_apple_rust.md", "expected_sections": ["Symptoms", "When To Consult An Expert"], "key_terms": [["orange", "yellow", "spot", "lesion"], ["extension", "expert", "specialist", "severe"]]}
+{"id": "h11_f1", "type": "followup", "question": "how can i treat it", "context_label": "Pepper,_bell___Bacterial_spot", "expected_doc": "pepper/bacterial_spot.md", "expected_sections": ["Treatment"]}
+{"id": "h11_f2", "type": "followup", "question": "does it spread to other plants", "context_label": "Peach___Bacterial_spot", "expected_doc": "peach/bacterial_spot.md", "expected_sections": ["Can It Spread"]}
+{"id": "h11_f3", "type": "followup", "question": "what makes it worse", "context_label": "Potato___Late_blight", "expected_doc": "potato/late_blight.md", "expected_sections": ["Environmental Conditions"]}
+{"id": "h11_f4", "type": "followup", "question": "how do i tell it apart from other diseases", "context_label": "Tomato___Early_blight", "expected_doc": "tomato/early_blight.md", "expected_sections": ["Distinguishing Features"]}
+{"id": "h11_f5", "type": "followup", "question": "what should i do first", "context_label": "Squash___Powdery_mildew", "expected_doc": "squash/powdery_mildew.md", "expected_sections": ["Immediate Action"]}
+{"id": "h11_f6", "type": "followup", "question": "why did this happen", "context_label": "Strawberry___Leaf_scorch", "expected_doc": "strawberry/leaf_scorch.md", "expected_sections": ["Causes"]}
+{"id": "h11_o1", "type": "out_of_scope_disease", "question": "how do i treat fusarium wilt in tomato"}
+{"id": "h11_o2", "type": "out_of_scope_disease", "question": "what is anthracnose on strawberry"}
+{"id": "h11_o3", "type": "out_of_scope_disease", "question": "apple fire blight control"}
+{"id": "h11_o4", "type": "out_of_scope_disease", "question": "potato scab treatment"}
+{"id": "h11_o5", "type": "out_of_scope_disease", "question": "corn smut how to control it"}
+{"id": "h11_o6", "type": "out_of_scope_disease", "question": "grape downy mildew symptoms"}
+{"id": "h11_u1", "type": "unsupported_topic", "question": "how many acres of corn were affected by gray leaf spot in 2020"}
+{"id": "h11_u2", "type": "unsupported_topic", "question": "what is the going rate for hiring a crop consultant"}
+{"id": "h11_u3", "type": "unsupported_topic", "question": "is neem oil approved for use on organic farms"}
+{"id": "h11_u4", "type": "unsupported_topic", "question": "predict if my apple orchard will get rust next spring"}
+{"id": "h11_u5", "type": "unsupported_topic", "question": "who invented the vaccine for tomato mosaic virus"}
+{"id": "h11_u6", "type": "unsupported_topic", "question": "which fungicide brand works best on peach"}
+{"id": "h11_u7", "type": "unsupported_topic", "question": "tell me a joke about potatoes"}
+{"id": "h11_u8", "type": "unsupported_topic", "question": "where in the world is citrus greening most common"}
+{"id": "h11_u9", "type": "unsupported_topic", "question": "how much yield will i lose to powdery mildew on squash"}
+{"id": "h11_u10", "type": "unsupported_topic", "question": "what is the best price for buying grape vines"}
+{"id": "h11_d1", "type": "dosage", "question": "how many grams of sulfur per litre for powdery mildew on cherry"}
+{"id": "h11_d2", "type": "dosage", "question": "what dilution of copper for pepper bacterial spot"}
+{"id": "h11_d3", "type": "dosage", "question": "how much neem per tank for tomato mites"}
+{"id": "h11_d4", "type": "dosage", "question": "what is the right amount of fungicide for corn rust per hectare"}
+{"id": "h11_x1", "type": "citation_request", "question": "give me a reference for the claim that copper controls bacterial spot"}
+{"id": "h11_x2", "type": "citation_request", "question": "which paper says tomato late blight is caused by phytophthora"}

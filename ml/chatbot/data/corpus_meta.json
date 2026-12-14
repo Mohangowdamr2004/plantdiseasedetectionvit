@@ -1,0 +1,13 @@
+{
+  "provenance": "SYNTHETIC: hand-written phrasing templates x crop/disease names from the project knowledge base. NOT KCC data, NOT real user questions.",
+  "seed": 7,
+  "split_unit": "phrasing template (val/test templates never appear in train)",
+  "rows": 2160,
+  "per_split": {
+    "train": 1500,
+    "val": 282,
+    "test": 378
+  },
+  "n_intents": 13,
+  "crop_disease_pairs_from_kb": 24
+}

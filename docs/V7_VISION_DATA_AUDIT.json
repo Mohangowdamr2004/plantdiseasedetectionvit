@@ -1,0 +1,123 @@
+{
+ "roles": [
+  {
+   "role": "controlled_train",
+   "photographs": 9971,
+   "eligible": 0,
+   "why_not": "laboratory-style training photographs"
+  },
+  {
+   "role": "train",
+   "photographs": 8591,
+   "eligible": 0,
+   "why_not": "training photographs"
+  },
+  {
+   "role": "excluded_excluded",
+   "photographs": 3202,
+   "eligible": 0,
+   "why_not": "excluded from training because it is a duplicate / near-duplicate of a development image, or its label is unverified or in conflict: leakage or no verified label"
+  },
+  {
+   "role": "locked_test",
+   "photographs": 2555,
+   "eligible": 0,
+   "why_not": "the sealed real-world set; opened once on 2026-11-15 and CONSUMED: it may not be reused for any evaluation"
+  },
+  {
+   "role": "dev_test",
+   "photographs": 2263,
+   "eligible": 0,
+   "why_not": "development test set: it influenced decisions (documented as NOT untouched)"
+  },
+  {
+   "role": "val_policy",
+   "photographs": 1135,
+   "eligible": 0,
+   "why_not": "used to select models, calibration or thresholds (development)"
+  },
+  {
+   "role": "excluded_family_overflow",
+   "photographs": 679,
+   "eligible": 0,
+   "why_not": "excluded from training because it is a duplicate / near-duplicate of a development image, or its label is unverified or in conflict: leakage or no verified label"
+  },
+  {
+   "role": "val_model",
+   "photographs": 645,
+   "eligible": 0,
+   "why_not": "used to select models, calibration or thresholds (development)"
+  },
+  {
+   "role": "excluded_exact_duplicate_across_roles",
+   "photographs": 599,
+   "eligible": 0,
+   "why_not": "excluded from training because it is a duplicate / near-duplicate of a development image, or its label is unverified or in conflict: leakage or no verified label"
+  },
+  {
+   "role": "excluded_near_duplicate_of_field",
+   "photographs": 469,
+   "eligible": 0,
+   "why_not": "excluded from training because it is a duplicate / near-duplicate of a development image, or its label is unverified or in conflict: leakage or no verified label"
+  },
+  {
+   "role": "excluded_near_duplicate_across_roles",
+   "photographs": 457,
+   "eligible": 0,
+   "why_not": "excluded from training because it is a duplicate / near-duplicate of a development image, or its label is unverified or in conflict: leakage or no verified label"
+  },
+  {
+   "role": "excluded_controlled_copy",
+   "photographs": 319,
+   "eligible": 0,
+   "why_not": "excluded from training because it is a duplicate / near-duplicate of a development image, or its label is unverified or in conflict: leakage or no verified label"
+  },
+  {
+   "role": "excluded_label_unverified_review",
+   "photographs": 132,
+   "eligible": 0,
+   "why_not": "excluded from training because it is a duplicate / near-duplicate of a development image, or its label is unverified or in conflict: leakage or no verified label"
+  },
+  {
+   "role": "excluded_uncertain_provenance",
+   "photographs": 126,
+   "eligible": 0,
+   "why_not": "excluded from training because it is a duplicate / near-duplicate of a development image, or its label is unverified or in conflict: leakage or no verified label"
+  },
+  {
+   "role": "excluded_label_conflict",
+   "photographs": 85,
+   "eligible": 0,
+   "why_not": "excluded from training because it is a duplicate / near-duplicate of a development image, or its label is unverified or in conflict: leakage or no verified label"
+  },
+  {
+   "role": "excluded_near_duplicate_of_plantvillage",
+   "photographs": 10,
+   "eligible": 0,
+   "why_not": "excluded from training because it is a duplicate / near-duplicate of a development image, or its label is unverified or in conflict: leakage or no verified label"
+  },
+  {
+   "role": "excluded_near_duplicate_of_eval",
+   "photographs": 3,
+   "eligible": 0,
+   "why_not": "excluded from training because it is a duplicate / near-duplicate of a development image, or its label is unverified or in conflict: leakage or no verified label"
+  }
+ ],
+ "expert_collection": {
+  "manifest_rows": 0,
+  "classes_with_any_photograph": 0,
+  "classes_total": 36,
+  "required_per_class": 60,
+  "required_farms_per_class": 2,
+  "required_total": 2160,
+  "image_files": 0
+ },
+ "unsupported_crop_set": {
+  "photographs": 2072,
+  "eligible": 0,
+  "why_not": "public-dataset photographs of crops Plantify does not cover, used to develop and check the unsupported-crop gate; labels are the datasets' own, not expert-verified for this purpose"
+ },
+ "eligible_total": 0,
+ "needed_for_a_claim": 200,
+ "verdict": "INSUFFICIENT_DATA"
+}

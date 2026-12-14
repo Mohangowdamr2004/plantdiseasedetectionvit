@@ -1,0 +1,352 @@
+/*
+  theme.css
+  ---------
+  A thin AgriVision skin layered on top of Dashmix's default (generic,
+  blue) admin-template look. Loaded after dashmix.min.css on every
+  screen in the logged-in flow (dashboard, sign in, sign up) so the
+  whole app reads as one product instead of a template with a logo
+  swapped in.
+*/
+
+:root {
+  --av-forest: #14261c;
+  --av-leaf: #2f7d4f;
+  --av-leaf-dark: #1f5c3a;
+  --av-leaf-light: #eaf3ec;
+  --av-wheat: #d8b26b;
+
+  /* Retint Bootstrap's primary color from Dashmix's default blue to
+     an agricultural green -- every btn-primary, link, badge, focus
+     ring, etc. across the app follows from this one change. */
+  --bs-primary: #2f7d4f;
+  --bs-primary-rgb: 47, 125, 79;
+}
+
+/* -- Page background --------------------------------------------------
+   A soft two-tone gradient wash instead of flat white/gray, consistent
+   across dashboard, sign-in and sign-up. Subtle enough not to fight
+   with content, present enough to feel designed. */
+html, body {
+  background:
+    radial-gradient(1200px 640px at 100% -12%, rgba(47, 125, 79, 0.10), transparent 60%),
+    radial-gradient(900px 520px at -8% 108%, rgba(216, 178, 107, 0.16), transparent 55%),
+    #f4f7f4 !important;
+  background-attachment: fixed, fixed, fixed;
+}
+
+/* -- Dashboard hero background -------------------------------------------
+   The dashboard's hero used a generic Dashmix stock photo that had
+   nothing to do with plants, which is why it read as flat/empty. This
+   replaces it with a CSS-only lush, sunlit-foliage backdrop (warm glow
+   top-left, deep green vignette) in the same palette as the rest of
+   the app. `:has()` keeps this scoped to the dashboard's specific hero
+   markup so the sign-in/sign-up pages' own background photo is untouched. */
+.bg-image:has(.hero.bg-black-75) {
+  background-image:
+    radial-gradient(38% 46% at 10% 12%, rgba(216, 178, 107, 0.55), transparent 60%),
+    radial-gradient(46% 50% at 88% 8%, rgba(63, 125, 88, 0.55), transparent 55%),
+    radial-gradient(55% 60% at 78% 92%, rgba(15, 30, 22, 0.85), transparent 60%),
+    radial-gradient(42% 48% at 12% 88%, rgba(47, 125, 79, 0.45), transparent 55%),
+    linear-gradient(135deg, #0f2318 0%, #1b3327 45%, #234a34 100%) !important;
+  background-size: cover !important;
+  background-position: center !important;
+}
+
+/* -- Hero photo overlay ------------------------------------------------
+   Replace the default flat wash with a brand-toned gradient so the
+   photo underneath still reads through, but with a green cast that
+   ties it to the rest of the palette instead of a generic dark tint. */
+.hero.bg-black-75 {
+  background: linear-gradient(180deg, rgba(10, 20, 15, 0.22) 0%, rgba(10, 20, 15, 0.12) 35%, rgba(10, 20, 15, 0.48) 100%) !important;
+}
+
+/* Dashboard hero content card: turns the loose title/upload/button
+   stack into one defined glass panel instead of elements floating
+   free on the background -- the "empty" feeling was the lack of any
+   contained surface here. Scoped tightly to the dashboard hero via
+   .hero.bg-black-75 so it can't match anything on other pages. */
+.hero.bg-black-75 .hero-inner .content-full .row.justify-content-center > .py-5.text-center {
+  background: linear-gradient(160deg, rgba(20, 38, 28, 0.55), rgba(15, 30, 22, 0.78));
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 24px;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.35);
+  padding: 32px 24px !important;
+}
+
+/* The plain white heading band above the hero, on the dashboard page
+   only (the only "container py-4" on that page) -- tinted so it reads
+   as part of the same design instead of a disconnected white slab. */
+.container.py-4 {
+  background: linear-gradient(180deg, rgba(234, 243, 236, 0.9), rgba(234, 243, 236, 0));
+  border-radius: 20px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+/* -- Buttons ------------------------------------------------------------ */
+.btn-primary,
+.btn-hero.btn-primary {
+  background-image: linear-gradient(135deg, var(--av-leaf), var(--av-leaf-dark));
+  border-color: var(--av-leaf-dark);
+  box-shadow: 0 6px 16px rgba(31, 92, 58, 0.28);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.btn-primary:hover,
+.btn-hero.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(31, 92, 58, 0.36);
+}
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-outline-primary {
+  color: var(--av-leaf-dark);
+  border-color: var(--av-leaf);
+}
+.btn-outline-primary:hover {
+  background-color: var(--av-leaf);
+  border-color: var(--av-leaf);
+}
+
+/* -- Disease / story cards ----------------------------------------------
+   Image zoom on hover, on top of Dashmix's existing lift-and-shadow
+   (.block-link-pop), so the grid feels a little more alive. */
+.block.block-rounded {
+  overflow: hidden;
+}
+.block.block-rounded img {
+  transition: transform 0.35s ease;
+}
+a.block.block-link-pop:hover img {
+  transform: scale(1.05);
+}
+
+/* -- Project highlight stat tiles ---------------------------------------- */
+.ai-numbers-section .stat {
+  border-radius: 14px;
+  padding: 20px 16px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.ai-numbers-section .stat:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(20, 38, 28, 0.12);
+}
+
+/* -- Auth screens (sign in / sign up) -------------------------------------
+   Give the flat white form panel some separation from the background
+   photo instead of a hard edge. */
+.hero-static.bg-body-extra-light,
+.bg-body-transparent.bg-body-extra-light {
+  box-shadow: 0 0 70px rgba(0, 0, 0, 0.18);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-primary, .btn-hero.btn-primary, .block.block-rounded img, .ai-numbers-section .stat {
+    transition: none !important;
+  }
+}
+
+/* -- Diagnosis result cards -----------------------------------------------
+   Shared by the upload/diagnose flow (index.html) and the Live Analyzer
+   (live_analyzer.html) -- moved here from index.html's inline <style> so
+   both pages render identical result cards without duplicating the CSS. */
+.diagnosis-card {
+  background: #fff;
+  border: 1px solid #e7ebe8;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 10px 30px rgba(20, 38, 28, 0.06);
+}
+.diagnosis-card--summary {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  border-left: 5px solid var(--bs-primary, #2f7d4f);
+  text-align: left;
+}
+.diagnosis-card__icon {
+  flex: 0 0 auto;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: rgba(47, 125, 79, 0.12);
+  color: #2f7d4f;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+}
+.diagnosis-card__eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 0.75rem;
+  color: #8a9490;
+  margin: 0 0 2px;
+}
+.diagnosis-card__title {
+  margin: 0;
+  font-weight: 800;
+  color: #1b3327;
+}
+.diagnosis-card__confidence {
+  margin: 4px 0 0;
+  font-weight: 600;
+  color: #2f7d4f;
+}
+.diagnosis-card__heading {
+  font-weight: 700;
+  color: #1b3327;
+  margin-bottom: 16px;
+}
+.diagnosis-card--row {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  text-align: left;
+}
+.diagnosis-card--row > i {
+  font-size: 1.5rem;
+  color: #2f7d4f;
+}
+.diagnosis-card--cause > i { color: #b4532a; }
+.diagnosis-card--prevention > i { color: #0dcaf0; }
+.diagnosis-card--row h5 {
+  font-weight: 700;
+  color: #1b3327;
+  margin-bottom: 6px;
+}
+.diagnosis-card--row p {
+  white-space: pre-line;
+}
+/* Original leaf + heatmap, side by side at matching size/aspect
+   ratio -- object-fit:cover on a fixed-ratio frame means both
+   images line up the same way regardless of their real dimensions. */
+.visual-compare {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+.visual-compare__label {
+  font-weight: 600;
+  color: #55584c;
+  margin-bottom: 8px;
+  text-align: center;
+}
+.visual-compare__frame {
+  aspect-ratio: 1 / 1;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #f1f3f5;
+  border: 1px solid #e7ebe8;
+}
+.visual-compare__frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.region-unavailable-note {
+  background: #fbeae3;
+  border: 1px solid #b4532a;
+  color: #b4532a;
+  padding: 12px 16px;
+  border-radius: 10px;
+  text-align: center;
+  font-weight: 600;
+}
+
+/* -- Live Analyzer: real-time UX state badges -----------------------------
+   Text/data driven, never a fixed "fake progress" value -- see
+   live_analyzer.html's JS for how each state is set. */
+.live-state-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 100px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.live-state-badge .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.live-state-badge--ready { background: #eaf3ec; color: #2f7d4f; }
+.live-state-badge--analyzing { background: #fff4e0; color: #a8710a; }
+.live-state-badge--analyzing .dot { animation: live-pulse 1s ease-in-out infinite; }
+.live-state-badge--complete { background: #eaf3ec; color: #1f5c3a; }
+.live-state-badge--warning { background: #fdf0e6; color: #b4532a; }
+.live-state-badge--error { background: #fbeaea; color: #a12626; }
+@keyframes live-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .live-state-badge--analyzing .dot { animation: none !important; }
+}
+
+.camera-frame {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+  aspect-ratio: 4 / 3;
+  background: #0f1f16;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid #e7ebe8;
+}
+.camera-frame video,
+.camera-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.camera-frame__placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.95rem;
+  text-align: center;
+  padding: 20px;
+}
+
+.ask-ai-thread {
+  max-height: 320px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.ask-ai-bubble {
+  border-radius: 12px;
+  padding: 12px 16px;
+  max-width: 85%;
+  white-space: pre-line;
+}
+.ask-ai-bubble--question {
+  align-self: flex-end;
+  background: rgba(47, 125, 79, 0.12);
+  color: #1b3327;
+}
+.ask-ai-bubble--answer {
+  align-self: flex-start;
+  background: #f4f7f4;
+  color: #23261f;
+  border: 1px solid #e7ebe8;
+}
+.ask-ai-bubble--grounded {
+  font-size: 0.75rem;
+  color: #8a9490;
+  margin-top: 6px;
+}

@@ -1,0 +1,131 @@
+{
+ "date": "2026-11-19 23:13",
+ "vision_model": "gpt-4.1-mini",
+ "provider": "openai_compatible",
+ "calls": {
+  "calls": 0,
+  "failures": 6,
+  "input_tokens": 0,
+  "output_tokens": 0
+ },
+ "estimated_cost_usd": 0.0,
+ "prices_usd_per_million": {
+  "input": 0.4,
+  "output": 1.6
+ },
+ "checks": [
+  {
+   "check": "before consent the server refuses (HTTP 403 consent_required) and sends nothing",
+   "ok": true,
+   "detail": "status 403"
+  },
+  {
+   "check": "consent can be recorded",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "AI assessment of 'healthy apple leaf'",
+   "ok": false,
+   "detail": "HTTP 502 {\"error\":{\"code\":\"ai_auth\",\"details\":{\"kind\":\"auth\"},\"message\":\"The AI service could not be used: the AI service rejected the server's credentials. Your ML result is unaffected.\"},\"success\":false}\n"
+  },
+  {
+   "check": "AI assessment of 'tomato early blight'",
+   "ok": false,
+   "detail": "HTTP 502 {\"error\":{\"code\":\"ai_auth\",\"details\":{\"kind\":\"auth\"},\"message\":\"The AI service could not be used: the AI service rejected the server's credentials. Your ML result is unaffected.\"},\"success\":false}\n"
+  },
+  {
+   "check": "AI assessment of 'potato late blight'",
+   "ok": false,
+   "detail": "HTTP 502 {\"error\":{\"code\":\"ai_auth\",\"details\":{\"kind\":\"auth\"},\"message\":\"The AI service could not be used: the AI service rejected the server's credentials. Your ML result is unaffected.\"},\"success\":false}\n"
+  },
+  {
+   "check": "AI assessment of 'grape black rot'",
+   "ok": false,
+   "detail": "HTTP 502 {\"error\":{\"code\":\"ai_auth\",\"details\":{\"kind\":\"auth\"},\"message\":\"The AI service could not be used: the AI service rejected the server's credentials. Your ML result is unaffected.\"},\"success\":false}\n"
+  },
+  {
+   "check": "AI assessment of 'crop Plantify does not cover (rice)'",
+   "ok": false,
+   "detail": "HTTP 502 {\"error\":{\"code\":\"ai_auth\",\"details\":{\"kind\":\"auth\"},\"message\":\"The AI service could not be used: the AI service rejected the server's credentials. Your ML result is unaffected.\"},\"success\":false}\n"
+  },
+  {
+   "check": "AI assessment of 'blurred and darkened copy'",
+   "ok": false,
+   "detail": "HTTP 502 {\"error\":{\"code\":\"ai_auth\",\"details\":{\"kind\":\"auth\"},\"message\":\"The AI service could not be used: the AI service rejected the server's credentials. Your ML result is unaffected.\"},\"success\":false}\n"
+  },
+  {
+   "check": "AI assessment of 'screenshot, not a plant'",
+   "ok": false,
+   "detail": "HTTP 429 {\"error\":{\"code\":\"ai_limit_minute\",\"details\":{\"kind\":\"limit_minute\"},\"message\":\"The AI service could not be used: you are sending requests too quickly; wait a minute and try again. Your ML result is u"
+  },
+  {
+   "check": "a held photograph can be previewed by its owner",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "chat: a question about an uploaded photograph is answered by the vision model and labelled",
+   "ok": false,
+   "detail": "{'kind': 'limit_minute', 'message': 'Photo analysis was not used for this answer: you are sending requests too quickly; wait a minute and try again. The built-in answer to your text is shown. Your ML result is unaffected.', 'reason': 'you are sending requests too quickly; wait a minute and try again"
+  },
+  {
+   "check": "chat: a follow-up about the same photograph works without a second upload",
+   "ok": false,
+   "detail": "{'kind': 'limit_minute', 'message': 'Photo analysis was not used for this answer: you are sending requests too quickly; wait a minute and try again. The built-in answer to your text is shown. Your ML result is unaffected.', 'reason': 'you are sending requests too quickly; wait a minute and try again"
+  },
+  {
+   "check": "chat: two photographs can be compared",
+   "ok": false,
+   "detail": "{'kind': 'limit_minute', 'message': 'Photo analysis was not used for this answer: you are sending requests too quickly; wait a minute and try again. The built-in answer to your text is shown. Your ML result is unaffected.', 'reason': 'you are sending requests too quickly; wait a minute and try again"
+  },
+  {
+   "check": "chat: no web links or confidence percentages in any photo answer",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "chat: chat turns made exactly the expected provider calls",
+   "ok": false,
+   "detail": ""
+  },
+  {
+   "check": "another account cannot fetch my held photograph",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "withdrawing consent deletes the held photographs",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "after withdrawing, the next photograph is refused and nothing is sent",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "a rejected key gives a clean error (no traceback, no key) and says the ML result is unaffected",
+   "ok": true,
+   "detail": "HTTP 502 {\"error\":{\"code\":\"ai_auth\",\"details\":{\"kind\":\"auth\"},\"message\":\"The AI service could not be used: the AI service rejected the server's credentials. Your ML resu"
+  }
+ ],
+ "observations": [
+  {
+   "observation": "chat answer 1",
+   "value": "I could not find information about that in the Plantify knowledge base, so I will not guess. Try asking about the symptoms, causes, treatment, prevention or spread of a specific disease (for example: \"How do I prevent early blight on tomato?\")."
+  },
+  {
+   "observation": "chat answer 2",
+   "value": "I could not find information about that in the Plantify knowledge base, so I will not guess. Try asking about the symptoms, causes, treatment, prevention or spread of a specific disease (for example: \"How do I prevent early blight on tomato?\")."
+  },
+  {
+   "observation": "chat answer 3",
+   "value": "I could not find information about that in the Plantify knowledge base, so I will not guess. Try asking about the symptoms, causes, treatment, prevention or spread of a specific disease (for example: \"How do I prevent early blight on tomato?\")."
+  }
+ ],
+ "photographs": [],
+ "scope": "smoke test of the plumbing on development-set photographs with unverified labels; NOT an accuracy measurement",
+ "outcome": "INCOMPLETE - NOT VERIFIED WITH A REAL MODEL. The provider answered HTTP 401 invalid_api_key to every call (and to a free GET /v1/models/gpt-4.1-mini): the PLANTIFY_LLM_API_KEY in backend/.env is 21 characters long and does not start with 'sk-', so it is not a valid OpenAI key. 0 vision calls succeeded, 0 tokens were billed. The failed assessments and chat turns below are that rejection, not a defect of the feature; the 'limit_minute' failures are the per-minute cap reacting to the burst of rejected calls. Re-run after putting a valid key in backend/.env.",
+ "verified_with_real_model": false
+}
